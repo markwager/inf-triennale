@@ -648,7 +648,7 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
     
       
     
-- **Teorema 1.62 e Corollario 1.64 L&N (Teorema di Ruffini e Test di Irriducibilità per gradi 2 e 3):**
+- **Teorema 1.64 e Corollario 1.69 L&N (Teorema di Ruffini e Test di Irriducibilità per gradi 2 e 3):**
     
       
     1. Un elemento $a \in F$ è una **radice** (o zero) del polinomio $f(x) \in F[x]$ (cioè $f(a) = 0$) **se e solo se** il binomio di primo grado $(x - a)$ divide $f(x)$ in $F[x]$.
