@@ -83,8 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200,
-    "collapsed": true
+    "width": 200
   },
   "right": {
     "id": "7ff625c4cf5bbafe",
@@ -191,16 +190,17 @@
   },
   "active": "abcc90c66a31f577",
   "lastOpenFiles": [
+    "Ex campi.md",
+    "Gruppi, anelli e campi.md",
+    "ex cap7.md",
     "Cap6.md",
     "Cap7.md",
     "Cap8.md",
     "Ex cap2.md",
     "Ex cap3+cap4.md",
-    "ex cap7.md",
     "Cap1+cap2+cap3.md",
     "Cap5.md",
     "Cap4.md",
-    "Gruppi, anelli e campi.md",
     "Senza nome.canvas",
     "Senza nome.base",
     "Stinson-Paterson_CryptographyTheoryAndPractice-CRC Press (2019).pdf",

@@ -702,6 +702,10 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
 - **Teorema:** Su qualsiasi campo finito $F$ e per ogni intero $k \ge 1$, esiste sempre almeno un polinomio irriducibile di grado $k$ in $F[x]$.
 
 
+> [!abstract] Definizione (Sottocampo ed Estensione di un Campo — _Subfield & Extension Field_, L&N Cap. 1, §4)
+> Sia $F$ un campo. Un sottoinsieme $K$ di $F$ che è esso stesso un campo rispetto alle operazioni di $F$ è chiamato un **sottocampo** (_subfield_) di $F$. In questo contesto, $F$ è chiamato un'**estensione** (o **campo di estensione**, _extension field_) di $K$. Se $K \neq F$, si dice che $K$ è un **sottocampo proprio** (_proper subfield_) di $F$.
+
+
 > [!abstract] Definizione 1.90 L&N (Campo di Spezzamento — _Splitting Field_)
 >  Sia $f \in K[x]$ un polinomio di grado positivo e sia $F$ un'estensione del campo $K$ (_extension field_ di $K$). Si dice che $f$ **si spezza** (_splits_) in $F$ se $f$ può essere scritto come prodotto di fattori lineari in $F[x]$, cioè se esistono elementi $\alpha_1, \alpha_2, \dots, \alpha_n \in F$ tali che:
 > 
@@ -732,59 +736,34 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
 
 ### 3. Costruzione di Campi Finiti (Campi di Galois) e Dimostrazioni Complete
 
-- **Teorema (Esistenza e Unicità dei Campi Finiti):** Esiste un campo finito di ordine $q$ **se e solo se** $q = p^k$, dove $p$ è un numero primo e $k \ge 1$ è un intero positivo. Inoltre, tutti i campi finiti di ordine $q = p^k$ sono isomorfi tra loro.
-    
-      
-    - **Dimostrazione (Necessaria, Sufficiente e Unicità):**
-        
-          
-        1. **Condizione Necessaria ($\Rightarrow$ Se $F$ è un campo finito di ordine $q$, allora $q = p^k$ con $p$ primo e $k \ge 1$ — Lemma 2.1 e Teorema 2.2 L&N):** Sia $F$ un campo finito con $q$ elementi. Poiché $F$ è finito, la sua caratteristica deve essere un numero finito $p \ge 2$ (il più piccolo intero positivo tale che sommando $p$ copie dell'identità $[1]$ si ottenga $[0]$).
-            
-              
-            - **Passo 1a ($p$ deve essere primo):** Se per assurdo $p$ fosse composto ($p = ab$ con $1 < a, b < p$), allora nel campo avremmo $([a] \cdot [1])([b] \cdot [1]) = [ab] \cdot [1] = [p] \cdot [1] = [0]$. Poiché in un campo non esistono divisori dello zero, dovrebbe essere $[a] = [0]$ oppure $[b] = [0]$, contraddicendo la minimalità di $p$. Dunque la caratteristica $p$ è necessariamente un **numero primo**.
-                
-                  
-                
-            - **Passo 1b ($F$ come spazio vettoriale su $\mathbb{Z}_p$):** Le classi di resto multiple dell'identità $\{[0], [1], [2], \dots, [p-1]\} \subseteq F$ formano il _sottocampo primo_ isomorfo a $\mathbb{Z}_p = \mathbb{Z}/(p)$ (che ha $p$ classi di resto). Ogni campo finito $F$ può essere visto come uno **spazio vettoriale di dimensione finita** $k \ge 1$ sopra il suo sottocampo primo $\mathbb{Z}_p$. Sia $\{b_1, b_2, \dots, b_k\}$ una base di $F$ su $\mathbb{Z}_p$. Per definizione di base, ogni elemento $x \in F$ si scrive in modo unico come combinazione lineare dei $k$ vettori della base con coefficienti scalari $[a_i] \in \mathbb{Z}_p$:
-                
-                  
-                
-                $$x = [a_1] b_1 + [a_2] b_2 + \dots + [a_k] b_k \qquad \text{con } [a_i] \in \mathbb{Z}_p$$
-                
-                Poiché ciascuno dei $k$ coefficienti $[a_1], \dots, [a_k]$ può assumere indipendentemente esattamente $p$ classi di resto distinte in $\mathbb{Z}_p$, il numero totale di elementi di $F$ è necessariamente:
-                
-                  
-                
-                $$q = |F| = \underbrace{p \times p \times \dots \times p}_{k \text{ volte}} = p^k$$
-                
-        2. **Condizione Sufficiente ($\Leftarrow$ Se $q = p^k$ con $p$ primo e $k \ge 1$, allora esiste un campo finito di ordine $q$):**
-            
-              
-            - **Approccio 1 (Costruttivo via Polinomi Irriducibili — Stinson, Teorema A.4.11):** Poiché per ogni primo $p$ e per ogni intero $k \ge 1$ esiste sempre almeno un polinomio irriducibile $f(x) \in \mathbb{Z}_p[x]$ di grado $k$, l'anello quoziente delle classi di resto $\mathbb{Z}_p[x]/(f(x))$ modulo l'ideale principale $(f(x))$ costituisce un campo finito avente esattamente $p^k = q$ classi di resto $[r(x)]$. _(Se $k=1$, il campo è semplicemente $\mathbb{Z}/(p) = \mathbb{Z}_p$)_.
-                
-                  
-                
-            - **Approccio 2 (Algebrico via Campo di Spezzamento — Teorema 2.5 L&N):** Consideriamo il polinomio $g(x) = x^q - x \in \mathbb{Z}_p[x]$ (con $q = p^k$) e sia $F$ il suo campo di spezzamento (_splitting field_) su $\mathbb{Z}_p$. La derivata formale di $g(x)$ in caratteristica $p$ è $g'(x) = q x^{q-1} - 1 = [p^k] x^{q-1} - [1] = [0] - [1] = [-1] \neq [0]$; poiché $g'(x)$ non ha radici comuni con $g(x)$, il polinomio $x^q - x$ ha esattamente $q$ radici tutte distinte in $F$. L'insieme di tutte queste $q$ radici, $S = \{a \in F : a^q - a = 0\} = \{a \in F : a^q = a\}$, forma già da solo un campo: contiene $0$ e $1$, ed essendo in caratteristica $p$ vale $(a \pm b)^q = a^q \pm b^q = a \pm b$ e $(ab^{-1})^q = a^q(b^q)^{-1} = ab^{-1}$ (quindi $S$ è chiuso rispetto a somma, sottrazione, prodotto e inverso). Pertanto $S = F$ è un campo finito con esattamente $q = p^k$ elementi.
-                
-                  
-                
-        3. **Unicità a meno di Isomorfismo (Teorema A.4.17 Stinson / Lemma 2.3 e Teorema 2.5 L&N):** Sia $F$ un qualsiasi campo finito di ordine $q = p^k$. Il gruppo moltiplicativo degli elementi non nulli $F^* = F \setminus \{0\}$ è un gruppo finito di ordine $q - 1$. Per il Teorema di Lagrange, ogni elemento non nullo $a \in F^*$ soddisfa $a^{q-1} = 1$. Moltiplicando entrambi i membri per $a$, otteniamo che tutti i $q$ elementi di $F$ (incluso $a = 0$) soddisfano l'equazione:
-            
-              
-            
-            $$a^q = a \quad \Longleftrightarrow \quad a^q - a = 0$$
-            
-            Di conseguenza, in qualsiasi campo finito $F$ di ordine $q$, il polinomio $x^q - x$ si fattorizza completamente come prodotto dei fattori lineari di tutti i suoi elementi:
-            
-              
-            
-            $$x^q - x = \prod_{a \in F} (x - a)$$
-            
-            Pertanto, qualunque campo finito di ordine $q = p^k$ è un campo di spezzamento dello stesso identico polinomio $x^q - x$ sul campo primo $\mathbb{Z}_p$. Poiché per un teorema fondamentale dell'algebra dei campi due campi di spezzamento dello stesso polinomio sullo stesso campo base sono sempre **isomorfi**, segue che tutti i campi finiti di ordine $q = p^k$ sono isomorfi tra loro. $\blacksquare$
-            
-              
-            
-- **Definizione (Caratteristica):** Il più piccolo intero positivo $p$ tale che sommando $p$ volte la classe identità $[1]$ si ottenga la classe zero $[0]$ ($[1] + [1] + \dots + [1] = [0]$) è chiamato **caratteristica** del campo. Ogni campo finito di ordine $q = p^k$ ha caratteristica prima $p$.
+- **Definizione (Caratteristica di un Campo — Stinson, Cap. 7 / L&N, Cap. 1, §2):** Sia $F$ un campo con elemento neutro additivo $0$ e identità moltiplicativa $1 \neq 0$. La **caratteristica** di $F$ è il più piccolo intero positivo $p$ tale che la somma di $p$ copie di $1$ sia uguale a $0$:
+
+  $$p \cdot 1 = \underbrace{1 + 1 + \dots + 1}_{p \text{ volte}} = 0$$
+
+  Se tale intero positivo non esiste, si dice che il campo ha **caratteristica $0$**.
+
+- **Teorema A.4.9 (Esistenza e Ordine dei Campi Finiti — Stinson):** Esiste un campo finito di ordine $q$ **se e solo se** $q = p^k$, dove $p$ è un numero primo e $k \ge 1$ è un intero positivo.
+
+  - **Dimostrazione:**
+    1. **Condizione Necessaria ($\Rightarrow$ Se $F$ è un campo finito di ordine $q$, allora $q = p^k$ con $p$ primo e $k \ge 1$):** Sia $F$ un campo finito con $q$ elementi, con elemento neutro additivo $0$ e identità moltiplicativa $1 \neq 0$. Consideriamo i multipli dell'identità $1, 2 \cdot 1, 3 \cdot 1, \dots$ in $F$ (dove $n \cdot 1$ indica la somma di $n$ copie di $1$). Poiché $F$ contiene solo un numero finito di elementi, nella sequenza esistono necessariamente due interi positivi $r < s$ tali che $r \cdot 1 = s \cdot 1$, ovvero $(s - r) \cdot 1 = 0$. Dunque $F$ ha caratteristica positiva finita: esiste un minimo intero positivo $p \ge 2$ tale che $p \cdot 1 = 0$ (non può essere $p = 1$ poiché $1 \neq 0$).
+       - **Passo 1a ($p$ deve essere primo):** Se per assurdo $p$ fosse composto ($p = ab$ con $1 < a, b < p$), allora in $F$ si avrebbe:
+
+         $$(a \cdot 1)(b \cdot 1) = (ab) \cdot 1 = p \cdot 1 = 0$$
+
+         Poiché in un campo non esistono divisori dello zero, dovrebbe essere $a \cdot 1 = 0$ oppure $b \cdot 1 = 0$, contraddicendo la minimalità di $p$. Pertanto la caratteristica $p$ è necessariamente un **numero primo**.
+       - **Passo 1b ($F$ come spazio vettoriale su $\mathbb{Z}_p$):** I $p$ elementi $\{0, 1, 2 \cdot 1, \dots, (p-1) \cdot 1\} \subseteq F$ sono tutti distinti (altrimenti la loro differenza darebbe un multiplo positivo minore di $p$ uguale a $0$) e formano un sottocampo di $F$ isomorfo a $\mathbb{Z}_p$ (il _sottocampo primo_ di $F$). Poiché $F$ è un campo finito che contiene $\mathbb{Z}_p$, esso può essere visto come uno **spazio vettoriale di dimensione finita** $k \ge 1$ su $\mathbb{Z}_p$. Sia $\{b_1, b_2, \dots, b_k\}$ una base di $F$ su $\mathbb{Z}_p$: ogni elemento $x \in F$ si scrive in modo unico come combinazione lineare:
+
+         $$x = a_1 b_1 + a_2 b_2 + \dots + a_k b_k \qquad \text{con } a_1, \dots, a_k \in \mathbb{Z}_p$$
+
+         Poiché ciascuno dei $k$ coefficienti $a_i$ può assumere esattamente $p$ valori distinti in $\mathbb{Z}_p$, il numero totale di elementi di $F$ è necessariamente:
+
+         $$q = |F| = \underbrace{p \times p \times \dots \times p}_{k \text{ volte}} = p^k$$
+
+    2. **Condizione Sufficiente ($\Leftarrow$ Esistenza per ogni $q = p^k$ con $p$ primo e $k \ge 1$):**
+       - **Caso $k = 1$:** Poiché $p$ è primo, l'anello $\mathbb{Z}_p \cong \mathbb{Z}/(p)$ è un campo finito di ordine $p = p^1$.
+       - **Caso $k \ge 2$:** Assumendo come noto che per ogni primo $p$ e ogni intero $k \ge 2$ esista almeno un polinomio irriducibile $f(x) \in \mathbb{Z}_p[x]$ di grado $k$, dal **Teorema A.4.11** (dimostrato subito sotto) segue immediatamente che l'anello quoziente $\mathbb{Z}_p[x]/(f(x))$ è un campo finito di ordine $p^k$. $\blacksquare$
+
+  - _Osservazione (Raccordo con la Definizione A.4.10 — Stinson):_ Dalla dimostrazione appena svolta segue direttamente che ogni campo finito di ordine $q = p^k$ (con $p$ primo) ha esattamente **caratteristica $p$**.
     
       
     
@@ -864,7 +843,8 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
                   
                 
 
-> [!example] Esempio A.4.6 (Tabelle complete di Addizione e Moltiplicazione delle Classi di Resto di $\mathbb{F}_4$) Costruiamo il campo di $4$ elementi $\mathbb{F}_4 = \mathbb{Z}_2[x]/(x^2 + x + 1)$ modulo l'ideale principale $J = (x^2 + x + 1)$. Le $4$ classi di resto distinte (i polinomi resto di grado $< 2$) sono:
+> [!example] Esempio A.4.6 (Tabelle complete di Addizione e Moltiplicazione delle Classi di Resto di $\mathbb{F}_4$)
+>  Costruiamo il campo di $4$ elementi $\mathbb{F}_4 = \mathbb{Z}_2[x]/(x^2 + x + 1)$ modulo l'ideale principale $J = (x^2 + x + 1)$. Le $4$ classi di resto distinte (i polinomi resto di grado $< 2$) sono:
 > 
 >   
 > 
@@ -1054,4 +1034,117 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
 >     $$[y + 1]^3_2 + [y + 1]_2 + [1]_2 = [y^3 + y^2 + y + 1]_2 + [y + 1]_2 + [1]_2 = [y^3 + y^2 + 1]_2 = [0]_2$$
 >     
 >     Ovvero la classe di resto $[y + 1]_2$ in $R_2$ soddisfa la stessa identica equazione algebrica ($[x]^3_1 + [x]_1 + [1]_1 = [0]_1$) della classe $[x]_1$ in $R_1 = \mathbb{Z}_2[x]/(x^3 + x + 1)$! Pertanto la mappa $\phi : R_1 \to R_2$ che sostituisce la classe $[x]_1 \mapsto [y + 1]_2$ (cioè $\phi([a(x)]_1) = [a(y + 1)]_2$) è un **isomorfismo di campi** esplicito tra le due costruzioni di $\mathbb{F}_8$.
+
+
+
+### 6. Caratterizzazione dei Campi Finiti (Lidl & Niederreiter, Cap. 2, §1)
+
+
+**Premessa:** Per ogni numero primo $p$, l'anello delle classi di resto $\mathbb{Z}/(p)$ forma un campo finito con $p$ elementi (Teorema 1.38), che può essere identificato con il campo di Galois $\mathbb{F}_p$ di ordine $p$ (Definizione 1.41). Poiché ogni campo di caratteristica $p$ contiene una copia isomorfa di $\mathbb{F}_p$ come sottocampo primo (Teorema 1.78) e ogni campo finito ha caratteristica prima (Corollario 1.45), ogni campo finito può essere visto come un'estensione di $\mathbb{F}_p$.
+
+- **Lemma 2.1 L&N:** Sia $F$ un campo finito contenente un sottocampo $K$ con $q$ elementi. Allora $F$ ha esattamente $q^m$ elementi, dove $m = [F : K]$ è il grado di $F$ su $K$.
+
+  - **Dimostrazione:** Il campo $F$ è uno spazio vettoriale su $K$ e, poiché $F$ è finito, è di dimensione finita come spazio vettoriale su $K$. Posto $[F : K] = m$, il campo $F$ possiede una base su $K$ formata da $m$ elementi, diciamo $\{b_1, b_2, \dots, b_m\}$. Ogni elemento di $F$ può quindi essere rappresentato in modo **unico** nella forma:
+
+    $$a_1 b_1 + a_2 b_2 + \dots + a_m b_m \qquad \text{con } a_1, a_2, \dots, a_m \in K$$
+
+    Poiché ciascuno degli $m$ coefficienti $a_i$ può assumere $q$ valori distinti in $K$, il campo $F$ ha esattamente $q^m$ elementi. $\blacksquare$
+
+- **Teorema 2.2 L&N:** Sia $F$ un campo finito. Allora $F$ ha $p^n$ elementi, dove il numero primo $p$ è la caratteristica di $F$ e $n$ è il grado di $F$ sul suo sottocampo primo.
+
+  - **Dimostrazione:** Poiché $F$ è un campo finito, la sua caratteristica è un numero primo $p$ (Corollario 1.45) e il suo sottocampo primo $K$ è isomorfo a $\mathbb{F}_p$ (Teorema 1.78), contenendo quindi $p$ elementi. Applicando il **Lemma 2.1** con $q = p$ e $m = n = [F : K]$, segue che $F$ ha esattamente $p^n$ elementi. $\blacksquare$
+
+- **Lemma 2.3 L&N:** Se $F$ è un campo finito con $q$ elementi, allora ogni $a \in F$ soddisfa:
+
+  $$a^q = a$$
+
+  - **Dimostrazione:** L'identità $a^q = a$ è banale per $a = 0$. D'altra parte, gli elementi non nulli di $F$ formano un gruppo moltiplicativo $F^*$ di ordine $q - 1$. Per il Teorema di Lagrange si ha quindi $a^{q-1} = 1$ per ogni $a \in F$ con $a \neq 0$; moltiplicando entrambi i membri per $a$ si ottiene $a^q = a$. $\blacksquare$
+
+- **Lemma 2.4 L&N:** Se $F$ è un campo finito con $q$ elementi e $K$ è un sottocampo di $F$, allora il polinomio $x^q - x \in K[x]$ si fattorizza in $F[x]$ come:
+
+  $$x^q - x = \prod_{a \in F} (x - a)$$
+
+  e $F$ è un **campo di spezzamento** (_splitting field_) di $x^q - x$ su $K$.
+
+  - **Dimostrazione:** Il polinomio $x^q - x$ ha grado $q$, quindi ha al massimo $q$ radici in $F$. Per il **Lemma 2.3** conosciamo già $q$ radici distinte — precisamente tutti i $q$ elementi di $F$. Pertanto il polinomio $x^q - x$ si spezza in $F$ nella forma indicata, e non può spezzarsi in alcun campo più piccolo (che non conterrebbe tutte le $q$ radici). $\blacksquare$
+
+- **Teorema 2.5 L&N (Esistenza e Unicità dei Campi Finiti — _Existence and Uniqueness of Finite Fields_):** Per ogni numero primo $p$ e ogni intero positivo $n$ esiste un campo finito con $p^n$ elementi. Ogni campo finito con $q = p^n$ elementi è isomorfo al campo di spezzamento di $x^q - x$ su $\mathbb{F}_p$.
+
+  - **Dimostrazione:**
+    1. **Esistenza:** Posto $q = p^n$, consideriamo il polinomio $x^q - x \in \mathbb{F}_p[x]$ e sia $F$ il suo campo di spezzamento su $\mathbb{F}_p$ (esistente per il **Teorema 1.91**). Tale polinomio ha $q$ radici **distinte** in $F$, poiché la sua derivata formale in $\mathbb{F}_p[x]$ è:
+
+       $$(x^q - x)' = q x^{q-1} - 1 = -1 \in \mathbb{F}_p[x]$$
+
+       e quindi non può avere alcuna radice comune con $x^q - x$ (Teorema 1.68). Definiamo il sottoinsieme di tutte le radici in $F$:
+
+       $$S = \{a \in F : a^q - a = 0\}$$
+
+       Allora $S$ è un **sottocampo** di $F$, poiché:
+       - **(i)** $S$ contiene $0$ e $1$;
+       - **(ii)** se $a, b \in S$, allora in caratteristica $p$ (per il Teorema 1.46) vale $(a - b)^q = a^q - b^q = a - b$, e quindi $a - b \in S$;
+       - **(iii)** se $a, b \in S$ con $b \neq 0$, si ha $(a b^{-1})^q = a^q b^{-q} = a b^{-1}$, e quindi $a b^{-1} \in S$.
+
+       D'altra parte, $x^q - x$ deve spezzarsi in $S$ perché $S$ contiene tutte le sue radici. Per la minimalità del campo di spezzamento $F$, deve essere $F = S$; poiché $S$ ha $q$ elementi, $F$ è un campo finito con $q = p^n$ elementi.
+
+    2. **Unicità:** Sia $F$ un qualsiasi campo finito con $q = p^n$ elementi. Per il **Teorema 2.2**, $F$ ha caratteristica $p$ e quindi contiene (una copia isomorfa di) $\mathbb{F}_p$ come sottocampo. Dal **Lemma 2.4** segue che $F$ è un campo di spezzamento di $x^q - x$ su $\mathbb{F}_p$. La tesi segue dunque immediatamente dall'unicità a meno di isomorfismo dei campi di spezzamento (**Teorema 1.91**). $\blacksquare$
+
+  - _Notazione:_ La parte di unicità del Teorema 2.5 giustifica parlare **del** campo finito (o **campo di Galois**) con $q$ elementi (o di ordine $q$), denotato con **$\mathbb{F}_q$** (oppure $GF(q)$), dove $q = p^n$ è una potenza della caratteristica prima $p$.
+
+- **Teorema 2.6 L&N (Criterio dei Sottocampi — _Subfield Criterion_):** Sia $\mathbb{F}_q$ il campo finito con $q = p^n$ elementi. Allora ogni sottocampo di $\mathbb{F}_q$ ha ordine $p^m$, dove $m$ è un divisore positivo di $n$. Viceversa, se $m$ è un divisore positivo di $n$, esiste **esattamente un** sottocampo di $\mathbb{F}_q$ con $p^m$ elementi.
+
+  - **Dimostrazione:**
+    1. **($\Rightarrow$)** È chiaro che un sottocampo $K$ di $\mathbb{F}_q$ ha caratteristica $p$, e quindi ordine $p^m$ per un intero positivo $m \le n$. Il **Lemma 2.1** mostra che $q = p^n$ deve essere una potenza di $p^m$, quindi $m$ è necessariamente un divisore di $n$.
+    2. **($\Leftarrow$)** Viceversa, se $m$ è un divisore positivo di $n$, allora $p^m - 1$ divide $p^n - 1$, e perciò $x^{p^m - 1} - 1$ divide $x^{p^n - 1} - 1$ in $\mathbb{F}_p[x]$. Di conseguenza, $x^{p^m} - x$ divide $x^{p^n} - x = x^q - x$ in $\mathbb{F}_p[x]$. Quindi ogni radice di $x^{p^m} - x$ è anche radice di $x^q - x$ e appartiene dunque a $\mathbb{F}_q$. Ne segue che $\mathbb{F}_q$ deve contenere come sottocampo un campo di spezzamento di $x^{p^m} - x$ su $\mathbb{F}_p$, che (come visto nella dimostrazione del **Teorema 2.5**) ha esattamente ordine $p^m$. Se esistessero due sottocampi distinti di ordine $p^m$ in $\mathbb{F}_q$, insieme essi conterrebbero più di $p^m$ radici di $x^{p^m} - x$ in $\mathbb{F}_q$ (per il Lemma 2.3), il che è un'evidente contraddizione. $\blacksquare$
+
+  - _Osservazione:_ La dimostrazione mostra che l'unico sottocampo di $\mathbb{F}_{p^n}$ di ordine $p^m$ (con $m \mid n$) consiste precisamente di tutte le radici in $\mathbb{F}_{p^n}$ del polinomio $x^{p^m} - x \in \mathbb{F}_p[x]$.
+
+> [!example] Esempio 2.7 L&N (Sottocampi di $\mathbb{F}_{2^{30}}$)
+> I sottocampi del campo finito $\mathbb{F}_{2^{30}}$ si determinano elencando tutti i divisori positivi di $30$, ovvero $\{1, 2, 3, 5, 6, 10, 15, 30\}$:
 >
+> $$\mathbb{F}_2,\quad \mathbb{F}_{2^2},\quad \mathbb{F}_{2^3},\quad \mathbb{F}_{2^5},\quad \mathbb{F}_{2^6},\quad \mathbb{F}_{2^{10}},\quad \mathbb{F}_{2^{15}},\quad \mathbb{F}_{2^{30}}$$
+>
+> Per il **Teorema 2.6**, le relazioni di inclusione tra questi sottocampi sono esattamente equivalenti alle relazioni di divisibilità tra i divisori positivi di $30$:
+>
+> ```text
+>             F_{2^30}
+>           /    |     \
+>     F_{2^6}  F_{2^10}  F_{2^15}
+>      /   \   /    \    /   \
+>   F_{2^2}   F_{2^3}   F_{2^5}
+>        \       |       /
+>               F_2
+> ```
+>
+> *(Più precisamente: $\mathbb{F}_{2^2}$ è contenuto in $\mathbb{F}_{2^6}$ e $\mathbb{F}_{2^{10}}$; $\mathbb{F}_{2^3}$ è contenuto in $\mathbb{F}_{2^6}$ e $\mathbb{F}_{2^{15}}$; $\mathbb{F}_{2^5}$ è contenuto in $\mathbb{F}_{2^{10}}$ e $\mathbb{F}_{2^{15}}$; e tutti sono contenuti in $\mathbb{F}_{2^{30}}$ e contengono $\mathbb{F}_2$.)*
+
+- **Teorema 2.8 L&N (Ciclicità del Gruppo Moltiplicativo):** Per ogni campo finito $\mathbb{F}_q$, il gruppo moltiplicativo $\mathbb{F}_q^*$ degli elementi non nulli di $\mathbb{F}_q$ è **ciclico**.
+
+  - **Dimostrazione:** Per $q = 2$ si ha $\mathbb{F}_2^* = \{1\}$, che è banalmente ciclico; possiamo quindi supporre $q \ge 3$. Sia $h = q - 1$ l'ordine del gruppo $\mathbb{F}_q^*$, e sia:
+
+    $$h = p_1^{r_1} p_2^{r_2} \cdots p_m^{r_m}$$
+
+    la sua fattorizzazione in potenze di numeri primi distinti.
+    1. Per ciascun $i$ con $1 \le i \le m$, il polinomio $x^{h/p_i} - 1$ possiede al massimo $h/p_i$ radici in $\mathbb{F}_q$. Poiché $h/p_i < h = |\mathbb{F}_q^*|$, esistono elementi non nulli in $\mathbb{F}_q$ che non sono radici di tale polinomio. Sia $a_i \in \mathbb{F}_q^*$ uno di questi elementi (quindi $a_i^{h/p_i} \neq 1$), e poniamo:
+
+       $$b_i = a_i^{h / p_i^{r_i}}$$
+
+    2. Si verifica che $b_i^{p_i^{r_i}} = a_i^h = 1$, per cui l'ordine di $b_i$ divide $p_i^{r_i}$ ed è dunque della forma $p_i^{s_i}$ con $0 \le s_i \le r_i$. D'altra parte, $b_i^{p_i^{r_i - 1}} = a_i^{h/p_i} \neq 1$, quindi l'ordine di $b_i$ è esattamente $p_i^{r_i}$.
+    3. Affermiamo che il prodotto $b = b_1 b_2 \cdots b_m$ ha ordine esattamente $h$. Supponiamo per assurdo che l'ordine di $b$ sia un divisore proprio di $h$: esso deve allora dividere almeno uno degli $m$ interi $h/p_i$ ($1 \le i \le m$), diciamo senza perdita di generalità $h/p_1$. Allora:
+
+       $$1 = b^{h/p_1} = b_1^{h/p_1} b_2^{h/p_1} \cdots b_m^{h/p_1}$$
+
+       Per ogni $2 \le i \le m$, il fattore $p_i^{r_i}$ divide $h/p_1$, e perciò $b_i^{h/p_1} = 1$. Rimane dunque $b_1^{h/p_1} = 1$, il che implica che l'ordine di $b_1$ dovrebbe dividere $h/p_1$: impossibile, poiché $\operatorname{ord}(b_1) = p_1^{r_1}$ non divide $h/p_1$. Pertanto $\operatorname{ord}(b) = h = q - 1$, e $\mathbb{F}_q^*$ è un gruppo ciclico con generatore $b$. $\blacksquare$
+
+- **Definizione 2.9 L&N (Elemento Primitivo):** Un generatore del gruppo ciclico $\mathbb{F}_q^*$ è chiamato un **elemento primitivo** (_primitive element_) di $\mathbb{F}_q$.
+
+  - _Osservazione:_ Poiché un gruppo ciclico di ordine $q - 1$ possiede esattamente $\phi(q - 1)$ generatori (Teorema 1.15(v)), il campo $\mathbb{F}_q$ contiene esattamente **$\phi(q - 1)$ elementi primitivi**, dove $\phi$ è la funzione di Eulero.
+
+- **Teorema 2.10 L&N:** Sia $\mathbb{F}_q$ un campo finito e sia $\mathbb{F}_r$ un campo di estensione finito di $\mathbb{F}_q$. Allora $\mathbb{F}_r$ è un'**estensione algebrica semplice** di $\mathbb{F}_q$, e ogni elemento primitivo di $\mathbb{F}_r$ può fungere da elemento definente (_defining element_) di $\mathbb{F}_r$ su $\mathbb{F}_q$.
+
+  - **Dimostrazione:** Sia $\zeta$ un elemento primitivo di $\mathbb{F}_r$ (esistente per il **Teorema 2.8**). È ovvio che $\mathbb{F}_q(\zeta) \subseteq \mathbb{F}_r$. D'altro canto, il campo $\mathbb{F}_q(\zeta)$ contiene lo $0$ e tutte le potenze di $\zeta$, ossia tutti gli elementi di $\mathbb{F}_r$. Pertanto $\mathbb{F}_r = \mathbb{F}_q(\zeta)$, e poiché l'estensione è finita essa è anche algebrica (Teorema 1.85). $\blacksquare$
+
+  - _Osservazione:_ In particolare, scegliendo $\mathbb{F}_q = \mathbb{F}_p$, ogni campo finito può essere visto come un'estensione algebrica semplice del proprio sottocampo primo.
+
+- **Corollario 2.11 L&N (Esistenza di Polinomi Irriducibili di Ogni Grado):** Per ogni campo finito $\mathbb{F}_q$ e per ogni intero positivo $n$, esiste almeno un polinomio irriducibile in $\mathbb{F}_q[x]$ di grado $n$.
+
+  - **Dimostrazione:** Sia $\mathbb{F}_r$ il campo di estensione di $\mathbb{F}_q$ di ordine $q^n$ (esistente per il **Teorema 2.5**), per cui $[\mathbb{F}_r : \mathbb{F}_q] = n$ (per il **Lemma 2.1**). Per il **Teorema 2.10** si ha $\mathbb{F}_r = \mathbb{F}_q(\zeta)$ per qualche elemento $\zeta \in \mathbb{F}_r$. Il polinomio minimo di $\zeta$ su $\mathbb{F}_q$ è allora un polinomio irriducibile in $\mathbb{F}_q[x]$ di grado esattamente uguale a $[\mathbb{F}_q(\zeta) : \mathbb{F}_q] = n$ (per i Teoremi 1.82(i) e 1.86(ii)). $\blacksquare$
