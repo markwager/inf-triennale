@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "critto_teoria/Gruppi, anelli e campi.md",
+                "file": "critto_teoria/Cap7.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Gruppi, anelli e campi"
+              "title": "Cap7"
             }
           }
         ]
@@ -83,7 +83,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "07bb8feee4325d6d",
@@ -190,9 +191,10 @@
   },
   "active": "e5ced6ad334d1ed8",
   "lastOpenFiles": [
-    "critto_teoria/Ex campi.md",
     "critto_teoria/Gruppi, anelli e campi.md",
+    "critto_teoria/Cap8.md",
     "critto_teoria/Cap7.md",
+    "critto_teoria/Ex campi.md",
     "critto_teoria/Cap6.md",
     "critto_teoria/Cap4.md",
     "critto_teoria/Cap1+cap2+cap3.md"
