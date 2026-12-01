@@ -71,7 +71,7 @@ ElGamal si basa sul problema del **Discrete Logarithm** nel gruppo moltiplicativ
 
 #### Condizioni di Sicurezza e Parametri Raccomandati
 
-- **Dipendenza dal Discrete Logarithm Problem:** ElGamal è insicuro se Oscar riesce a calcolare $a = \log_\alpha \beta$, poiché in tal caso può decifrare i *ciphertexts* come fa Bob. Pertanto, una condizione necessaria affinché sia sicuro è che il problema del Logaritmo Discreto in $\mathbb{Z}_p^*$ sia infattibile.
+- **Dipendenza dal Discrete Logarithm Problem:** ElGamal è insicuro se Oscar riesce a calcolare $a = \log_\alpha \beta$, poiché in tal caso può decifrare i *ciphertexts* come fa Bob.
 - **Scelta dei Parametri:** Non è noto alcun algoritmo in tempo polinomiale (*polynomial-time algorithm*) per il problema del Logaritmo Discreto in $\mathbb{Z}_p^*$ quando $p$ è scelto con cura e $\alpha$ è un elemento primitivo modulo $p$. Per un'impostazione sicura, si raccomanda che:
   1. $p$ abbia almeno **$2048$ bit** nella sua rappresentazione binaria;
   2. $p - 1$ possieda almeno un fattore primo "grande".
@@ -184,7 +184,7 @@ I valori $p$ e $g$ vengono scelti in questo modo per garantire che il segreto co
 > | **Bob** | $p = 23, \; g = 5, \; b = 15, \; B = 19, \; A = 8, \; \mathbf{s = 2}$ | $a = 6$ |
 > | **Eve (Intercettatrice)** | $p = 23, \; g = 5, \; A = 8, \; B = 19$ | $a = 6, \; b = 15, \; \mathbf{s = 2}$ |
 > 
-> - **Inutilità del prodotto $A \cdot B$ per Eve:** Per Eve non è di alcun aiuto moltiplicare tra loro le due chiavi pubbliche intercettate calcolando $A B \bmod p$, poiché $A B \equiv g^a g^b \equiv g^{a+b} \pmod p$, mentre la chiave segreta condivisa è $s = g^{ab} \bmod p$[cite: 8].
+> - **Inutilità del prodotto $A \cdot B$ per Eve:** Per Eve non è di alcun aiuto moltiplicare tra loro le due chiavi pubbliche intercettate calcolando $A B \bmod p$, poiché $A B \equiv g^a g^b \equiv g^{a+b} \pmod p$, mentre la chiave segreta condivisa è $s = g^{ab} \bmod p$.
 
 ---
 
@@ -201,7 +201,7 @@ I valori $p$ e $g$ vengono scelti in questo modo per garantire che il segreto co
    - Per proteggersi da potenziali vulnerabilità e aumentare la difficoltà per un avversario che tenti di calcolare il logaritmo discreto, si raccomanda di utilizzare numeri primi $p$ di almeno **$2048$ bit** di lunghezza nella loro rappresentazione binaria (o primi di almeno $600$ cifre decimali, per i quali nemmeno i computer moderni più veloci con il miglior algoritmo noto riescono a trovare $a$ dati $g, p$ e $g^a \bmod p$).
 
 3. **Difficoltà reciproca tra le parti:**
-   - Deve essere computazionalmente difficile anche per Alice risolvere la chiave privata di Bob o per Bob risolvere la chiave privata di Alice (ad esempio evitando che un attaccante Eve sostituisca la propria coppia di chiavi pubblica/privata scelte ad hoc per rendere facile ricavare la chiave privata di Bob e compromettere così il segreto condiviso).
+   - Deve essere computazionalmente difficile anche per Alice risolvere la chiave privata di Bob o per Bob risolvere la chiave privata di Alice
 
 ---
 
@@ -210,7 +210,7 @@ I valori $p$ e $g$ vengono scelti in questo modo per garantire che il segreto co
 Il protocollo Diffie–Hellman non è limitato a $\mathbb{Z}_p^*$, ma si generalizza a qualsiasi **finite cyclic group** (gruppo ciclico finito) scritto in notazione moltiplicativa $(G, \cdot)$ (come introdotto nella Parte I e nella Sezione 7.1):
 
 > [!abstract] Protocollo Generale: `DIFFIE–HELLMAN` su un Gruppo Ciclico Finito $(G, \cdot)$
-> 1. **Parametri pubblici:** Alice e Bob concordano (tipicamente molto prima dell'esecuzione del protocollo) su un numero naturale $n$ e su un **generating element** (generatore) $g$ (o $\alpha$) nel gruppo ciclico finito $(G, \cdot)$ di ordine $n$ (ovvero $G = \langle g \rangle$ con $|G| = n$). Si assume che $g$ e $n$ siano noti a tutti gli attaccanti.
+> 1. **Parametri pubblici:** Alice e Bob concordano su un numero naturale $n$ e su un **generating element** (generatore) $g$ (o $\alpha$) nel gruppo ciclico finito $(G, \cdot)$ di ordine $n$ (ovvero $G = \langle g \rangle$ con $|G| = n$). Si assume che $g$ e $n$ siano noti a tutti gli attaccanti.
 > 2. **Scelta di Alice:** Alice sceglie un numero naturale casuale $a$ con $1 < a < n$ e invia a Bob l'elemento $g^a \in G$.
 > 3. **Scelta di Bob:** Bob sceglie un numero naturale casuale $b$ con $1 < b < n$ e invia ad Alice l'elemento $g^b \in G$.
 > 4. **Calcolo del segreto condiviso:**
@@ -221,24 +221,23 @@ Il protocollo Diffie–Hellman non è limitato a $\mathbb{Z}_p^*$, ma si general
 
 - **Condizione di Sicurezza nel Gruppo $G$ e Varianti:**
   - Il gruppo $G$ soddisfa la condizione necessaria per una comunicazione sicura fintanto che non esiste alcun algoritmo efficiente per determinare $g^{ab}$ conoscendo solamente $g, g^a$ e $g^b$.
-  - **Elliptic Curve Diffie–Hellman (ECDH):** È una celebre variante che rappresenta gli elementi del gruppo $G$ come punti su una curva ellittica (invece che come interi modulo $p$). Sono state proposte anche varianti su curve iperellittiche.
+  - **Elliptic Curve Diffie–Hellman (ECDH):** È una celebre variante che rappresenta gli elementi del gruppo $G$ come punti su una curva ellittica (invece che come interi modulo $p$). 
 
 ---
 
 ### 5. Chiavi Effimere vs Statiche, Forward Secrecy e Legame con ElGamal
 
-Le chiavi utilizzate in uno scambio Diffie–Hellman possono essere **ephemeral** (effimere/temporanee) oppure **static** (statiche/a lungo termine), o anche miste (**semi-static DH**), offrendo proprietà di sicurezza e casi d'uso differenti:
-
+Le chiavi utilizzate in uno scambio Diffie–Hellman possono essere **ephemeral** (effimere/temporanee) oppure **static** (statiche/a lungo termine), o anche miste (**semi-static DH**):
 1. **Ephemeral–Ephemeral (Accordo di chiave e Forward Secrecy):**
-   - Entrambe le parti generano coppie di chiavi temporanee usa-e-getta per la singola sessione. Ciò è pratico perché creare coppie di chiavi pubblica/privata per Diffie–Hellman è computazionalmente economico.
-   - Garantisce la **forward secrecy** (segretezza in avanti, impiegata ad esempio nelle modalità effimere `EDH` o `DHE` del protocollo *Transport Layer Security – TLS*): le chiavi private vengono scartate non appena l'accordo sulla chiave è completato, rendendo le comunicazioni passate al sicuro da eventuali compromissioni future delle chiavi.
+   - Entrambe le parti generano coppie di chiavi temporanee usa-e-getta per la singola sessione.
+   - Garantisce la **forward secrecy** (segretezza in avanti): le **chiavi private vengono scartate** non appena l'accordo sulla chiave è completato, rendendo le comunicazioni passate al sicuro da eventuali compromissioni future delle chiavi.
    - Tuttavia, da sola non fornisce **authenticity** (autenticazione), poiché il Diffie–Hellman base è un *non-authenticated key-agreement protocol* (ma funge da base per costruire protocolli autenticati).
 2. **Static–Static (Segreto a lungo termine):**
    - Entrambe le parti utilizzano chiavi fisse a lungo termine, generando sempre lo stesso segreto condiviso a lungo termine.
    - Fornisce autenticazione implicita, ma **non** offre *forward secrecy* e, poiché le chiavi sono statiche, non protegge ad esempio contro i *replay-attacks*.
 3. **Ephemeral–Static (Il collegamento diretto con il Crittosistema ElGamal):**
-   - Una parte utilizza una chiave statica a lungo termine, mentre l'altra genera una chiave effimera casuale (non fornisce *forward secrecy*, ma se usata in un accordo di chiave può fornire autenticazione implicita unilaterale).
-   - Questo schema **ephemeral–static** è esattamente quello impiegato nella **ElGamal encryption (Cryptosystem 7.1)** (e nell'*Integrated Encryption Scheme – IES*):
+   - Una parte utilizza una chiave statica a lungo termine, mentre l'altra genera una chiave effimera casuale.
+   - Questo schema **ephemeral–static** è esattamente quello impiegato nella **ElGamal encryption (Cryptosystem 7.1)**:
      - Bob possiede una chiave privata statica $a$ e pubblica la chiave pubblica statica $\beta = \alpha^a \bmod p$ (equivalente a $B = g^b \bmod p$);
      - Per cifrare un messaggio $x$, Alice sceglie un esponente **effimero** casuale $k \in \mathbb{Z}_{p-1}$ (equivalente ad $a$), invia a Bob la chiave pubblica effimera $y_1 = \alpha^k \bmod p$ (equivalente ad $A = g^a \bmod p$) e calcola il segreto condiviso di Diffie–Hellman $s = \beta^k \bmod p = \alpha^{ak} \bmod p$, usandolo per mascherare il *plaintext* in $y_2 = x \beta^k \bmod p$;
      - Bob, ricevendo $y_1$, ricalcola lo stesso segreto condiviso di Diffie–Hellman elevando $y_1$ alla propria chiave privata statica $a$: $(y_1)^a \bmod p = (\alpha^k)^a \bmod p = \beta^k \bmod p$, e ne usa l'inverso moltiplicativo per rimuovere la maschera e recuperare $x$.
@@ -252,7 +251,7 @@ In tutta questa sezione, supponiamo che $(G, \cdot)$ sia un **multiplicative gro
 
   
 
-Iniziamo analizzando alcuni algoritmi elementari che possono essere utilizzati per risolvere il **Discrete Logarithm problem**. Nelle nostre analisi, supporremo che il calcolo di un prodotto di due elementi nel gruppo $G$ richieda tempo costante (cioè $O(1)$).
+Iniziamo analizzando alcuni algoritmi che possono essere utilizzati per risolvere il **Discrete Logarithm problem**. Nelle nostre analisi, supporremo che il calcolo di un prodotto di due elementi nel gruppo $G$ richieda tempo costante (cioè $O(1)$).
 
   
 
