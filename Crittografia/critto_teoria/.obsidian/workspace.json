@@ -83,8 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200,
-    "collapsed": true
+    "width": 200
   },
   "right": {
     "id": "7ff625c4cf5bbafe",
@@ -191,16 +190,16 @@
   },
   "active": "abcc90c66a31f577",
   "lastOpenFiles": [
-    "Pasted image 20261129162802.png",
-    "Gruppi, anelli e campi.md",
-    "Cap7.md",
-    "Cap8.md",
-    "Ex campi.md",
-    "ex cap7.md",
     "Cap6.md",
+    "Cap7.md",
+    "Gruppi, anelli e campi.md",
+    "Ex campi.md",
+    "Cap1+cap2+cap3.md",
+    "Pasted image 20261129162802.png",
+    "Cap8.md",
+    "ex cap7.md",
     "Ex cap2.md",
     "Ex cap3+cap4.md",
-    "Cap1+cap2+cap3.md",
     "Cap5.md",
     "Cap4.md",
     "Senza nome.canvas",

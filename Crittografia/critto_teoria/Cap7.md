@@ -85,9 +85,9 @@ Ricordiamo che trovare i **discrete logarithms** è (probabilmente) difficile, m
    - Consideriamo la **modular exponentiation** (esponenziazione modulare), ovvero il calcolo di una funzione della forma $x^c \bmod n$ (dove $n$ è un intero di $k$ bit nella sua **binary representation**).
    - Il calcolo di $x^c \bmod n$ può essere effettuato eseguendo $c - 1$ **modular multiplications** (moltiplicazioni modulari); tuttavia, ciò è inefficiente se $c$ è grande.
    - In particolare, nel **ElGamal Cryptosystem** in $\mathbb{Z}_p^*$, affinchè il **Discrete Logarithm** problem sia **infeasible**, il primo $p$ deve avere almeno $2048$ bit nella sua **binary representation** ($k \ge 2048$), e gli esponenti $a, k \in \mathbb{Z}_{p-1}$ sono anch'essi interi fino a $2048$ bit: eseguire $c - 1$ moltiplicazioni modulari sarebbe computazionalmente infattibile.
-   - Il noto **square-and-multiply algorithm** riduce il numero di moltiplicazioni modulari richieste per calcolare $x^c \bmod n$ ad al massimo **$2\ell$**, dove $\ell$ è il numero di bit nella **binary representation** dell'esponente $c$. Poiché una moltiplicazione modulo $n$ si esegue in tempo $O(k^2)$ (**k è la lunghezza in base 2 della rappr. di n in questo caso**), la **modular exponentiation** tramite **square-and-multiply** si esegue in tempo:
+   - Il noto **square-and-multiply algorithm** riduce il numero di moltiplicazioni modulari richieste per calcolare $x^c \bmod n$ ad al massimo **$2\ell$**, dove $\ell$ è il numero di bit nella **binary representation dell'esponente** $c$ (quindi $\ell$ elevamenti al quadrato e al più $\ell$ moltiplicazioni) . Poiché una moltiplicazione modulo $n$ si esegue in tempo $O(k^2)$ (costo di moltiplicazione) (**k è la lunghezza in base 2 della rappr. di n in questo caso**), la **modular exponentiation** tramite **square-and-multiply** si esegue in tempo:
      $$O(\ell k^2) = O((\log c) \times k^2)$$
-     costituendo un **polynomial-time algorithm** che rende facile calcolare $\alpha^a \bmod p$ pur restando infattibile invertire l'operazione per trovare $a = \log_\alpha \beta$.
+     costituendo un **polynomial-time algorithm** che rende facile calcolare $\alpha^a \bmod p$.
 
 2. **Definizione di `SQUARE-AND-MULTIPLY` (Algorithm 6.5):**
    Supponiamo che la **binary representation** dell'esponente $c$ (di lunghezza $\ell$ bit) sia:
@@ -96,7 +96,7 @@ Ricordiamo che trovare i **discrete logarithms** è (probabilmente) difficile, m
 
 > [!abstract] Algorithm 6.5: `SQUARE-AND-MULTIPLY`$(x, c, n)$
 > 1. $z \leftarrow 1$
-> 2. **for** $i \leftarrow \ell - 1$ **downto** $0$
+> 2. **for** $i \leftarrow \ell - 1$ **down to** $0$
 >    **do** $\begin{cases} z \leftarrow z^2 \bmod n \\ \textbf{if } c_i = 1 \\ \quad \textbf{then } z \leftarrow (z \times x) \bmod n \end{cases}$
 > 3. **return** $(z)$
 
@@ -120,14 +120,14 @@ Il **Diffie–Hellman (DH) key exchange** è un metodo matematico per generare i
 - **Superamento dello scambio fisico delle chiavi:**
   Tradizionalmente, la comunicazione cifrata sicura tra due parti richiedeva che esse si mettessero d'accordo preliminarmente sulla chiave privata tramite un mezzo fisico sicuro. Diffie–Hellman, invece, consente a due parti che non hanno alcuna conoscenza preliminare l'una dell'altra di stabilire congiuntamente una **shared secret key** (chiave segreta condivisa) comunicando su un canale insicuro, senza mai trasmettere la chiave segreta stessa attraverso il canale pubblico.
 - **Utilizzo per la cifratura simmetrica:**
-  Il protocollo serve a concordare un segreto comune: una volta che Alice e Bob hanno calcolato la chiave segreta condivisa, possono utilizzarla come chiave di cifratura per inviare messaggi sullo stesso canale di comunicazione aperto utilizzando un **cifrario a chiave simmetrica**.
+  Il protocollo serve a concordare un segreto comune: una volta che Alice e Bob hanno calcolato la chiave segreta condivisa, possono utilizzarla come chiave di cifratura per inviare messaggi sullo stesso canale di comunicazione di prima utilizzando un **cifrario a chiave simmetrica**.
 - **Analogia dei colori (General Overview):**
   Il concetto alla base dello scambio pubblico può essere illustrato sostituendo i numeri molto grandi con dei colori:
   1. Alice e Bob concordano pubblicamente su un colore di partenza arbitrario che non ha bisogno di restare segreto (es. **giallo**).
   2. Ciascuno seleziona anche un colore segreto che tiene solo per sé (es. **rosso** per Alice e **ciano** per Bob).
   3. Alice e Bob mescolano ciascuno il proprio colore segreto con il colore comune condiviso, ottenendo rispettivamente due miscele intermedie (**arancione-ocra** e **azzurro**), e si scambiano pubblicamente queste due miscele.
   4. Infine, ciascuno mescola il colore ricevuto dal partner con il proprio colore privato. Entrambi ottengono così una miscela finale identica (**giallo-marrone**).
-  5. Se una terza parte ascolta lo scambio, conosce solo il colore comune iniziale (giallo) e i due colori misti intermedi (arancione-ocra e azzurro), ma per lei è estremamente difficile ricavare il colore segreto finale (giallo-marrone). Tornando all'aritmetica sui grandi numeri, questa inversione è computazionalmente infattibile in un tempo pratico persino per i moderni supercomputer.
+  5. Se una terza parte ascolta lo scambio, conosce solo il colore comune iniziale (giallo) e i due colori misti intermedi (arancione-ocra e azzurro), ma per lei è estremamente difficile ricavare il colore segreto finale (giallo-marrone). Tornando all'aritmetica sui grandi numeri, questa inversione è computazionalmente infattibile
 
 ---
 
@@ -935,312 +935,230 @@ La complessità asintotica dell'`INDEX CALCULUS ALGORITHM` è **sub-esponenziale
 
 
 
-<<<<<<< HEAD
-forse qui calcolo indice di joux
-=======
 
 forse calcolo dell'inidice di joux
 
 
->>>>>>> bf9ce461b6ea4e87228ae5140e4d6248490a935a
+---
 
+---
 
-### 7.5 Curve Ellittiche
+## Parte IV: Curve Ellittiche (Elliptic Curves)
 
-<<<<<<< HEAD
-Le curve ellittiche sono descritte dall'insieme delle soluzioni di determinate equazioni in due variabili. Le curve ellittiche definite modulo un numero primo $p$ sono importanti nella crittografia a chiave pubblica. Iniziamo esaminando brevemente le curve ellittiche definite sui numeri reali, poiché alcuni dei concetti di base sono più facili da motivare in questo contesto.
-=======
-Le curve ellittiche sono descritte dall'insieme delle soluzioni di equazioni in due variabili. Le curve ellittiche definite modulo un numero primo $p$ sono importanti nella crittografia a chiave pubblica. Iniziamo esaminando brevemente le curve ellittiche definite sui numeri reali, poiché alcuni dei concetti di base sono più facili da motivare in questo contesto.
->>>>>>> bf9ce461b6ea4e87228ae5140e4d6248490a935a
+### 7.5 Introduzione
+
+Le **curve ellittiche** (*elliptic curves*) sono descritte dall'insieme delle soluzioni di determinate equazioni in due variabili. Le curve ellittiche definite modulo un numero primo $p$ rivestono un'importanza centrale nella crittografia a chiave pubblica. Iniziamo esaminando brevemente le curve ellittiche definite sui numeri reali, poiché alcuni dei concetti di base sono più facili da motivare in questo contesto.
+
+---
+
+### 7.5.1 Curve Ellittiche sui Reali (Elliptic Curves over the Reals)
+
+> [!abstract] Definition 7.3: Non-singular Elliptic Curve over $\mathbb{R}$
+> Siano $a, b \in \mathbb{R}$ costanti tali che $4a^3 + 27b^2 \neq 0$. Una **non-singular elliptic curve** (curva ellittica non singolare) è l'insieme $\mathcal{E}$ delle soluzioni $(x, y) \in \mathbb{R} \times \mathbb{R}$ dell'equazione:
+>
+> $$y^2 = x^3 + ax + b \qquad (7.8)$$
+>
+> insieme a un punto speciale $\mathcal{O}$ chiamato **point at infinity** (punto all'infinito).
+
+- **Condizione di non singolarità:** Si può dimostrare che la condizione $4a^3 + 27b^2 \neq 0$ è necessaria e sufficiente per garantire che l'equazione $x^3 + ax + b = 0$ abbia tre radici distinte (che possono essere numeri reali o complessi). Se invece $4a^3 + 27b^2 = 0$, la curva ellittica corrispondente è chiamata **singular elliptic curve** (curva ellittica singolare).
+
+> [!example] Figura 7.1 – Esempio di curva ellittica sui reali
+> Rappresentazione della curva ellittica non singolare $y^2 = x^3 - 4x$ (dove $a = -4, \; b = 0$ e $4(-4)^3 + 27(0)^2 = -256 \neq 0$):
+>
+> ![[Pasted image 20261129162802.png]]
+
+#### Definizione dell'Operazione di Addizione su $\mathcal{E}$
+
+Supponiamo che $\mathcal{E}$ sia una curva ellittica non singolare. Definiamo su $\mathcal{E}$ un'operazione binaria, indicata come **addizione** ($+$), che rende $(\mathcal{E}, +)$ un **abelian group** (gruppo abeliano).
+
+- **Regola per il punto all'infinito $\mathcal{O}$:** Il punto all'infinito $\mathcal{O}$ funge da **identity element** (elemento neutro), per cui si pone:
+  $$P + \mathcal{O} = \mathcal{O} + P = P \qquad \text{per ogni } P \in \mathcal{E}$$
+
+Supponiamo ora che $P, Q \in \mathcal{E}$ siano due punti finiti, dove $P = (x_1, y_1)$ e $Q = (x_2, y_2)$. Distinguiamo **tre casi**:
+
+1. **$x_1 \neq x_2$**
+2. **$x_1 = x_2$ e $y_1 = -y_2$**
+3. **$x_1 = x_2$ e $y_1 = y_2$**
+
+##### Caso 1: $x_1 \neq x_2$ (Retta secante per $P$ e $Q$)
+
+Definiamo $\mathcal{L}$ come la retta passante per $P$ e $Q$. La retta $\mathcal{L}$ interseca $\mathcal{E}$ nei due punti $P$ e $Q$, ed è facile vedere che $\mathcal{L}$ intersecherà $\mathcal{E}$ in un ulteriore punto, che chiamiamo $R'$. Riflettendo $R'$ rispetto all'asse $x$, otteniamo un punto $R \in \mathcal{E}$ e definiamo:
+
+$$P + Q = R$$
+
+- **Derivazione algebrica delle coordinate di $R = (x_3, y_3)$:**
+  1. L'equazione della retta $\mathcal{L}$ è $y = \lambda x + \nu$, dove la pendenza (coefficiente angolare) $\lambda$ e l'intercetta $\nu$ sono:
+     $$\lambda = \frac{y_2 - y_1}{x_2 - x_1} \qquad \text{e} \qquad \nu = y_1 - \lambda x_1 = y_2 - \lambda x_2$$
+  2. Per trovare i punti in $\mathcal{E} \cap \mathcal{L}$, sostituiamo $y = \lambda x + \nu$ nell'equazione (7.8) di $\mathcal{E}$:
+     $$(\lambda x + \nu)^2 = x^3 + ax + b$$
+     che equivale all'equazione cubica:
+     $$x^3 - \lambda^2 x^2 + (a - 2\lambda\nu)x + b - \nu^2 = 0 \qquad (7.9)$$
+  3. Le radici dell'equazione (7.9) sono le coordinate $x$ dei punti in $\mathcal{E} \cap \mathcal{L}$. Poiché conosciamo già due punti di intersezione ($P$ e $Q$), $x_1$ e $x_2$ sono due radici reali della (7.9). Essendo una cubica sui reali con due radici reali, anche la terza radice $x_3$ deve essere reale. Per le relazioni tra radici e coefficienti (formule di Viète), la somma delle tre radici è l'opposto del coefficiente di $x^2$, ovvero $\lambda^2$:
+     $$x_1 + x_2 + x_3 = \lambda^2 \implies x_3 = \lambda^2 - x_1 - x_2$$
+  4. $x_3$ è la coordinata $x$ di $R'$. Indichiamo la coordinata $y$ di $R'$ con $-y_3$, così che la coordinata $y$ del punto riflesso $R = (x_3, y_3)$ sia proprio $y_3$. Poiché la pendenza $\lambda$ di $\mathcal{L}$ è determinata da due punti qualsiasi su $\mathcal{L}$, usando $P = (x_1, y_1)$ e $R' = (x_3, -y_3)$ otteniamo:
+     $$\lambda = \frac{-y_3 - y_1}{x_3 - x_1} \implies y_3 = \lambda(x_1 - x_3) - y_1$$
+
+Pertanto, nel **Caso 1** ($x_1 \neq x_2$), vale $(x_1, y_1) + (x_2, y_2) = (x_3, y_3)$ dove:
+
+$$\begin{aligned}
+x_3 &= \lambda^2 - x_1 - x_2, \\
+y_3 &= \lambda(x_1 - x_3) - y_1, \quad \text{e} \\
+\lambda &= \frac{y_2 - y_1}{x_2 - x_1}.
+\end{aligned}$$
+
+##### Caso 2: $x_1 = x_2$ e $y_1 = -y_2$ (Punti opposti / Inversi additivi)
+
+Questo caso è immediato: definiamo
+
+$$(x, y) + (x, -y) = \mathcal{O} \qquad \text{per ogni } (x, y) \in \mathcal{E}$$
+
+Pertanto $(x, y)$ e $(x, -y)$ sono **inversi** l'uno dell'altro rispetto all'operazione di addizione sulla curva ellittica (cioè $-P = (x, -y)$). *(Nota: rientra in questo caso anche un punto con $y_1 = 0$, per cui $P + P = \mathcal{O}$.)*
+
+##### Caso 3: $x_1 = x_2$ e $y_1 = y_2$ (Raddoppio di un punto, $P + P$)
+
+Stiamo sommando un punto $P = (x_1, y_1)$ a sé stesso. Possiamo assumere che $y_1 \neq 0$, altrimenti ricadremmo nel Caso 2. Questo caso viene gestito in modo identico al Caso 1, con la differenza che $\mathcal{L}$ è la **retta tangente** a $\mathcal{E}$ nel punto $P$.
+
+La pendenza $\lambda$ della tangente si ottiene tramite derivazione implicita dell'equazione $y^2 = x^3 + ax + b$:
+
+$$2y\frac{dy}{dx} = 3x^2 + a$$
+
+Sostituendo $x = x_1$ e $y = y_1$, la pendenza della tangente è:
+
+$$\lambda = \frac{3x_1^2 + a}{2y_1}$$
+
+Il resto della derivazione coincide esattamente con il Caso 1: le formule per $x_3$ e $y_3$ restano identiche, cambiando solo il modo in cui si calcola $\lambda$.
+
+#### Proprietà del Gruppo Abeliano $(\mathcal{E}, +)$
+
+Dalla definizione dell'addizione discendono immediatamente le seguenti quattro proprietà:
+
+1. **Chiusura:** l'addizione è chiusa sull'insieme $\mathcal{E}$ *(segue dall'analisi dei 3 casi + regola su $\mathcal{O}$)*.
+2. **Commutatività:** l'addizione è commutativa, $P + Q = Q + P$ *(segue dall'analisi dei 3 casi + regola su $\mathcal{O}$)*.
+3. **Elemento neutro:** $\mathcal{O}$ è l'elemento neutro rispetto all'addizione *(segue direttamente dalla regola su $\mathcal{O}$)*.
+4. **Elemento inverso:** ogni punto su $\mathcal{E}$ possiede un inverso rispetto all'addizione *(segue dal Caso 2 per i punti finiti, e dalla regola $\mathcal{O} + \mathcal{O} = \mathcal{O}$ per $\mathcal{O}$)*.
+
+Per completare la dimostrazione che $(\mathcal{E}, +)$ è un **gruppo abeliano**, resta da provare che l'addizione è **associativa** ($(P + Q) + R = P + (Q + R)$). La dimostrazione algebrica è piuttosto laboriosa (e si semplifica tramite risultati di geometria algebrica); pertanto viene omessa.
+
+---
+
+### 7.5.2 Curve Ellittiche Modulo un Primo (Elliptic Curves Modulo a Prime)
+
+Sia $p > 3$ un numero primo. Le curve ellittiche su $\mathbb{Z}_p$ si definiscono esattamente nello stesso modo visto sui reali (e l'operazione di addizione mantiene le stesse formule), sostituendo tutte le operazioni in $\mathbb{R}$ con le analoghe operazioni aritmetiche in $\mathbb{Z}_p$.
+
+> [!abstract] Definition 7.4: Elliptic Curve over $\mathbb{Z}_p$
+> Sia $p > 3$ un numero primo. La **curva ellittica** $y^2 = x^3 + ax + b$ su $\mathbb{Z}_p$ è l'insieme $\mathcal{E}$ delle soluzioni $(x, y) \in \mathbb{Z}_p \times \mathbb{Z}_p$ della congruenza:
+>
+> $$y^2 \equiv x^3 + ax + b \pmod p \qquad (7.10)$$
+>
+> dove $a, b \in \mathbb{Z}_p$ sono costanti tali che $4a^3 + 27b^2 \not\equiv 0 \pmod p$, insieme a un punto speciale $\mathcal{O}$ chiamato **point at infinity** (punto all'infinito).
+
+- **Legge di Addizione su $\mathcal{E}$ in $\mathbb{Z}_p$:**
+  Tutte le operazioni aritmetiche sono eseguite modulo $p$. Siano $P = (x_1, y_1)$ e $Q = (x_2, y_2)$ due punti finiti su $\mathcal{E}$:
+  - Se $x_2 = x_1$ e $y_2 = -y_1$ (cioè $y_2 \equiv -y_1 \pmod p$), allora:
+    $$P + Q = \mathcal{O}$$
+  - Altrimenti $P + Q = (x_3, y_3)$, dove:
+    $$\begin{aligned}
+    x_3 &= (\lambda^2 - x_1 - x_2) \bmod p \\
+    y_3 &= (\lambda(x_1 - x_3) - y_1) \bmod p
+    \end{aligned}$$
+    con pendenza $\lambda \in \mathbb{Z}_p$ data da:
+    $$\lambda = \begin{cases}
+    (y_2 - y_1)(x_2 - x_1)^{-1} \bmod p & \text{se } P \neq Q \\
+    (3x_1^2 + a)(2y_1)^{-1} \bmod p & \text{se } P = Q
+    \end{cases}$$
+  - Infine, per il punto all'infinito si definisce:
+    $$P + \mathcal{O} = \mathcal{O} + P = P \qquad \text{per ogni } P \in \mathcal{E}$$
+
+- **Osservazione:** Su $\mathbb{Z}_p$ l'addizione di punti non possiede l'interpretazione geometrica continua (rette secanti e tangenti) che aveva su $\mathbb{R}$. Tuttavia, le stesse formule algebriche continuano a definire un'operazione ben posta e la coppia $(\mathcal{E}, +)$ forma ancora un **gruppo abeliano finito**.
+
+> [!example] Example 7.9 (Curva Ellittica $y^2 = x^3 + x + 6$ su $\mathbb{Z}_{11}$)
+> Sia $\mathcal{E}$ la curva ellittica $y^2 \equiv x^3 + x + 6 \pmod{11}$ su $\mathbb{Z}_{11}$ (non singolare poiché $4(1)^3 + 27(6)^2 \equiv 4 + 5 \cdot 3 \equiv 8 \not\equiv 0 \pmod{11}$).
+>
+> - **Fase 1 – Determinazione dei punti di $\mathcal{E}$ (Tabella 7.1):**
+>   Per ciascun $x \in \mathbb{Z}_{11}$, calcoliamo $z = x^3 + x + 6 \bmod 11$ e verifichiamo se $z$ è un **quadratic residue** (residuo quadratico) modulo $11$ tramite il criterio di Eulero ($z^{(p-1)/2} = z^5 \equiv 1 \pmod{11}$). Poiché $p = 11 \equiv 3 \pmod 4$, dalla Sezione 6.8 le radici quadrate di un residuo quadratico $z$ si calcolano con la formula esplicita:
+>   $$y = \pm z^{(11+1)/4} \bmod 11 = \pm z^3 \bmod 11$$
+>
+>   | $x$ | $z = x^3 + x + 6 \bmod 11$ | Residuo quadratico? | $y = \pm z^3 \bmod 11$ | Punti $(x, y) \in \mathcal{E}$ |
+>   | :---: | :---: | :---: | :---: | :--- |
+>   | $0$ | $6$ | no | — | — |
+>   | $1$ | $8$ | no | — | — |
+>   | $2$ | $5$ | sì | $4, \; 7$ | $(2, 4), \; (2, 7)$ |
+>   | $3$ | $3$ | sì | $5, \; 6$ | $(3, 5), \; (3, 6)$ |
+>   | $4$ | $8$ | no | — | — |
+>   | $5$ | $4$ | sì | $2, \; 9$ | $(5, 2), \; (5, 9)$ |
+>   | $6$ | $8$ | no | — | — |
+>   | $7$ | $4$ | sì | $2, \; 9$ | $(7, 2), \; (7, 9)$ |
+>   | $8$ | $9$ | sì | $3, \; 8$ | $(8, 3), \; (8, 8)$ |
+>   | $9$ | $7$ | no | — | — |
+>   | $10$ | $4$ | sì | $2, \; 9$ | $(10, 2), \; (10, 9)$ |
+>
+>   Includendo il punto all'infinito $\mathcal{O}$, la curva $\mathcal{E}$ possiede esattamente **$13$ punti**. Poiché ogni gruppo di ordine primo è ciclico, $\mathcal{E}$ è isomorfo a $(\mathbb{Z}_{13}, +)$ e qualsiasi punto diverso da $\mathcal{O}$ è un **generator** (elemento primitivo) di $\mathcal{E}$.
+>
+> - **Fase 2 – Calcolo dei multipli del generatore $\alpha = (2, 7)$:**
+>   Poiché il gruppo è scritto in notazione additiva, le "potenze" di $\alpha$ si scrivono come multipli scalari $k\alpha$:
+>   1. **Calcolo di $2\alpha = (2, 7) + (2, 7)$ (Caso $P = Q$):**
+>      $$\begin{aligned}
+>      \lambda &= (3 \times 2^2 + 1)(2 \times 7)^{-1} \bmod 11 = 13 \times 14^{-1} \bmod 11 = 2 \times 3^{-1} \bmod 11 = 2 \times 4 \bmod 11 = 8 \\
+>      x_3 &= (8^2 - 2 - 2) \bmod 11 = 60 \bmod 11 = 5 \\
+>      y_3 &= (8(2 - 5) - 7) \bmod 11 = (-31) \bmod 11 = 2
+>      \end{aligned}$$
+>      Pertanto $2\alpha = (5, 2)$.
+>   2. **Calcolo di $3\alpha = 2\alpha + \alpha = (5, 2) + (2, 7)$ (Caso $P \neq Q$):**
+>      $$\begin{aligned}
+>      \lambda &= (7 - 2)(2 - 5)^{-1} \bmod 11 = 5 \times 8^{-1} \bmod 11 = 5 \times 7 \bmod 11 = 2 \\
+>      x_3 &= (2^2 - 5 - 2) \bmod 11 = (-3) \bmod 11 = 8 \\
+>      y_3 &= (2(5 - 8) - 2) \bmod 11 = (-8) \bmod 11 = 3
+>      \end{aligned}$$
+>      Pertanto $3\alpha = (8, 3)$.
+>   3. **Elenco completo dei multipli non nulli di $\alpha$:**
+>      $$\begin{array}{lll}
+>      \alpha = (2, 7) & 2\alpha = (5, 2) & 3\alpha = (8, 3) \\
+>      4\alpha = (10, 2) & 5\alpha = (3, 6) & 6\alpha = (7, 9) \\
+>      7\alpha = (7, 2) & 8\alpha = (3, 5) & 9\alpha = (10, 9) \\
+>      10\alpha = (8, 8) & 11\alpha = (5, 9) & 12\alpha = (2, 4)
+>      \end{array}$$
+>      *(Osservazione: $12\alpha = (2, 4) = (2, -7 \bmod 11) = -\alpha$, quindi $13\alpha = 12\alpha + \alpha = \mathcal{O}$, a conferma che $\alpha = (2, 7)$ ha ordine $13$ ed è un elemento primitivo.)*
+
+### 7.5.3 Curve Ellittiche su Campi Finiti
+
+Abbiamo visto esempi di curve ellittiche su $\mathbb{Z}_p$. È anche possibile considerare curve ellittiche su $\mathbb{F}_{p^n}$, con la regola di addizione definita allo stesso modo. (Tuttavia, sono necessarie alcune modifiche alle relative formule quando $p = 2$ oppure $p = 3$.)
 
   
 
-#### 7.5.1 Curve Ellittiche sui Reali
-
-> **Definizione 7.3:** Siano $a, b \in \mathbb{R}$ costanti tali che $4a^3 + 27b^2 \neq 0$. Una **curva ellittica non singolare** è l'insieme $\mathcal{E}$ delle soluzioni $(x, y) \in \mathbb{R} \times \mathbb{R}$ dell'equazione
-> 
->   
-> 
-> $$y^2 = x^3 + ax + b, \qquad (7.8)$$
-> 
-> insieme a un punto speciale $\mathcal{O}$ chiamato **punto all'infinito**.
-> 
->   
-
-<<<<<<< HEAD
-Esempio di curva ellittica $y^2 = x^3 - 4x$.
-
-  ![[Pasted image 20261129162802.png]]
-=======
-Nella Figura 7.1 rappresentiamo la curva ellittica $y^2 = x^3 - 4x$.
-
-  
->>>>>>> bf9ce461b6ea4e87228ae5140e4d6248490a935a
-
-Si può dimostrare che la condizione $4a^3 + 27b^2 \neq 0$ è necessaria e sufficiente per garantire che l'equazione $x^3 + ax + b = 0$ abbia tre radici distinte (che possono essere numeri reali o complessi). Se $4a^3 + 27b^2 = 0$, la curva ellittica corrispondente è chiamata **curva ellittica singolare**.
+**Esempio 7.10** Consideriamo una curva ellittica su $\mathbb{F}_{25}$. Iniziamo osservando che il polinomio $x^2 + 4x + 2$ è irriducibile su $\mathbb{F}_5$; pertanto, possiamo costruire $\mathbb{F}_{25}$ come $\mathbb{Z}_5[x]/(x^2 + 4x + 2)$. Gli elementi di $\mathbb{F}_{25}$ possono essere scritti nella forma $cw + d$, dove $c, d \in \mathbb{F}_5$ e usiamo l'indeterminata $w$ anziché $x$ per evitare confusione con le coordinate utilizzate per definire la nostra curva ellittica.
 
   
 
-<<<<<<< HEAD
-Supponiamo che $\mathcal{E}$ sia una curva ellittica non singolare. Definiremo su $\mathcal{E}$ un'operazione binaria (addizione) che rende $\mathcal{E}$ un gruppo abeliano. 
-Il punto all'infinito, $\mathcal{O}$, sarà l'elemento neutro, per cui $P + \mathcal{O} = \mathcal{O} + P = P$ per ogni $P \in \mathcal{E}$.
-=======
-Supponiamo che $\mathcal{E}$ sia una curva ellittica non singolare. Definiremo su $\mathcal{E}$ un'operazione binaria /addizione) che rende $\mathcal{E}$ un gruppo abeliano.Il punto all'infinito, $\mathcal{O}$, sarà l'elemento neutro, per cui $P + \mathcal{O} = \mathcal{O} + P = P$ per ogni $P \in \mathcal{E}$.
->>>>>>> bf9ce461b6ea4e87228ae5140e4d6248490a935a
+Sia $\mathcal{E}$ la curva ellittica $y^2 = x^3 + x + 4$ su $\mathbb{F}_{25}$. I coefficienti di $\mathcal{E}$ appartengono tutti al sottocampo $\mathbb{F}_5$, ma vogliamo comunque considerare tutti i punti che soddisfano questa equazione le cui coordinate appartengono a $\mathbb{F}_{25}$. Come nell'Esempio 7.9, possiamo esaminare ogni possibile coordinata $x$ e determinare eventuali coordinate $y$ corrispondenti. I risultati di questi calcoli sono riportati nella Tabella 7.2.
 
   
 
-Supponiamo che $P, Q \in \mathcal{E}$, dove $P = (x_1, y_1)$ e $Q = (x_2, y_2)$. Consideriamo tre casi:
+Supponiamo di voler sommare il punto $(2, 3)$ al punto $(w + 1, 4w)$. Iniziamo quindi calcolando $\lambda$ come segue:
 
   
 
-1. $x_1 \neq x_2$
-    
-2. $x_1 = x_2$ e $y_1 = -y_2$
-    
-3. $x_1 = x_2$ e $y_1 = y_2$
-    
-
-<<<<<<< HEAD
-Nel caso 1, definiamo $\mathcal{L}$ come la retta passante per $P$ e $Q$. $\mathcal{L}$ interseca $\mathcal{E}$ in $P$ e $Q$, ed è facile vedere che $\mathcal{L}$ intersecherà $\mathcal{E}$ in un ulteriore punto, che chiamiamo $R'$. Se riflettiamo $R'$ rispetto all'asse $x$, otteniamo un punto che chiamiamo $R$. Definiamo $P + Q = R$.
+$$\begin{aligned} \lambda &= (4w - 3)(w + 1 - 2)^{-1}, \\ &= (4w + 2)(w + 4)^{-1}, \\ &= (4w + 2)(2w), \\ &= 3w^2 + 4w, \\ &= 2w + 4. \end{aligned}$$
 
   
 
-Ricaviamo una formula algebrica per calcolare $R$. Innanzitutto, l'equazione di $\mathcal{L}$ è $y = \lambda x + \nu$, dove il coefficiente angolare di $\mathcal{L}$ è
-=======
-Nel caso 1, definiamo $\mathcal{L}$ come la retta passante per $P$ e $Q$. $\mathcal{L}$ interseca $\mathcal{E}$ nei due punti $P$ e $Q$, ed è facile vedere che $\mathcal{L}$ intersecherà $\mathcal{E}$ in un ulteriore punto, che chiamiamo $R'$. Se riflettiamo $R'$ rispetto all'asse $x$, otteniamo un punto che chiamiamo $R$. Definiamo $P + Q = R$.
+Abbiamo quindi $(2, 3) + (w + 1, 4w) = (x_3, y_3)$, dove $x_3$ è dato da
 
   
 
-Ricaviamo una formula algebrica per calcolare $R$. Innanzitutto, l'equazione di $\mathcal{L}$ è $y = \lambda x + \nu$, dove la pendenza (coefficiente angolare) di $\mathcal{L}$ è
->>>>>>> bf9ce461b6ea4e87228ae5140e4d6248490a935a
+$$\begin{aligned} x_3 &= (2w + 4)^2 - 2 - (w - 1), \\ &= (4w^2 + w + 1) + 2 + 4w, \\ &= 4w^2 + 3, \\ &= 4w, \end{aligned}$$
 
   
 
-$$\lambda = \frac{y_2 - y_1}{x_2 - x_1},$$
-
-e
+e $y_3$ è dato da
 
   
 
-$$\nu = y_1 - \lambda x_1 = y_2 - \lambda x_2.$$
+$$\begin{aligned} y_3 &= (2w + 4)(2 - 4w) - 3, \\ &= 2w^2 + 3w, \\ &= 1. \end{aligned}$$
 
   
 
-Per trovare i punti in $\mathcal{E} \cap \mathcal{L}$, sostituiamo $y = \lambda x + \nu$ nell'equazione di $\mathcal{E}$, ottenendo:
+Pertanto, $(2, 3) + (w + 1, 4w) = (4w, 1)$. $\square$
 
   
 
-$$(\lambda x + \nu)^2 = x^3 + ax + b,$$
-
-che equivale a
-
-  
-
-$$x^3 - \lambda^2 x^2 + (a - 2\lambda\nu)x + b - \nu^2 = 0. \qquad (7.9)$$
-
-  
-
-Le radici dell'equazione (7.9) sono le coordinate $x$ dei punti in $\mathcal{E} \cap \mathcal{L}$. Conosciamo già due punti in $\mathcal{E} \cap \mathcal{L}$, ossia $P$ e $Q$. Pertanto $x_1$ e $x_2$ sono due radici dell'equazione (7.9).
-
-  
-
-Poiché l'equazione (7.9) è un'equazione cubica sui reali avente due radici reali, anche la terza radice, diciamo $x_3$, deve essere reale. La somma delle tre radici deve essere l'opposto del coefficiente del termine quadratico, cioè $\lambda^2$. Pertanto
-
-  
-
-$$x_3 = \lambda^2 - x_1 - x_2.$$
-
-  
-
-<<<<<<< HEAD
-$x_3$ è la coordinata $x$ del punto $R'$. Indicheremo la coordinata $y$ di $R'$ con $-y_3$, così la coordinata $y$ di $R$ sarà $y_3$. Un modo semplice per calcolare $y_3$ consiste nell'utilizzare il fatto che  $\lambda$, è determinata da due punti qualsiasi su $\mathcal{L}$. Se usiamo i punti $(x_1, y_1)$ e $(x_3, -y_3)$ per calcolare questa pendenza, otteniamo
-=======
-$x_3$ è la coordinata $x$ del punto $R'$. Indicheremo la coordinata $y$ di $R'$ con $-y_3$, così la coordinata $y$ di $R$ sarà $y_3$. Un modo semplice per calcolare $y_3$ consiste nell'utilizzare il fatto che la pendenza di $\mathcal{L}$, ovvero $\lambda$, è determinata da due punti qualsiasi su $\mathcal{L}$. Se usiamo i punti $(x_1, y_1)$ e $(x_3, -y_3)$ per calcolare questa pendenza, otteniamo
->>>>>>> bf9ce461b6ea4e87228ae5140e4d6248490a935a
-
-  
-
-$$\lambda = \frac{-y_3 - y_1}{x_3 - x_1},$$
-
-oppure
-
-  
-
-$$y_3 = \lambda(x_1 - x_3) - y_1.$$
-
-  
-
-Pertanto abbiamo ricavato una formula per $P + Q$ nel caso 1: se $x_1 \neq x_2$, allora $(x_1, y_1) + (x_2, y_2) = (x_3, y_3)$, dove
-
-  
-
-$$\begin{aligned} x_3 &= \lambda^2 - x_1 - x_2, \\ y_3 &= \lambda(x_1 - x_3) - y_1, \quad \text{e} \\ \lambda &= \frac{y_2 - y_1}{x_2 - x_1}. \end{aligned}$$
-
-  
-
-Il caso 2, in cui $x_1 = x_2$ e $y_1 = -y_2$, è semplice: definiamo $(x, y) + (x, -y) = \mathcal{O}$ per ogni $(x, y) \in \mathcal{E}$. Pertanto $(x, y)$ e $(x, -y)$ sono inversi l'uno dell'altro rispetto all'operazione di addizione sulla curva ellittica.
-
-  
-
-Resta da considerare il caso 3. Qui stiamo sommando un punto $P = (x_1, y_1)$ a sé stesso. Possiamo assumere che $y_1 \neq 0$, perché altrimenti ricadremmo nel caso 2. Il caso 3 viene gestito in modo molto simile al caso 1, con la differenza che definiamo $\mathcal{L}$ come la tangente a $\mathcal{E}$ nel punto $P$. Un po' di analisi matematica rende il calcolo piuttosto semplice. La pendenza di $\mathcal{L}$ può essere calcolata mediante derivazione implicita dell'equazione di $\mathcal{E}$:
-
-  
-
-$$2y\frac{dy}{dx} = 3x^2 + a.$$
-
-  
-
-Sostituendo $x = x_1, y = y_1$, vediamo che la pendenza della tangente è
-
-  
-
-$$\lambda = \frac{3x_1^2 + a}{2y_1}.$$
-
-  
-
-Il resto dell'analisi in questo caso è identico al caso 1. La formula ottenuta è la stessa, tranne per il fatto che $\lambda$ viene calcolato in modo diverso.
-
-  
-
-A questo punto dovrebbero essere chiare le seguenti proprietà dell'operazione di addizione, così come definita sopra:
-
-  
-
-<<<<<<< HEAD
-1. l'addizione è chiusa sull'insieme $\mathcal{E}$,
-    
-2. l'addizione è commutativa,
-    
-3. $\mathcal{O}$ è un elemento neutro rispetto all'addizione, e
-    
-4. ogni punto su $\mathcal{E}$ possiede un inverso rispetto all'addizione.
-    
-
-Per dimostrare che $(\mathcal{E}, +)$ è un gruppo abeliano, resta ancora da provare che l'addizione è associativa. Questo è piuttosto laborioso da dimostrare con metodi algebrici. La dimostrazione dell'associatività può essere resa più semplice utilizzando alcuni risultati di geometria; tuttavia, non tratteremo la dimostrazione in questa sede.
-
-
-
-
-=======
-1. l'addizione è chiusa sull'insieme $\mathcal{E}$, (dimostrazione segue da analisi dei 3 casi + regola su $\mathcal{O}$)
-    
-2. l'addizione è commutativa, (dimostrazione segue da analisi dei 3 casi + regola su $\mathcal{O}$)
-    
-3. $\mathcal{O}$ è un elemento neutro rispetto all'addizione, (dimostrazione segue da regola su $\mathcal{O}$) e
-    
-4. ogni punto su $\mathcal{E}$ possiede un inverso rispetto all'addizione. (dimostrazione segue da caso 2)
-    
-
-Per dimostrare che $(\mathcal{E}, +)$ è un gruppo abeliano, resta ancora da provare che l'addizione è associativa, ma non la facciamo.
-
-### 7.5.2 Curve Ellittiche Modulo un Primo
-
-Sia $p > 3$ un numero primo. Le curve ellittiche su $\mathbb{Z}_p$ possono essere definite nello stesso modo in cui sono state definite sui reali (e anche l'operazione di addizione viene definita in modo identico), a patto che tutte le operazioni su $\mathbb{R}$ siano sostituite dalle analoghe operazioni in $\mathbb{Z}_p$.
-
-  
-
-> **Definizione 7.4:** Sia $p > 3$ un numero primo. La curva ellittica $y^2 = x^3 + ax + b$ su $\mathbb{Z}_p$ è l'insieme delle soluzioni $(x, y) \in \mathbb{Z}_p \times \mathbb{Z}_p$ della congruenza
-> 
->   
-> 
-> $$y^2 \equiv x^3 + ax + b \pmod p, \qquad (7.10)$$
-> 
-> dove $a, b \in \mathbb{Z}_p$ sono costanti tali che $4a^3 + 27b^2 \not\equiv 0 \pmod p$, insieme a un punto speciale $\mathcal{O}$ chiamato **punto all'infinito**.
-> 
->   
-
-L'operazione di addizione su $\mathcal{E}$ è definita come segue (dove tutte le operazioni aritmetiche sono eseguite in $\mathbb{Z}_p$): supponiamo che $P = (x_1, y_1)$ e $Q = (x_2, y_2)$ siano punti su $\mathcal{E}$. Se $x_2 = x_1$ e $y_2 = -y_1$, allora $P + Q = \mathcal{O}$; altrimenti $P + Q = (x_3, y_3)$, dove
-
-  
-
-$$\begin{aligned} x_3 &= \lambda^2 - x_1 - x_2 \\ y_3 &= \lambda(x_1 - x_3) - y_1, \end{aligned}$$
-
-e
-
-  
-
-$$\lambda = \begin{cases} (y_2 - y_1)(x_2 - x_1)^{-1}, & \text{se } P \neq Q \\ (3x_1^2 + a)(2y_1)^{-1}, & \text{se } P = Q. \end{cases}$$
-
-Infine, si definisce
-
-  
-
-$$P + \mathcal{O} = \mathcal{O} + P = P$$
-
-per ogni $P \in \mathcal{E}$.
-
-  
-
-Si noti che l'addizione di punti su una curva ellittica su $\mathbb{Z}_p$ non possiede la bella interpretazione geometrica che ha invece su una curva ellittica sui reali. Tuttavia, le stesse formule possono essere usate per definire l'addizione, e la coppia risultante $(\mathcal{E}, +)$ forma ancora un gruppo abeliano.
-
-  
-
-Esaminiamo un piccolo esempio.
-
-  
-
-**Esempio 7.9** Sia $\mathcal{E}$ la curva ellittica $y^2 = x^3 + x + 6$ su $\mathbb{Z}_{11}$. Determiniamo innanzitutto i punti su $\mathcal{E}$. Ciò può essere fatto esaminando ogni possibile $x \in \mathbb{Z}_{11}$, calcolando $x^3 + x + 6 \bmod 11$ e poi provando a risolvere l'equazione (7.10) rispetto a $y$. Per un dato $x$, possiamo verificare se $z = x^3 + x + 6 \bmod 11$ è un residuo quadratico applicando il criterio di Eulero. Ricordiamo dalla Sezione 6.8 che esiste una formula esplicita per calcolare le radici quadrate dei residui quadratici modulo $p$ per i primi $p \equiv 3 \pmod 4$. Applicando questa formula, otteniamo che le radici quadrate di un residuo quadratico $z$ sono $\pm z^{(11+1)/4} \bmod 11 = \pm z^3 \bmod 11$.
-
-  
-
-I risultati di questi calcoli sono riportati nella Tabella 7.1.
-
-  
-
-$\mathcal{E}$ contiene $13$ punti. Poiché ogni gruppo di ordine primo è ciclico, ne segue che $\mathcal{E}$ è isomorfo a $\mathbb{Z}_{13}$, e qualsiasi punto diverso dal punto all'infinito è un generatore di $\mathcal{E}$. Supponiamo di prendere il generatore $\alpha = (2, 7)$. Allora possiamo calcolare le "potenze" di $\alpha$ (che scriveremo come multipli di $\alpha$, poiché l'operazione di gruppo è additiva).
-
-  
-
-Per calcolare $2\alpha = (2, 7) + (2, 7)$, calcoliamo dapprima
-
-  
-
-$$\begin{aligned} \lambda &= (3 \times 2^2 + 1)(2 \times 7)^{-1} \bmod 11 \\ &= 2 \times 3^{-1} \bmod 11 \\ &= 2 \times 4 \bmod 11 \\ &= 8. \end{aligned}$$
-
-Quindi abbiamo
-
-  
-
-$$\begin{aligned} x_3 &= 8^2 - 2 - 2 \bmod 11 \\ &= 5 \end{aligned}$$
-
-e
-
-  
-
-$$\begin{aligned} y_3 &= 8(2 - 5) - 7 \bmod 11 \\ &= 2, \end{aligned}$$
-
-pertanto $2\alpha = (5, 2)$.
-
-  
-
-Il multiplo successivo sarà $3\alpha = 2\alpha + \alpha = (5, 2) + (2, 7)$. Di nuovo, iniziamo calcolando $\lambda$, che in questa situazione si ottiene come segue:
-
-  
-
-$$\begin{aligned} \lambda &= (7 - 2)(2 - 5)^{-1} \bmod 11 \\ &= 5 \times 8^{-1} \bmod 11 \\ &= 5 \times 7 \bmod 11 \\ &= 2. \end{aligned}$$
-
-Quindi abbiamo
-
-  
-
-$$\begin{aligned} x_3 &= 2^2 - 5 - 2 \bmod 11 \\ &= 8 \end{aligned}$$
-
-e
-
-  
-
-$$\begin{aligned} y_3 &= 2(5 - 8) - 2 \bmod 11 \\ &= 3, \end{aligned}$$
-
-pertanto $3\alpha = (8, 3)$.
-
-  
-
-Continuando in questo modo, si possono calcolare i rimanenti multipli come segue:
-
-  
-
-$$\begin{array}{lll} \alpha = (2, 7) & 2\alpha = (5, 2) & 3\alpha = (8, 3) \\ 4\alpha = (10, 2) & 5\alpha = (3, 6) & 6\alpha = (7, 9) \\ 7\alpha = (7, 2) & 8\alpha = (3, 5) & 9\alpha = (10, 9) \\ 10\alpha = (8, 8) & 11\alpha = (5, 9) & 12\alpha = (2, 4) \end{array}$$
-
-Pertanto, come già sapevamo, $\alpha = (2, 7)$ è effettivamente un elemento primitivo.
->>>>>>> bf9ce461b6ea4e87228ae5140e4d6248490a935a
+(Attenzione a un piccolo refuso di stampa dello Stinson nella prima riga di $x_3$: il libro scrive `-(w - 1)`, ma la coordinata del secondo punto è $x_2 = w + 1$, quindi deve essere `-(w + 1)`. Nella seconda riga il calcolo torna subito giusto, perché $-2 - (w + 1) = -w - 3 \equiv 4w + 2 \pmod 5$, e la riduzione finale usa la regola del campo quoziente $w^2 = -4w - 2 \equiv w + 3 \pmod 5$.)

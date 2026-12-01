@@ -230,8 +230,19 @@ _(Sintesi integrata da Stinson, Appendice A.3, e Lidl & Niederreiter, Cap. 1, §
         
         che è un _finite multiplicative group_ di ordine $\vert{}\mathbb{Z}_n^*\vert{} = \phi(n)$ (da cui l'**Euler's Theorem**: $a^{\phi(n)} \equiv 1 \pmod n$ per ogni $a \in \mathbb{Z}_n^*$).
         
-          
-        
+
+> [!abstract] Funzione Totiente di Eulero ($\phi(n)$) e confronto $n$ primo vs composto
+> La **Euler phi-function** (o funzione totiente) $\phi(n)$ conta quanti interi in $\{1, 2, \dots, n - 1\}$ sono coprimi con $n$, cioè il numero di elementi invertibili in $\mathbb{Z}_n$:
+>
+> $$\phi(n) = |\mathbb{Z}_n^*| = |\{a \in \mathbb{Z}_n : \gcd(a, n) = 1\}|$$
+>
+> - **Se $n = p$ è primo:** ogni intero da $1$ a $p - 1$ è coprimo con $p$ (si esclude solo lo $0$), quindi $\mathbb{Z}_p^* = \{1, 2, \dots, p - 1\}$ e $\phi(p) = p - 1$.
+> - **Se $n$ è composto:** oltre allo $0$, si escludono anche tutti gli elementi con $\gcd(a, n) > 1$, quindi $\phi(n) < n - 1$ (es. per $n = 4$ si escludono $0$ e $2$, per cui $\mathbb{Z}_4^* = \{1, 3\}$ e $\phi(4) = 2$).
+> - **Formule rapide di calcolo:**
+>   - **$n = p$ primo:** $\phi(p) = p - 1$
+>   - **$n = p^k$ potenza di primo:** $\phi(p^k) = p^{k-1}(p - 1)$
+>   - **$n = pq$ con $p, q$ primi distinti:** $\phi(pq) = (p - 1)(q - 1)$
+>   - **Caso generale ($n = \prod p_i^{e_i}$):** $\phi(n) = \prod p_i^{e_i - 1}(p_i - 1)$
 
 > [!example] Esempio A.3.3 (Anelli Commutativi e Non Commutativi in Crittografia)
 > 
