@@ -932,3 +932,159 @@ La complessità asintotica dell'`INDEX CALCULUS ALGORITHM` è **sub-esponenziale
 - **Fase 2 (Calcolo di un singolo logaritmo discreto $\log_\alpha \beta$):**
     
     $$O\left(e^{(1/2+o(1))\sqrt{\ln p \ln \ln p}}\right)$$
+
+
+
+forse qui calcolo indice di joux
+
+
+### 7.5 Curve Ellittiche
+
+Le curve ellittiche sono descritte dall'insieme delle soluzioni di determinate equazioni in due variabili. Le curve ellittiche definite modulo un numero primo $p$ sono importanti nella crittografia a chiave pubblica. Iniziamo esaminando brevemente le curve ellittiche definite sui numeri reali, poiché alcuni dei concetti di base sono più facili da motivare in questo contesto.
+
+  
+
+#### 7.5.1 Curve Ellittiche sui Reali
+
+> **Definizione 7.3:** Siano $a, b \in \mathbb{R}$ costanti tali che $4a^3 + 27b^2 \neq 0$. Una **curva ellittica non singolare** è l'insieme $\mathcal{E}$ delle soluzioni $(x, y) \in \mathbb{R} \times \mathbb{R}$ dell'equazione
+> 
+>   
+> 
+> $$y^2 = x^3 + ax + b, \qquad (7.8)$$
+> 
+> insieme a un punto speciale $\mathcal{O}$ chiamato **punto all'infinito**.
+> 
+>   
+
+Esempio di curva ellittica $y^2 = x^3 - 4x$.
+
+  ![[Pasted image 20261129162802.png]]
+
+Si può dimostrare che la condizione $4a^3 + 27b^2 \neq 0$ è necessaria e sufficiente per garantire che l'equazione $x^3 + ax + b = 0$ abbia tre radici distinte (che possono essere numeri reali o complessi). Se $4a^3 + 27b^2 = 0$, la curva ellittica corrispondente è chiamata **curva ellittica singolare**.
+
+  
+
+Supponiamo che $\mathcal{E}$ sia una curva ellittica non singolare. Definiremo su $\mathcal{E}$ un'operazione binaria (addizione) che rende $\mathcal{E}$ un gruppo abeliano. 
+Il punto all'infinito, $\mathcal{O}$, sarà l'elemento neutro, per cui $P + \mathcal{O} = \mathcal{O} + P = P$ per ogni $P \in \mathcal{E}$.
+
+  
+
+Supponiamo che $P, Q \in \mathcal{E}$, dove $P = (x_1, y_1)$ e $Q = (x_2, y_2)$. Consideriamo tre casi:
+
+  
+
+1. $x_1 \neq x_2$
+    
+2. $x_1 = x_2$ e $y_1 = -y_2$
+    
+3. $x_1 = x_2$ e $y_1 = y_2$
+    
+
+Nel caso 1, definiamo $\mathcal{L}$ come la retta passante per $P$ e $Q$. $\mathcal{L}$ interseca $\mathcal{E}$ in $P$ e $Q$, ed è facile vedere che $\mathcal{L}$ intersecherà $\mathcal{E}$ in un ulteriore punto, che chiamiamo $R'$. Se riflettiamo $R'$ rispetto all'asse $x$, otteniamo un punto che chiamiamo $R$. Definiamo $P + Q = R$.
+
+  
+
+Ricaviamo una formula algebrica per calcolare $R$. Innanzitutto, l'equazione di $\mathcal{L}$ è $y = \lambda x + \nu$, dove il coefficiente angolare di $\mathcal{L}$ è
+
+  
+
+$$\lambda = \frac{y_2 - y_1}{x_2 - x_1},$$
+
+e
+
+  
+
+$$\nu = y_1 - \lambda x_1 = y_2 - \lambda x_2.$$
+
+  
+
+Per trovare i punti in $\mathcal{E} \cap \mathcal{L}$, sostituiamo $y = \lambda x + \nu$ nell'equazione di $\mathcal{E}$, ottenendo:
+
+  
+
+$$(\lambda x + \nu)^2 = x^3 + ax + b,$$
+
+che equivale a
+
+  
+
+$$x^3 - \lambda^2 x^2 + (a - 2\lambda\nu)x + b - \nu^2 = 0. \qquad (7.9)$$
+
+  
+
+Le radici dell'equazione (7.9) sono le coordinate $x$ dei punti in $\mathcal{E} \cap \mathcal{L}$. Conosciamo già due punti in $\mathcal{E} \cap \mathcal{L}$, ossia $P$ e $Q$. Pertanto $x_1$ e $x_2$ sono due radici dell'equazione (7.9).
+
+  
+
+Poiché l'equazione (7.9) è un'equazione cubica sui reali avente due radici reali, anche la terza radice, diciamo $x_3$, deve essere reale. La somma delle tre radici deve essere l'opposto del coefficiente del termine quadratico, cioè $\lambda^2$. Pertanto
+
+  
+
+$$x_3 = \lambda^2 - x_1 - x_2.$$
+
+  
+
+$x_3$ è la coordinata $x$ del punto $R'$. Indicheremo la coordinata $y$ di $R'$ con $-y_3$, così la coordinata $y$ di $R$ sarà $y_3$. Un modo semplice per calcolare $y_3$ consiste nell'utilizzare il fatto che  $\lambda$, è determinata da due punti qualsiasi su $\mathcal{L}$. Se usiamo i punti $(x_1, y_1)$ e $(x_3, -y_3)$ per calcolare questa pendenza, otteniamo
+
+  
+
+$$\lambda = \frac{-y_3 - y_1}{x_3 - x_1},$$
+
+oppure
+
+  
+
+$$y_3 = \lambda(x_1 - x_3) - y_1.$$
+
+  
+
+Pertanto abbiamo ricavato una formula per $P + Q$ nel caso 1: se $x_1 \neq x_2$, allora $(x_1, y_1) + (x_2, y_2) = (x_3, y_3)$, dove
+
+  
+
+$$\begin{aligned} x_3 &= \lambda^2 - x_1 - x_2, \\ y_3 &= \lambda(x_1 - x_3) - y_1, \quad \text{e} \\ \lambda &= \frac{y_2 - y_1}{x_2 - x_1}. \end{aligned}$$
+
+  
+
+Il caso 2, in cui $x_1 = x_2$ e $y_1 = -y_2$, è semplice: definiamo $(x, y) + (x, -y) = \mathcal{O}$ per ogni $(x, y) \in \mathcal{E}$. Pertanto $(x, y)$ e $(x, -y)$ sono inversi l'uno dell'altro rispetto all'operazione di addizione sulla curva ellittica.
+
+  
+
+Resta da considerare il caso 3. Qui stiamo sommando un punto $P = (x_1, y_1)$ a sé stesso. Possiamo assumere che $y_1 \neq 0$, perché altrimenti ricadremmo nel caso 2. Il caso 3 viene gestito in modo molto simile al caso 1, con la differenza che definiamo $\mathcal{L}$ come la tangente a $\mathcal{E}$ nel punto $P$. Un po' di analisi matematica rende il calcolo piuttosto semplice. La pendenza di $\mathcal{L}$ può essere calcolata mediante derivazione implicita dell'equazione di $\mathcal{E}$:
+
+  
+
+$$2y\frac{dy}{dx} = 3x^2 + a.$$
+
+  
+
+Sostituendo $x = x_1, y = y_1$, vediamo che la pendenza della tangente è
+
+  
+
+$$\lambda = \frac{3x_1^2 + a}{2y_1}.$$
+
+  
+
+Il resto dell'analisi in questo caso è identico al caso 1. La formula ottenuta è la stessa, tranne per il fatto che $\lambda$ viene calcolato in modo diverso.
+
+  
+
+A questo punto dovrebbero essere chiare le seguenti proprietà dell'operazione di addizione, così come definita sopra:
+
+  
+
+1. l'addizione è chiusa sull'insieme $\mathcal{E}$,
+    
+2. l'addizione è commutativa,
+    
+3. $\mathcal{O}$ è un elemento neutro rispetto all'addizione, e
+    
+4. ogni punto su $\mathcal{E}$ possiede un inverso rispetto all'addizione.
+    
+
+Per dimostrare che $(\mathcal{E}, +)$ è un gruppo abeliano, resta ancora da provare che l'addizione è associativa. Questo è piuttosto laborioso da dimostrare con metodi algebrici. La dimostrazione dell'associatività può essere resa più semplice utilizzando alcuni risultati di geometria; tuttavia, non tratteremo la dimostrazione in questa sede.
+
+
+
+
