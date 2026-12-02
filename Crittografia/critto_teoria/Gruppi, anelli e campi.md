@@ -26,6 +26,39 @@
 >       
 >     
 
+- **Definizione A.1.4 (Inverso Moltiplicativo Modulo $m$):** Siano $a$ un intero e $m$ un intero positivo. Un intero $b \in \mathbb{Z}_m$ si dice **inverso moltiplicativo** (_multiplicative inverse_) di $a$ modulo $m$, denotato con $a^{-1} \bmod m$, se soddisfa:
+
+  $$a \cdot b \equiv 1 \pmod m$$
+
+  L'inverso moltiplicativo di $a$ modulo $m$ esiste (ed è unico in $\mathbb{Z}_m$) **se e solo se** $a$ e $m$ sono coprimi, ovvero $\gcd(a, m) = 1$.
+
+- **Calcolo Generale (`EXTENDED EUCLIDEAN ALGORITHM`):** Per numeri grandi, l'inverso $a^{-1} \bmod m$ si calcola in tempo polinomiale tramite l'`EXTENDED EUCLIDEAN ALGORITHM`, che trova due interi $s, t \in \mathbb{Z}$ tali da soddisfare l'**identità di Bézout** $sa + tm = \gcd(a, m) = 1$. Riducendo modulo $m$, il termine $tm$ si annulla e si ottiene $sa \equiv 1 \pmod m$, da cui:
+
+  $$a^{-1} \equiv s \bmod m$$
+
+- **Trucchi di Calcolo Rapido a Mano (senza Euclideo Esteso):** Quando i numeri sono piccoli o hanno una struttura favorevole, conviene ricavare $a^{-1} \bmod m$ direttamente con uno dei seguenti quattro metodi:
+
+  1. **Formula del multiplo $(1 + km)/a$:** Poiché $a \cdot x \equiv 1 \pmod m$ equivale a $a \cdot x = 1 + km$ per qualche intero $k \ge 0$, si provano piccoli valori $k = 1, 2, 3, \dots$ finché $1 + km$ non risulta divisibile esattamente per $a$; il quoziente $x = (1 + km)/a$ è l'inverso cercato.
+  2. **Sostituzione con il rappresentante negativo ($a - m$):** Se $a$ è vicino a $m$, conviene riscriverlo come $a \equiv -(m - a) \pmod m$ e usare la proprietà $(-c)^{-1} \equiv -(c^{-1}) \pmod m$. In particolare, per $a = m - 1 \equiv -1 \pmod m$ vale sempre $(m - 1)^{-1} \equiv m - 1 \pmod m$.
+  3. **Scomposizione in fattori ($(bc)^{-1} \equiv b^{-1} c^{-1} \pmod m$):** Se $a$ è composto ($a = b \cdot c$), si possono calcolare separatamente gli inversi più piccoli $b^{-1}$ e $c^{-1}$ modulo $m$ e poi moltiplicarli tra loro riducendo modulo $m$.
+  4. **Piccolo Teorema di Fermat (solo per modulo $m = p$ primo):** Se $p$ è primo e $a \not\equiv 0 \pmod p$, allora $a^{p-1} \equiv 1 \pmod p \implies a \cdot a^{p-2} \equiv 1 \pmod p$, da cui:
+
+     $$a^{-1} \equiv a^{p-2} \pmod p$$
+
+     *(Utile soprattutto per piccoli primi $p$, o via `SQUARE-AND-MULTIPLY` quando si dispone già dell'esponenziazione modulare.)*
+
+> [!example] Esempio A.1.5 (Calcolo rapido di inversi modulari a mano)
+> - **Metodo 1 – Formula $(1 + km)/a$:** Calcoliamo $7^{-1} \bmod 26$. Proviamo $k = 1, 2, 3, 4$:
+>   - $k = 1 \to 27$, $k = 2 \to 53$, $k = 3 \to 79$ (non divisibili per $7$);
+>   - $k = 4 \to 1 + 4 \times 26 = 105$, e $105 / 7 = \mathbf{15}$. Dunque $7^{-1} \bmod 26 = 15$.
+> - **Metodo 2 – Rappresentante negativo:** Calcoliamo $23^{-1} \bmod 26$. Poiché $23 \equiv -3 \pmod{26}$ e $3^{-1} \bmod 26 = (1 + 26)/3 = 9$, otteniamo:
+>   $$23^{-1} \equiv (-3)^{-1} \equiv -9 \equiv 26 - 9 = \mathbf{17} \pmod{26}$$
+>   *(Verifica: $23 \times 17 = 391 = 15 \times 26 + 1 \equiv 1 \pmod{26}$.)*
+> - **Metodo 3 – Scomposizione in fattori:** Calcoliamo $6^{-1} \bmod 29$ scrivendo $6 = 2 \times 3$:
+>   - $2^{-1} \bmod 29 = (1 + 29)/2 = 15$ e $3^{-1} \bmod 29 = (1 + 29)/3 = 10$;
+>   - $6^{-1} \equiv 15 \times 10 = 150 \equiv \mathbf{5} \pmod{29}$ *(poiché $6 \times 5 = 30 \equiv 1 \pmod{29}$)*.
+> - **Metodo 4 – Piccolo Teorema di Fermat:** Calcoliamo $3^{-1} \bmod 7$. Poiché $7$ è primo:
+>   $$3^{-1} \equiv 3^{7-2} = 3^5 \equiv (3^2)^2 \cdot 3 \equiv 2^2 \cdot 3 = 12 \equiv \mathbf{5} \pmod 7$$
 ## A.2 Gruppi
 
 ### 1. Definizione di Gruppo, Gruppo Abeliano e Notazioni
@@ -561,7 +594,7 @@ _(Sintesi integrata da Stinson, Appendice A.4, e Lidl & Niederreiter, Cap. 1, §
 
   In modo equivalente, è un anello commutativo con identità $e \neq 0$ privo di **divisori dello zero**. Se $R$ possiede un numero finito di elementi, viene chiamato **dominio di integrità finito** (_finite integral domain_).
 
-  - _Osservazione (L&N, Cap. 1, §2):_ Ogni **campo** è in particolare un dominio di integrità: se $ab = 0$ con $a \neq 0$, moltiplicando entrambi i membri per l'inverso $a^{-1}$ si ottiene $b = eb = (a^{-1}a)b = a^{-1}(ab) = a^{-1} \cdot 0 = 0$. Il viceversa non vale in generale per anelli infiniti (ad esempio $\mathbb{Z}$ è un dominio di integrità ma non è un campo), mentre vale sempre nel caso finito.
+  - _Osservazione (L&N, Cap. 1, §2):_ Ogni **campo** è in particolare un dominio di integrità: se $ab = 0$ con $a \neq 0$, moltiplicando entrambi i membri per l'inverso $a^{-1}$ si ottiene $b = eb = (a^{-1}a)b = a^{-1}(ab) = a^{-1} \cdot 0 = 0$. Il viceversa non vale in generale per anelli infiniti mentre vale sempre nel caso finito.
 
 - **Teorema 1.31 L&N (Ogni dominio di integrità finito è un campo):** Ogni **dominio di integrità finito** (_finite integral domain_) è un **campo** (_field_).
 

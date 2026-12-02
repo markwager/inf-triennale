@@ -1073,7 +1073,7 @@ poiché $x^3 = w$. Questa è una nuova relazione tra elementi della *factor base
 
 ## Parte IV: Curve Ellittiche (Elliptic Curves)
 
-### 7.5 Introduzione
+### 7.5 Introduzione (Introduction)
 
 Le **curve ellittiche** (*elliptic curves*) sono descritte dall'insieme delle soluzioni di determinate equazioni in due variabili. Le curve ellittiche definite modulo un numero primo $p$ rivestono un'importanza centrale nella crittografia a chiave pubblica. Iniziamo esaminando brevemente le curve ellittiche definite sui numeri reali, poiché alcuni dei concetti di base sono più facili da motivare in questo contesto.
 
@@ -1247,46 +1247,77 @@ Sia $p > 3$ un numero primo. Le curve ellittiche su $\mathbb{Z}_p$ si definiscon
 >      \end{array}$$
 >      *(Osservazione: $12\alpha = (2, 4) = (2, -7 \bmod 11) = -\alpha$, quindi $13\alpha = 12\alpha + \alpha = \mathcal{O}$, a conferma che $\alpha = (2, 7)$ ha ordine $13$ ed è un elemento primitivo.)*
 
-### 7.5.3 Curve Ellittiche su Campi Finiti
+---
 
-Abbiamo visto esempi di curve ellittiche su $\mathbb{Z}_p$. È anche possibile considerare curve ellittiche su $\mathbb{F}_{p^n}$, con la regola di addizione definita allo stesso modo. (Tuttavia, sono necessarie alcune modifiche alle relative formule quando $p = 2$ oppure $p = 3$.)
+### 7.5.3 Curve Ellittiche su Campi Finiti (Elliptic Curves over Finite Fields)
+
+La costruzione delle curve ellittiche si estende direttamente da $\mathbb{Z}_p$ a qualsiasi **finite field** (campo finito) $\mathbb{F}_{p^n}$:
+
+- **Estensione delle formule:** Su $\mathbb{F}_{p^n}$ la regola di addizione tra punti è definita esattamente nello stesso modo visto per $\mathbb{Z}_p$, sostituendo l'aritmetica modulo $p$ con le operazioni del campo finito $\mathbb{F}_{p^n}$.
+- **Eccezioni di caratteristica piccola:** Quando la caratteristica del campo è $p = 2$ oppure $p = 3$, sono necessarie alcune modifiche all'equazione della curva e alle relative formule di addizione.
+
+> [!example] Example 7.10 (Curva Ellittica $y^2 = x^3 + x + 4$ su $\mathbb{F}_{25}$)
+> - **Costruzione del campo $\mathbb{F}_{25}$:** Poiché il polinomio $x^2 + 4x + 2$ è irriducibile su $\mathbb{F}_5$, costruiamo il campo finito come $\mathbb{F}_{25} = \mathbb{Z}_5[x]/(x^2 + 4x + 2)$. Per evitare confusione con le coordinate $(x, y)$ dei punti sulla curva, indichiamo l'indeterminata con $w$: ogni elemento di $\mathbb{F}_{25}$ si scrive quindi nella forma $cw + d$ con $c, d \in \mathbb{F}_5$ (e vale la regola di riduzione $w^2 = -4w - 2 \equiv w + 3 \pmod 5$).
+> - **Definizione della curva $\mathcal{E}$:** Consideriamo la curva ellittica $y^2 = x^3 + x + 4$ su $\mathbb{F}_{25}$. Sebbene i coefficienti di $\mathcal{E}$ appartengano tutti al sottocampo $\mathbb{F}_5$, cerchiamo tutte le coppie $(x, y) \in \mathbb{F}_{25} \times \mathbb{F}_{25}$ che soddisfano l'equazione (esaminando ogni coordinata $x \in \mathbb{F}_{25}$ e determinando le eventuali coordinate $y$ corrispondenti, come nella Tabella 7.2 dello Stinson).
+> - **Addizione dei punti $(2, 3) + (w + 1, 4w)$:**
+>   1. **Calcolo della pendenza $\lambda$:**
+>      $$\begin{aligned}
+>      \lambda &= (4w - 3)(w + 1 - 2)^{-1} \\
+>      &= (4w + 2)(w + 4)^{-1} \\
+>      &= (4w + 2)(2w) \\
+>      &= 3w^2 + 4w \\
+>      &= 2w + 4
+>      \end{aligned}$$
+>   2. **Calcolo della coordinata $x_3$:**
+>      $$\begin{aligned}
+>      x_3 &= (2w + 4)^2 - 2 - (w + 1) \\
+>      &= (4w^2 + w + 1) + 2 + 4w \\
+>      &= 4w^2 + 3 \\
+>      &= 4w
+>      \end{aligned}$$
+>      *(Nota: nella prima riga lo Stinson stampa per refuso `-(w - 1)` anziché `-(w + 1)`, ma dalla seconda riga in poi il calcolo prosegue correttamente con $-2 - (w + 1) = -w - 3 \equiv 4w + 2 \pmod 5$.)*
+>   3. **Calcolo della coordinata $y_3$:**
+>      $$\begin{aligned}
+>      y_3 &= (2w + 4)(2 - 4w) - 3 \\
+>      &= 2w^2 + 3w \\
+>      &= 1
+>      \end{aligned}$$
+>   Pertanto, in $\mathcal{E}(\mathbb{F}_{25})$ si ottiene $(2, 3) + (w + 1, 4w) = (4w, 1)$.
+
+---
+
+### 7.5.4 Proprietà delle Curve Ellittiche (Properties of Elliptic Curves)
+
+#### Ordine della Curva: Teorema di Hasse e Algoritmo di Schoof
+
+Una curva ellittica $\mathcal{E}$ definita su un campo finito $\mathbb{F}_q$ (dove $q = p^n$ con $p$ primo) contiene all'incirca $q$ punti. Più precisamente, il numero esatto di punti $\#\mathcal{E}$ è vincolato dal seguente risultato:
+
+> [!important] Teorema di Hasse (Hasse's Theorem)
+> Sia $\mathcal{E}$ una curva ellittica definita sul campo finito $\mathbb{F}_q$ (con $q = p^n$, $p$ primo). Il numero di punti su $\mathcal{E}$, denotato con $\#\mathcal{E}$, soddisfa la disuguaglianza:
+>
+> $$q + 1 - 2\sqrt{q} \le \#\mathcal{E} \le q + 1 + 2\sqrt{q}$$
+
+- **Calcolo esatto di $\#\mathcal{E}$ (Algoritmo di Schoof):** Determinare il valore preciso di $\#\mathcal{E}$ è più complesso rispetto alla stima fornita dal Teorema di Hasse, ma è comunque eseguibile in modo efficiente tramite l'**algoritmo di Schoof**. L'algoritmo è in tempo polinomiale in $\log q$, con una complessità pari a **$O((\log q)^8)$ operazioni su bit**, risultando pratico anche per valori di $q$ composti da diverse centinaia di cifre.
+
+#### Struttura del Gruppo $(\mathcal{E}, +)$
+
+Una volta calcolato $\#\mathcal{E}$, l'obiettivo crittografico è individuare un **cyclic subgroup** (sottogruppo ciclico) di $\mathcal{E}$ in cui il problema del **Discrete Logarithm** sia intrattabile. La struttura algebrica del gruppo $(\mathcal{E}, +)$ è caratterizzata dal seguente teorema:
+
+> [!important] Theorem 7.1 (Struttura del Gruppo di una Curva Ellittica su $\mathbb{F}_q$)
+> Sia $\mathcal{E}$ una curva ellittica definita su $\mathbb{F}_q$, dove $q = p^n$ per qualche primo $p$. Allora esistono interi positivi $n_1$ e $n_2$ tali che $(\mathcal{E}, +)$ è isomorfo a $\mathbb{Z}_{n_1} \times \mathbb{Z}_{n_2}$. Inoltre:
+>
+> $$n_2 \mid n_1$$
+
+- **Condizioni di ciclicità:** Nel **Theorem 7.1** è ammesso il caso $n_2 = 1$: in particolare, $n_2 = 1$ **se e solo se** $\mathcal{E}$ è un **cyclic group** (gruppo ciclico). Di conseguenza, se $\#\mathcal{E}$ è un numero primo oppure il prodotto di numeri primi distinti, allora $\mathcal{E}$ è necessariamente un gruppo ciclico.
+- **Impiego in ElGamal:** In ogni caso, una volta calcolati $n_1$ e $n_2$, si ha la garanzia che $(\mathcal{E}, +)$ contenga un sottogruppo ciclico isomorfo a $\mathbb{Z}_{n_1}$, utilizzabile come ambiente per implementare un **ElGamal Cryptosystem**.
+
+#### Sicurezza del Logaritmo Discreto, Curve Deboli e Parametri Raccomandati
+
+- **Assenza di `INDEX CALCULUS ALGORITHM`:** Gli algoritmi generici (come Pollard Rho e Pohlig-Hellman) si applicano al problema del **Discrete Logarithm** su curve ellittiche, ma **non è noto alcun adattamento** dell'`INDEX CALCULUS ALGORITHM` al contesto delle curve ellittiche.
+- **Classi di curve deboli da evitare:** Esistono tuttavia particolari famiglie di curve sulle quali il logaritmo discreto può essere risolto in modo efficiente:
+  1. **Curve ellittiche supersingolari (*supersingular elliptic curves*) – Tecnica MOV:** Metodo dovuto a **Menezes, Okamoto e Vanstone** (descritto nella Sezione 7.5.5) che sfrutta un isomorfismo esplicito tra sottogruppi di curve ellittiche e campi finiti per ottenere algoritmi efficienti su alcuni esempi particolari di curve supersingolari (originariamente proposte per l'uso crittografico).
+  2. **Curve di traccia uno (*curves of trace one*):** Curve ellittiche definite su $\mathbb{Z}_p$ (con $p$ primo) aventi esattamente $\#\mathcal{E} = p$ punti; su queste curve il problema del Logaritmo Discreto può essere risolto facilmente.
+- **Parametri raccomandati:** Evitando le classi di curve deboli sopra elencate, una curva ellittica dotata di un sottogruppo ciclico di dimensione pari a circa **$2^{224}$** fornisce un ambiente sicuro per un crittosistema, a condizione che l'ordine del sottogruppo sia divisibile per almeno un **fattore primo grande** (al fine di proteggersi da un attacco tramite l'algoritmo di **Pohlig-Hellman**).
 
   
 
-**Esempio 7.10** Consideriamo una curva ellittica su $\mathbb{F}_{25}$. Iniziamo osservando che il polinomio $x^2 + 4x + 2$ è irriducibile su $\mathbb{F}_5$; pertanto, possiamo costruire $\mathbb{F}_{25}$ come $\mathbb{Z}_5[x]/(x^2 + 4x + 2)$. Gli elementi di $\mathbb{F}_{25}$ possono essere scritti nella forma $cw + d$, dove $c, d \in \mathbb{F}_5$ e usiamo l'indeterminata $w$ anziché $x$ per evitare confusione con le coordinate utilizzate per definire la nostra curva ellittica.
-
-  
-
-Sia $\mathcal{E}$ la curva ellittica $y^2 = x^3 + x + 4$ su $\mathbb{F}_{25}$. I coefficienti di $\mathcal{E}$ appartengono tutti al sottocampo $\mathbb{F}_5$, ma vogliamo comunque considerare tutti i punti che soddisfano questa equazione le cui coordinate appartengono a $\mathbb{F}_{25}$. Come nell'Esempio 7.9, possiamo esaminare ogni possibile coordinata $x$ e determinare eventuali coordinate $y$ corrispondenti. I risultati di questi calcoli sono riportati nella Tabella 7.2.
-
-  
-
-Supponiamo di voler sommare il punto $(2, 3)$ al punto $(w + 1, 4w)$. Iniziamo quindi calcolando $\lambda$ come segue:
-
-  
-
-$$\begin{aligned} \lambda &= (4w - 3)(w + 1 - 2)^{-1}, \\ &= (4w + 2)(w + 4)^{-1}, \\ &= (4w + 2)(2w), \\ &= 3w^2 + 4w, \\ &= 2w + 4. \end{aligned}$$
-
-  
-
-Abbiamo quindi $(2, 3) + (w + 1, 4w) = (x_3, y_3)$, dove $x_3$ è dato da
-
-  
-
-$$\begin{aligned} x_3 &= (2w + 4)^2 - 2 - (w - 1), \\ &= (4w^2 + w + 1) + 2 + 4w, \\ &= 4w^2 + 3, \\ &= 4w, \end{aligned}$$
-
-  
-
-e $y_3$ è dato da
-
-  
-
-$$\begin{aligned} y_3 &= (2w + 4)(2 - 4w) - 3, \\ &= 2w^2 + 3w, \\ &= 1. \end{aligned}$$
-
-  
-
-Pertanto, $(2, 3) + (w + 1, 4w) = (4w, 1)$. $\square$
-
-  
-
-(Attenzione a un piccolo refuso di stampa dello Stinson nella prima riga di $x_3$: il libro scrive `-(w - 1)`, ma la coordinata del secondo punto è $x_2 = w + 1$, quindi deve essere `-(w + 1)`. Nella seconda riga il calcolo torna subito giusto, perché $-2 - (w + 1) = -w - 3 \equiv 4w + 2 \pmod 5$, e la riduzione finale usa la regola del campo quoziente $w^2 = -4w - 2 \equiv w + 3 \pmod 5$.)
