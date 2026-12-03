@@ -602,7 +602,7 @@ _(Sintesi integrata da Stinson, Appendice A.4, e Lidl & Niederreiter, Cap. 1, §
 
     $$aa_1,\; aa_2,\; \dots,\; aa_n$$
 
-    1. **I prodotti sono tutti distinti:** Se per due indici $i, j$ si avesse $aa_i = aa_j$, allora $a(a_i - a_j) = 0$. Poiché $R$ è un dominio di integrità e $a \neq 0$, ne segue necessariamente $a_i - a_j = 0$, cioè $a_i = a_j$.
+    1. **I prodotti sono tutti distinti:** Se per due indici $i, j$ si avesse $aa_i = aa_j$, allora $a(a_i - a_j) = 0$. Poiché $R$ è un dominio di integrità e $a \neq 0$, ne segue necessariamente $a_i - a_j = 0$, cioè $a_i = a_j$ : quindi l'unico modo per avere lo stesso risultato è aver moltiplicato a per lo stesso identico elemento di prima (se moltiplicassimo a per due elementi diversi allora il risultato non può mai coincidere).
     2. **Esauriscono tutti gli elementi di $R$:** Poiché $R$ ha esattamente $n$ elementi e i prodotti $aa_1, aa_2, \dots, aa_n$ sono $n$ elementi distinti di $R$, ogni elemento di $R$ è della forma $aa_i$ per un opportuno indice $i$ con $1 \le i \le n$.
     3. **Esistenza dell'inverso moltiplicativo:** In particolare, anche l'identità $e \in R$ deve essere di questa forma: esiste quindi un indice $i$ ($1 \le i \le n$) tale che:
 
@@ -699,7 +699,7 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
         
           
         
-    2. **Criterio pratico per gradi $2$ e $3$:** Un polinomio $f(x) \in F[x]$ di grado $2$ oppure $3$ è **irriducibile** in $F[x]$ **se e solo se non possiede radici in $F$** (cioè $f(a) \neq 0$ per tutti gli elementi $a \in F$). _(Infatti, se un polinomio di grado 2 o 3 si fattorizzasse in gradi minori, almeno uno dei fattori dovrebbe avere grado 1, cioè essere della forma $x - a$, dandogli una radice $a \in F$!)_.
+    2. **Criterio pratico per gradi $2$ e $3$:** Un polinomio $f(x) \in F[x]$ di grado $2$ oppure $3$ è **irriducibile** in $F[x]$ **se e solo se non possiede radici in $F$** (cioè $f(a) \neq 0$ per tutti gli elementi $a \in F$). 
         
           
         
@@ -811,7 +811,7 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
     
       
     
-- **Teorema (Costruzione di Campi Finiti tramite Anello Quoziente — Teorema 1.61 L&N / A.4.11 Stinson):** Sia $p$ un numero primo e $k \ge 1$ un intero. Se $f(x) \in \mathbb{Z}_p[x]$ è un polinomio **irriducibile** di grado $k$, allora l'anello quoziente delle classi di resto modulo l'ideale principale $(f(x))$:
+- **Teorema (Costruzione di Campi Finiti tramite Anello Quoziente — Teorema 1.61 L&N / A.4.11 Stinson):** Sia $p$ un numero primo e $k \ge 1$ un intero. Se $f(x) \in \mathbb{Z}_p[x]$ è un polinomio **irriducibile** di grado $k$, allora $\mathbb{Z}_p[x]$ quoziente (o modulo) l'ideale principale $(f(x))$:
     
       
     
@@ -835,19 +835,19 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
             
             $$[a(x)] = [q(x)f(x) + r(x)] = \underbrace{[q(x)f(x)]}_{= [0]} + [r(x)] = [r(x)]$$
             
-            Ogni classe di resto $[a(x)] \in F$ ha dunque un unico rappresentante canonico $[r(x)]$ di grado strettamente minore di $k$:
+            Descrivendo $[r(x)]$:
             
               
             
             $$[r(x)] = [r_{k-1}x^{k-1} + r_{k-2}x^{k-2} + \dots + r_1 x + r_0]$$
             
-            _(Due resti distinti $r(x) \neq r_1(x)$ di grado $< k$ non possono mai appartenere alla stessa classe di resto, perché se fosse $[r(x)] = [r_1(x)]$, allora $r(x) - r_1(x)$ dovrebbe appartenere all'ideale $(f(x))$, ovvero essere divisibile per $f(x)$, il che è impossibile poiché $\deg(r - r_1) < k = \deg(f)$)_. Poiché ciascuno dei $k$ coefficienti $(r_{k-1}, \dots, r_0)$ appartiene a $\mathbb{Z}_p$ e può essere scelto indipendentemente in $p$ modi diversi ($0, 1, \dots, p-1$), il numero totale di classi di resto $[r(x)]$ distinte in $F$ è esattamente:
+            . Poiché ciascuno dei $k$ coefficienti $(r_{k-1}, \dots, r_0)$ appartiene a $\mathbb{Z}_p$ e può essere scelto indipendentemente in $p$ modi diversi ($0, 1, \dots, p-1$), il numero totale di classi di resto $[r(x)]$ distinte in $F$ è esattamente:
             
               
             
             $$\underbrace{p \times p \times \dots \times p}_{k \text{ volte}} = p^k$$
             
-        2. **Parte 2 – Esistenza dell'inverso moltiplicativo per ogni classe di resto non nulla:** Poiché $\mathbb{Z}_p[x]$ è un anello commutativo con identità $1$, anche l'anello quoziente $F = \mathbb{Z}_p[x]/(f(x))$ è un anello commutativo con identità $[1]$. Per dimostrare che $F$ è un campo, dobbiamo provare che ogni classe di resto non nulla $[a(x)] \neq [0]$ (rappresentata da un polinomio non nullo $a(x) \in \mathbb{Z}_p[x]$ con $0 \le \deg(a) < k$) possiede una classe inversa $[a(x)]^{-1} \in F$ tale che $[a(x)] \cdot [a(x)]^{-1} = [1]$. Consideriamo il massimo comune divisore $d(x) = \gcd(a(x), f(x))$ in $\mathbb{Z}_p[x]$:
+        1. **Parte 2 – Esistenza dell'inverso moltiplicativo per ogni classe di resto non nulla:** Poiché $\mathbb{Z}_p[x]$ è un anello commutativo con identità $1$, anche l'anello quoziente $F = \mathbb{Z}_p[x]/(f(x))$ è un anello commutativo con identità $[1]$. Per dimostrare che $F$ è un campo, dobbiamo provare che ogni classe di resto non nulla $[a(x)] \neq [0]$ possiede una classe inversa $[a(x)]^{-1} \in F$ tale che $[a(x)] \cdot [a(x)]^{-1} = [1]$. Consideriamo il massimo comune divisore $d(x) = \gcd(a(x), f(x))$ in $\mathbb{Z}_p[x]$:
             
               
             - Per ipotesi **$f(x)$ è irriducibile** di grado $k$, quindi i suoi unici divisori monici in $\mathbb{Z}_p[x]$ sono il polinomio costante $1$ e $f(x)$ stesso (a meno di una costante).

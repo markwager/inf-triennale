@@ -309,7 +309,7 @@ $$n \equiv 0 \pmod{q^c} \qquad \text{e} \qquad n \not\equiv 0 \pmod{q^{c+1}}$$
 
 $$x = a \bmod q^c \qquad (\text{con } 0 \le x \le q^c - 1)$$
 
-Proprio come qualsiasi numero può essere scritto in binario (base $2$) o in decimale (base $10$), possiamo scrivere $x$ nella sua rappresentazione in **base $q$** (_radix $q$ representation_) come una sommatoria di $c$ "cifre" $a_0, a_1, \dots, a_{c-1}$:
+Proprio come qualsiasi numero può essere scritto in binario (base $2$) o in decimale (base $10$), possiamo scrivere $x$ nella sua rappresentazione in **base $q$** come una sommatoria di $c$ "cifre" $a_0, a_1, \dots, a_{c-1}$:
 
   
 
