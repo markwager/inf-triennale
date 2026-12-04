@@ -1079,6 +1079,39 @@ Le **curve ellittiche** (*elliptic curves*) sono descritte dall'insieme delle so
 
 ---
 
+
+### 7.5.0 Equazione di Weierstrass Generalizzata (Washington, Sez. 2.1–2.2)
+
+Prima di restringerci alla forma semplificata su $\mathbb{R}$ e $\mathbb{Z}_p$ ($p > 3$), definiamo una curva ellittica nella sua massima generalità su un campo arbitrario $K$ (che può essere $\mathbb{Q}, \mathbb{R}, \mathbb{C}, \mathbb{F}_q$ o la sua chiusura algebrica $\bar{K}$).
+
+> [!abstract] Definizione (Equazione di Weierstrass Generalizzata)
+> Sia $K$ un campo. Una **curva ellittica** $E$ definita su $K$ è l'insieme dei punti $(x, y)$ (con coordinate in $K$ oppure in una sua estensione $L \supseteq K$, denotato con $E(L)$) che soddisfano la **generalized Weierstrass equation** (equazione di Weierstrass generalizzata):
+>
+> $$y^2 + a_1 xy + a_3 y = x^3 + a_2 x^2 + a_4 x + a_6$$
+>
+> dove $a_1, a_2, a_3, a_4, a_6 \in K$ sono costanti tali che la curva sia non singolare, unito a un punto speciale $\mathcal{O}$ (indicato spesso anche con $\infty$) chiamato **point at infinity**.
+
+#### Riduzione alla Forma Corta di Weierstrass ($\operatorname{char}(K) \neq 2, 3$)
+
+Quando la caratteristica del campo $K$ è diversa da $2$ e da $3$ (in particolare per $K = \mathbb{R}, \mathbb{C}, \mathbb{Q}$ o $K = \mathbb{F}_{p^n}$ con $p > 3$), è sempre possibile semplificare l'equazione generalizzata tramite due cambi di variabili lineari:
+
+1. **Eliminazione dei termini $xy$ e $y$ ($\operatorname{char}(K) \neq 2$):**
+   Poiché $2$ è invertibile in $K$, completiamo il quadrato a sinistra ponendo $y_1 = y + \frac{a_1}{2}x + \frac{a_3}{2}$. Sostituendo nell'equazione di partenza si ottiene:
+   $$y_1^2 = x^3 + \frac{b_2}{4}x^2 + \frac{b_4}{2}x + \frac{b_6}{4}$$
+   dove:
+   $$b_2 = a_1^2 + 4a_2, \qquad b_4 = 2a_4 + a_1 a_3, \qquad b_6 = a_3^2 + 4a_6$$
+
+2. **Eliminazione del termine $x^2$ ($\operatorname{char}(K) \neq 3$):**
+   Poiché anche $3$ è invertibile in $K$, applichiamo la traslazione $x_1 = x + \frac{b_2}{12}$ (ossia $x = x_1 - \frac{b_2}{12}$), che annulla il coefficiente di $x_1^2$. Rinominando $(x_1, y_1)$ in $(x, y)$, otteniamo la **forma corta di Weierstrass** (*short Weierstrass form*):
+   $$y^2 = x^3 + Ax + B \qquad (A, B \in K)$$
+
+- **Discriminante e non singolarità:** Per la forma corta $y^2 = x^3 + Ax + B$ ($\operatorname{char}(K) \neq 2, 3$), il **discriminante** della curva è definito come $\Delta = -16(4A^3 + 27B^2)$. La curva è non singolare se e solo se $\Delta \neq 0$, ovvero:
+  $$4A^3 + 27B^2 \neq 0$$
+  che equivale a richiedere che il polinomio cubico $x^3 + Ax + B$ non abbia radici multiple nella chiusura algebrica $\bar{K}$.
+- **Nota su caratteristica $2$ e $3$ e legge di gruppo (Washington, Sez. 2.2):** Se $\operatorname{char}(K) = 2$ oppure $\operatorname{char}(K) = 3$, le divisioni per $2$ o per $3$ non sono lecite e occorre mantenere l'equazione di Weierstrass generalizzata (o forme ridotte specifiche per ciascuna caratteristica). Quando invece $\operatorname{char}(K) \neq 2, 3$, la legge di addizione $(E(K), +)$ su un campo arbitrario $K$ è data esattamente dalle stesse formule razionali esposte nelle Sezioni 7.5.1 e 7.5.2 (con l'aritmetica svolta in $K$), che rendono $(E(K), +)$ un gruppo abeliano con elemento neutro $\mathcal{O}$.
+
+---
+
 ### 7.5.1 Curve Ellittiche sui Reali (Elliptic Curves over the Reals)
 
 > [!abstract] Definition 7.3: Non-singular Elliptic Curve over $\mathbb{R}$
@@ -1171,7 +1204,7 @@ Per completare la dimostrazione che $(\mathcal{E}, +)$ è un **gruppo abeliano**
 
 ### 7.5.2 Curve Ellittiche Modulo un Primo (Elliptic Curves Modulo a Prime)
 
-Sia $p > 3$ un numero primo. Le curve ellittiche su $\mathbb{Z}_p$ si definiscono esattamente nello stesso modo visto sui reali (e l'operazione di addizione mantiene le stesse formule), sostituendo tutte le operazioni in $\mathbb{R}$ con le analoghe operazioni aritmetiche in $\mathbb{Z}_p$.
+Sia $p > 3$ un numero primo. Le curve ellittiche su $\mathbb{Z}_p$ si definiscono esattamente nello stesso modo visto sui reali (e l'operazione di addizione mantiene le stesse formule), sostituendo tutte le operazioni in $\mathbb{R}$ con quelle in $\mathbb{Z}_p$.
 
 > [!abstract] Definition 7.4: Elliptic Curve over $\mathbb{Z}_p$
 > Sia $p > 3$ un numero primo. La **curva ellittica** $y^2 = x^3 + ax + b$ su $\mathbb{Z}_p$ è l'insieme $\mathcal{E}$ delle soluzioni $(x, y) \in \mathbb{Z}_p \times \mathbb{Z}_p$ della congruenza:
@@ -1286,6 +1319,61 @@ La costruzione delle curve ellittiche si estende direttamente da $\mathbb{Z}_p$ 
 
 ---
 
+### 7.5.3.1 Isomorfismi tra Curve Ellittiche e Invariante $j$ (Washington, Sez. 2.7)
+
+Sia $K$ un campo con $\operatorname{char}(K) \neq 2, 3$, e consideriamo una curva ellittica in forma corta di Weierstrass $E_1 : y^2 = x^3 + A_1 x + B_1$.
+
+Un cambiamento di variabili ammissibile che preserva la forma corta di Weierstrass (fissando il punto all'infinito $\mathcal{O}$) è della forma:
+
+$$(x, y) \longmapsto (x', y') = (\mu^2 x, \; \mu^3 y) \qquad (\mu \in \bar{K}^*)$$
+
+Sostituendo $(x, y) = (\mu^{-2} x', \mu^{-3} y')$ nell'equazione di $E_1$ e moltiplicando entrambi i membri per $\mu^6$, si ottiene la nuova curva $E_2 : (y')^2 = (x')^3 + A_2 x' + B_2$ con coefficienti:
+
+$$A_2 = \mu^4 A_1, \qquad B_2 = \mu^6 B_1$$
+
+Due curve collegate da una trasformazione di questo tipo si dicono **isomorfe** (su $K$ se $\mu \in K^*$, oppure su $\bar{K}$ se $\mu \in \bar{K}^*$). Per classificare le curve ellittiche a meno di isomorfismo su $\bar{K}$, si introduce l'**invariante $j$**.
+
+> [!abstract] Definizione (Invariante $j$ / $j$-invariant)
+> Sia $E : y^2 = x^3 + Ax + B$ una curva ellittica non singolare definita su un campo $K$ con $\operatorname{char}(K) \neq 2, 3$. L'**invariante $j$** (*$j$-invariant*) di $E$ è l'elemento di $K$ definito da:
+>
+> $$j(E) = 1728 \frac{4A^3}{4A^3 + 27B^2}$$
+
+*(Il denominatore $4A^3 + 27B^2$ è non nullo per ipotesi di non singolarità; il fattore $1728 = 12^3$ è una convenzione storica legata alla teoria delle forme modulari e garantisce che i coefficienti restino interi nella teoria su $\mathbb{C}$.)*
+
+> [!important] Teorema (Classificazione tramite l'Invariante $j$)
+> Sia $K$ un campo con $\operatorname{char}(K) \neq 2, 3$ e sia $\bar{K}$ la sua chiusura algebrica.
+> 1. **Invarianza e classificazione su $\bar{K}$:** Due curve ellittiche $E_1 : y^2 = x^3 + A_1 x + B_1$ ed $E_2 : y^2 = x^3 + A_2 x + B_2$ sono isomorfe su $\bar{K}$ **se e solo se** $j(E_1) = j(E_2)$.
+> 2. **Esistenza:** Per ogni $j_0 \in K$, esiste una curva ellittica $E$ definita su $K$ tale che $j(E) = j_0$.
+
+- **Dimostrazione del punto 1:**
+  - $(\implies)$ Se $E_1 \cong_{\bar{K}} E_2$, allora $A_2 = \mu^4 A_1$ e $B_2 = \mu^6 B_1$ per qualche $\mu \in \bar{K}^*$. Sostituendo nella formula di $j(E_2)$:
+    $$j(E_2) = 1728 \frac{4(\mu^4 A_1)^3}{4(\mu^4 A_1)^3 + 27(\mu^6 B_1)^2} = 1728 \frac{\mu^{12} \cdot 4A_1^3}{\mu^{12}(4A_1^3 + 27B_1^2)} = j(E_1)$$
+  - $(\Longleftarrow)$ Supponiamo $j(E_1) = j(E_2)$:
+    - Se $A_1 = 0$, allora $j(E_1) = 0 \implies A_2 = 0$. Poiché le curve sono non singolari, $B_1, B_2 \neq 0$: basta scegliere $\mu \in \bar{K}^*$ tale che $\mu^6 = B_2 / B_1$.
+    - Se $B_1 = 0$, allora $j(E_1) = 1728 \implies B_2 = 0$. Per non singolarità $A_1, A_2 \neq 0$: basta scegliere $\mu \in \bar{K}^*$ tale che $\mu^4 = A_2 / A_1$.
+    - Se $A_1, B_1 \neq 0$, allora anche $A_2, B_2 \neq 0$. L'uguaglianza $j(E_1) = j(E_2)$ equivale a:
+      $$\frac{4A_1^3}{4A_1^3 + 27B_1^2} = \frac{4A_2^3}{4A_2^3 + 27B_2^2} \implies A_1^3 B_2^2 = A_2^3 B_1^2 \implies \frac{A_2^3}{A_1^3} = \frac{B_2^2}{B_1^2}$$
+      Scegliendo $\mu \in \bar{K}^*$ tale che $\mu^2 = \frac{A_1 B_2}{A_2 B_1}$, si verifica immediatamente che:
+      $$\mu^4 = \frac{A_1^2 B_2^2}{A_2^2 B_1^2} = \frac{A_1^2}{A_2^2} \cdot \frac{A_2^3}{A_1^3} = \frac{A_2}{A_1} \qquad \text{e} \qquad \mu^6 = \mu^4 \cdot \mu^2 = \frac{A_2}{A_1} \cdot \frac{A_1 B_2}{A_2 B_1} = \frac{B_2}{B_1}$$
+      dunque $A_2 = \mu^4 A_1$ e $B_2 = \mu^6 B_1$, ossia $E_1 \cong_{\bar{K}} E_2$. $\blacksquare$
+
+- **Dimostrazione del punto 2 (costruzione esplicita per ogni $j_0 \in K$):**
+  - Se $j_0 = 0$: si sceglie $E : y^2 = x^3 + 1$ ($A = 0, B = 1 \implies j(E) = 0$).
+  - Se $j_0 = 1728$: si sceglie $E : y^2 = x^3 + x$ ($A = 1, B = 0 \implies j(E) = 1728$).
+  - Se $j_0 \neq 0, 1728$: si pone $A = \dfrac{27 j_0}{4(1728 - j_0)}$ e $B = -A$, ottenendo $E : y^2 = x^3 + Ax - A$. Poiché $4A^3 + 27A^2 = A^2(4A + 27) \neq 0$, si verifica per sostituzione diretta che $j(E) = 1728 \dfrac{4A}{4A + 27} = j_0$.
+
+#### Casi Speciali ($j = 0$, $j = 1728$) e Twists
+
+- **I due valori speciali di $j$ (automorfismi extra):** Ogni curva ellittica in forma corta possiede almeno l'automorfismo banale $(x, y) \mapsto (x, y)$ e l'inversione $(x, y) \mapsto (x, -y)$. I due valori eccezionali di $j$ corrispondono alle curve dotate di automorfismi aggiuntivi (su $\bar{K}$):
+  1. **$j(E) = 0 \iff A = 0$** (curve della forma $y^2 = x^3 + B$): ammettono l'automorfismo $(x, y) \mapsto (\zeta_3 x, \; y)$ (o $(\zeta_3 x, \; -y)$), dove $\zeta_3 \in \bar{K}$ è una radice cubica primitiva dell'unità ($\zeta_3^3 = 1, \; \zeta_3 \neq 1$).
+  2. **$j(E) = 1728 \iff B = 0$** (curve della forma $y^2 = x^3 + Ax$): ammettono l'automorfismo $(x, y) \mapsto (-x, \; iy)$, dove $i \in \bar{K}$ soddisfa $i^2 = -1$.
+
+- **Attenzione ai campi non algebricamente chiusi (*Twists*):** Il teorema garantisce l'isomorfismo su $\bar{K}$, ma **non necessariamente sul campo base $K$**. Due curve definite su $K$ aventi lo stesso invariante $j$ ma non isomorfe su $K$ (poiché il parametro $\mu$ richiesto non appartiene a $K$) si chiamano **twists** l'una dell'altra.
+
+> [!example] Esempio di Twists con lo stesso invariante $j$ (Washington, Sez. 2.7)
+> Su $K = \mathbb{Q}$, le due curve $E_1 : y^2 = x^3 - 4x$ ed $E_2 : y^2 = x^3 - 25x$ hanno entrambe $B = 0$ e quindi lo stesso invariante $j(E_1) = j(E_2) = 1728$. Tuttavia non sono isomorfe su $\mathbb{Q}$ (infatti $E_1(\mathbb{Q})$ possiede solo $4$ punti razionali, mentre $E_2(\mathbb{Q})$ ne ha infiniti): l'isomorfismo $(x, y) \mapsto (\mu^2 x, \mu^3 y)$ richiede $\mu^4 = 25/4 \implies \mu = \sqrt{10}/2 \notin \mathbb{Q}$, ed è quindi definito solo sull'estensione $\mathbb{Q}(\sqrt{10})$.
+
+---
 ### 7.5.4 Proprietà delle Curve Ellittiche (Properties of Elliptic Curves)
 
 #### Ordine della Curva: Teorema di Hasse e Algoritmo di Schoof
@@ -1297,11 +1385,17 @@ Una curva ellittica $\mathcal{E}$ definita su un campo finito $\mathbb{F}_q$ (do
 >
 > $$q + 1 - 2\sqrt{q} \le \#\mathcal{E} \le q + 1 + 2\sqrt{q}$$
 
+- **Intuizione euristica e traccia di Frobenius (Hoffstein–Pipher–Silverman, Sez. 6.2):**
+  Perché ci si aspetta che $\#\mathcal{E}(\mathbb{F}_q)$ sia vicino a $q + 1$? Per ciascuno dei $q$ valori di $x \in \mathbb{F}_q$, il valore $z = x^3 + ax + b$ si comporta approssimativamente come un elemento casuale di $\mathbb{F}_q$. Circa metà degli elementi non nulli di $\mathbb{F}_q$ sono residui quadratici (e ciascuno produce **due** punti $(x, \pm y)$), mentre l'altra metà non produce alcun punto: in media ci si attendono quindi $\frac{1}{2} \cdot 2 \cdot q = q$ punti affini, più il punto all'infinito $\mathcal{O}$, per un totale atteso di **$q + 1$ punti**.
+  Definendo la **traccia di Frobenius** (*trace of Frobenius*) come lo scarto da tale valore atteso:
+  $$t_q = q + 1 - \#\mathcal{E}(\mathbb{F}_q)$$
+  il Teorema di Hasse si riscrive nella forma compatta $|t_q| \le 2\sqrt{q}$, mostrando che lo scostamento ha lo stesso ordine di grandezza $O(\sqrt{q})$ delle fluttuazioni tipiche di una variabile casuale.
+
 - **Calcolo esatto di $\#\mathcal{E}$ (Algoritmo di Schoof):** Determinare il valore preciso di $\#\mathcal{E}$ è più complesso rispetto alla stima fornita dal Teorema di Hasse, ma è comunque eseguibile in modo efficiente tramite l'**algoritmo di Schoof**. L'algoritmo è in tempo polinomiale in $\log q$, con una complessità pari a **$O((\log q)^8)$ operazioni su bit**, risultando pratico anche per valori di $q$ composti da diverse centinaia di cifre.
 
 #### Struttura del Gruppo $(\mathcal{E}, +)$
 
-Una volta calcolato $\#\mathcal{E}$, l'obiettivo crittografico è individuare un **cyclic subgroup** (sottogruppo ciclico) di $\mathcal{E}$ in cui il problema del **Discrete Logarithm** sia intrattabile. La struttura algebrica del gruppo $(\mathcal{E}, +)$ è caratterizzata dal seguente teorema:
+Una volta calcolato $\#\mathcal{E}$, l'obiettivo è individuare un **cyclic subgroup** (sottogruppo ciclico) di $\mathcal{E}$ in cui il problema del **Discrete Logarithm** sia intrattabile. La struttura algebrica del gruppo $(\mathcal{E}, +)$ è caratterizzata dal seguente teorema:
 
 > [!important] Theorem 7.1 (Struttura del Gruppo di una Curva Ellittica su $\mathbb{F}_q$)
 > Sia $\mathcal{E}$ una curva ellittica definita su $\mathbb{F}_q$, dove $q = p^n$ per qualche primo $p$. Allora esistono interi positivi $n_1$ e $n_2$ tali che $(\mathcal{E}, +)$ è isomorfo a $\mathbb{Z}_{n_1} \times \mathbb{Z}_{n_2}$. Inoltre:

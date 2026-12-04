@@ -776,7 +776,15 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
 >  Se $K$ è un campo e $f$ è un qualsiasi polinomio di grado positivo in $K[x]$, allora **esiste** un campo di spezzamento di $f$ su $K$. Inoltre, due qualsiasi campi di spezzamento di $f$ su $K$ sono **isomorfi** tramite un isomorfismo che lascia fissi gli elementi di $K$ e manda le radici di $f$ le une nelle altre.
 
 - **Osservazione:** Poiché due campi isomorfi possono essere identificati, il Teorema 1.91 permette di parlare **del** campo di spezzamento di $f$ su $K$ (unico a meno di isomorfismo). Inoltre, essendo ottenuto da $K$ aggiungendo un numero finito di elementi algebrici su $K$, il campo di spezzamento di $f$ su $K$ è sempre un'estensione finita di $K$.
-    
+
+> [!abstract] Definizione (Estensione Algebrica, Campo Algebricamente Chiuso e Chiusura Algebrica — _Algebraic Closure_)
+> Sia $K$ un campo e sia $F$ un'estensione di $K$.
+>
+> 1. **Estensione algebrica (_Algebraic extension_):** Un elemento $\alpha \in F$ si dice **algebrico su $K$** se è radice di almeno un polinomio non nullo $f \in K[x]$. L'estensione $F$ si dice **algebrica su $K$** se ogni elemento $\alpha \in F$ è algebrico su $K$.
+> 2. **Campo algebricamente chiuso (_Algebraically closed field_):** Un campo $F$ si dice **algebricamente chiuso** se ogni polinomio $f \in F[x]$ di grado positivo possiede almeno una radice in $F$ (o, equivalentemente, se ogni polinomio di grado positivo in $F[x]$ si spezza in $F$).
+> 3. **Chiusura algebrica (_Algebraic closure_):** Un'estensione $\bar{K}$ di $K$ si dice una **chiusura algebrica** di $K$ se:
+>    - $\bar{K}$ è un'**estensione algebrica** di $K$;
+>    - $\bar{K}$ è **algebricamente chiuso**.
 
 ### 3. Costruzione di Campi Finiti (Campi di Galois) e Dimostrazioni Complete
 

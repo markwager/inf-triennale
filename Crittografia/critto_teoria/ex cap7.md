@@ -1234,3 +1234,194 @@ Vogliamo determinare $\log_2 \beta$ per $\beta = 173$ applicando il secondo pass
 > $$\log_2 173 = \mathbf{26} \quad \text{in } \mathbb{Z}_{227}^*$$
 > 
 > _(Verifica: $2^{26} \bmod 227 = (2^{16} \times 2^8 \times 2^2) \bmod 227 = (160 \times 29 \times 4) \bmod 227 = 18560 \bmod 227 = 173$)._
+
+
+## Esercizio 7.13
+
+> [!abstract] Testo dell'Esercizio 7.13
+> Sia $\mathcal{E}$ la curva ellittica $y^2 = x^3 + x + 28$ definita su $\mathbb{Z}_{71}$.
+>
+> - **(a)** Determinare il numero di punti su $\mathcal{E}$.
+> - **(b)** Dimostrare che $\mathcal{E}$ non è un gruppo ciclico.
+> - **(c)** Qual è l'ordine massimo di un elemento in $\mathcal{E}$? Trovare un elemento avente tale ordine.
+
+### Soluzione del Punto (a) – Determinazione del Numero di Punti $\#\mathcal{E}$
+
+Lavoriamo sulla curva ellittica $\mathcal{E}$ definita su $\mathbb{Z}_{71}$ ($p = 71 > 3$) dalla congruenza:
+
+$$
+y^2 \equiv x^3 + x + 28 \pmod{71}
+$$
+
+dove i coefficienti sono $a = 1$ e $b = 28$. Verifichiamo preliminarmente la condizione di non singolarità (**Definition 7.4**, Sezione 7.5.2):
+
+$$
+4a^3 + 27b^2 \equiv 4(1)^3 + 27(28)^2 \equiv 4 + 27 \times 784 \equiv 4 + 27 \times 3 \equiv 85 \equiv 14 \not\equiv 0 \pmod{71}
+$$
+
+La curva $\mathcal{E}$ è dunque non singolare e $(\mathcal{E}, +)$ costituisce un **abelian group** (gruppo abeliano) finito.
+
+Seguendo il procedimento dell'**Example 7.9** (Sezione 7.5.2), per ciascun $x \in \mathbb{Z}_{71}$ calcoliamo $z = (x^3 + x + 28) \bmod 71$ e verifichiamo se $z$ è un **quadratic residue** (residuo quadratico) modulo $71$ tramite il criterio di Eulero ($z^{(p-1)/2} = z^{35} \equiv 1 \pmod{71}$):
+
+- se $z$ è un residuo quadratico non nullo, poiché $p = 71 \equiv 3 \pmod 4$, esistono esattamente **due** soluzioni date dalla formula esplicita $y = \pm z^{(p+1)/4} \bmod 71 = \pm z^{18} \bmod 71$ (due punti);
+- se $z \equiv 0 \pmod{71}$, esiste **un'unica** soluzione $y = 0$ (un punto);
+- se $z$ non è un residuo quadratico, non si ottiene alcun punto sulla curva.
+
+La tabella seguente elenca tutti i $37$ valori di $x \in \mathbb{Z}_{71}$ che ammettono almeno una soluzione (i restanti $34$ valori di $x$, ossia $0, 7, 8, 9, 10, 11, 14, 16, 17, 18, 24, 26, 28, 29, 30, 32, 38, 40, 42, 44, 45, 46, 50, 51, 54, 55, 56, 57, 59, 60, 64, 67, 68, 70$, producono un non-residuo quadratico modulo $71$):
+
+| $x$ | $z = x^3 + x + 28 \bmod 71$ | $y$ | Punti | | $x$ | $z = x^3 + x + 28 \bmod 71$ | $y$ | Punti |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $1$ | $30$ | $32, \; 39$ | $2$ | | $35$ | $54$ | $14, \; 57$ | $2$ |
+| $2$ | $38$ | $31, \; 40$ | $2$ | | $36$ | $2$ | $12, \; 59$ | $2$ |
+| $3$ | $58$ | $22, \; 49$ | $2$ | | $37$ | $24$ | $33, \; 38$ | $2$ |
+| $4$ | $25$ | $5, \; 66$ | $2$ | | $39$ | $30$ | $32, \; 39$ | $2$ |
+| $5$ | $16$ | $4, \; 67$ | $2$ | | $41$ | $49$ | $7, \; 64$ | $2$ |
+| $6$ | $37$ | $26, \; 45$ | $2$ | | $43$ | $58$ | $22, \; 49$ | $2$ |
+| $12$ | $64$ | $8, \; 63$ | $2$ | | $47$ | $25$ | $5, \; 66$ | $2$ |
+| $13$ | $37$ | $26, \; 45$ | $2$ | | $48$ | $50$ | $11, \; 60$ | $2$ |
+| $15$ | $10$ | $9, \; 62$ | $2$ | | $49$ | $8$ | $24, \; 47$ | $2$ |
+| $19$ | $19$ | $27, \; 44$ | $2$ | | $52$ | $37$ | $26, \; 45$ | $2$ |
+| $20$ | $25$ | $5, \; 66$ | $2$ | | **$53$** | **$0$** | **$0$** | **$1$** |
+| $21$ | $9$ | $3, \; 68$ | $2$ | | $58$ | $19$ | $27, \; 44$ | $2$ |
+| $22$ | $48$ | $30, \; 41$ | $2$ | | $61$ | $12$ | $15, \; 56$ | $2$ |
+| $23$ | $6$ | $19, \; 52$ | $2$ | | **$62$** | **$0$** | **$0$** | **$1$** |
+| $25$ | $58$ | $22, \; 49$ | $2$ | | $63$ | $5$ | $17, \; 54$ | $2$ |
+| **$27$** | **$0$** | **$0$** | **$1$** | | $65$ | $19$ | $27, \; 44$ | $2$ |
+| $31$ | $30$ | $32, \; 39$ | $2$ | | $66$ | $40$ | $18, \; 53$ | $2$ |
+| $33$ | $1$ | $1, \; 70$ | $2$ | | $69$ | $18$ | $35, \; 36$ | $2$ |
+| $34$ | $32$ | $23, \; 48$ | $2$ | | | | | |
+
+Sommando i punti finiti e includendo il **point at infinity** $\mathcal{O}$, otteniamo:
+
+$$
+\#\mathcal{E} = (34 \times 2) + (3 \times 1) + 1 = 68 + 3 + 1 = \mathbf{72}
+$$
+
+*(Verifica tramite il **Teorema di Hasse**, Sezione 7.5.4: per $q = 71$ vale $71 + 1 - 2\sqrt{71} \le \#\mathcal{E} \le 71 + 1 + 2\sqrt{71}$, ossia $55{,}15 \le 72 \le 88{,}85$, pienamente soddisfatta.)*
+
+> [!example] Risultato Finale Esercizio 7.13(a)
+>
+> $$
+> \#\mathcal{E} = \mathbf{72}
+> $$
+
+### Soluzione del Punto (b) – Dimostrazione Formale che $(\mathcal{E}, +)$ non è Ciclico
+
+> **Dimostrazione che $(\mathcal{E}, +)$ non è un gruppo ciclico**
+>
+> **Passo 1: Caratterizzazione degli elementi di ordine $2$ in $\mathcal{E}$**
+>
+> Dalla legge di addizione su $\mathcal{E}$ (Sezione 7.5.2), l'inverso additivo di un punto finito $P = (x, y) \in \mathcal{E}$ è $-P = (x, -y \bmod 71)$, con $P + (-P) = \mathcal{O}$. Un punto $P \neq \mathcal{O}$ ha ordine $2$ (ovvero $2P = P + P = \mathcal{O}$, cioè $P = -P$) se e solo se:
+>
+> $$
+> y \equiv -y \pmod{71} \iff 2y \equiv 0 \pmod{71} \iff y = 0
+> $$
+>
+> poiché $p = 71$ è un primo dispari ($\gcd(2, 71) = 1$).
+>
+> **Passo 2: Conteggio dei punti di ordine $2$ e conclusione**
+>
+> I punti con $y = 0$ corrispondono alle radici in $\mathbb{Z}_{71}$ della congruenza $x^3 + x + 28 \equiv 0 \pmod{71}$. Dalla tabella del **Punto (a)** (e dalla fattorizzazione $x^3 + x + 28 \equiv (x - 27)(x - 53)(x - 62) \pmod{71}$), esistono **tre punti distinti** aventi ordine $2$:
+>
+> $$
+> T_1 = (27, 0), \qquad T_2 = (53, 0), \qquad T_3 = (62, 0)
+> $$
+>
+> Insieme a $\mathcal{O}$, questi tre punti formano un sottogruppo di ordine $4$ isomorfo a $\mathbb{Z}_2 \times \mathbb{Z}_2$. Tuttavia, un **cyclic group** (gruppo ciclico) finito di ordine pari possiede **un unico** elemento di ordine $2$ (nel caso di $\mathbb{Z}_{72}$, l'unico elemento di ordine $2$ sarebbe $36$). Poiché $(\mathcal{E}, +)$ contiene tre elementi distinti di ordine $2$, $(\mathcal{E}, +)$ **non è un gruppo ciclico**. $\blacksquare$
+
+### Soluzione del Punto (c) – Ordine Massimo di un Elemento ed Esempio Esplicito
+
+#### 1. Determinazione delle Possibili Strutture di $(\mathcal{E}, +)$ (Theorem 7.1)
+
+Per il **Theorem 7.1** (Sezione 7.5.4), esistono due interi positivi $n_1$ e $n_2$ con $n_2 \mid n_1$ tali che:
+
+$$
+(\mathcal{E}, +) \cong \mathbb{Z}_{n_1} \times \mathbb{Z}_{n_2} \qquad \text{con} \qquad n_1 n_2 = \#\mathcal{E} = 72 = 2^3 \times 3^2
+$$
+
+In un prodotto diretto $\mathbb{Z}_{n_1} \times \mathbb{Z}_{n_2}$ con $n_2 \mid n_1$, l'ordine di ogni elemento divide $n_1$ e l'ordine massimo raggiungibile è esattamente $\operatorname{lcm}(n_1, n_2) = n_1$.
+
+Poiché $n_2 \mid n_1$, segue che $n_2^2 \mid 72$; inoltre dal **Punto (b)** sappiamo che $\mathcal{E}$ non è ciclico ($n_2 > 1$) e contiene un sottogruppo isomorfo a $\mathbb{Z}_2 \times \mathbb{Z}_2$, il che impone $2 \mid n_2$. Le uniche due strutture compatibili sono pertanto:
+
+1. $n_2 = 2, \; n_1 = 36 \implies (\mathcal{E}, +) \cong \mathbb{Z}_{36} \times \mathbb{Z}_2$ (ordine massimo $= \mathbf{36}$);
+2. $n_2 = 6, \; n_1 = 12 \implies (\mathcal{E}, +) \cong \mathbb{Z}_{12} \times \mathbb{Z}_6$ (ordine massimo $= \mathbf{12}$).
+
+#### 2. Calcolo dei Multipli di $P = (4, 5)$ (Sezione 7.5.2)
+
+Per discriminare tra i due casi ed esibire un elemento di ordine massimo, testiamo il punto **$P = (4, 5) \in \mathcal{E}$** applicando la legge di addizione in $\mathbb{Z}_{71}$ con $a = 1$:
+
+1. **Calcolo di $2P = (4, 5) + (4, 5)$ (raddoppio, $P = Q$):**
+
+   $$
+   \begin{aligned}
+   \lambda &= (3 \times 4^2 + 1)(2 \times 5)^{-1} \bmod 71 = 49 \times 10^{-1} \bmod 71 = 49 \times 64 \bmod 71 = 12 \\
+   x_2 &= (12^2 - 4 - 4) \bmod 71 = 136 \bmod 71 = 65 \\
+   y_2 &= (12(4 - 65) - 5) \bmod 71 = (-737) \bmod 71 = 44
+   \end{aligned}
+   $$
+
+   Pertanto $2P = (65, 44)$.
+
+2. **Calcolo di $3P = 2P + P = (65, 44) + (4, 5)$ ($P \neq Q$):**
+
+   $$
+   \begin{aligned}
+   \lambda &= (5 - 44)(4 - 65)^{-1} \bmod 71 = 32 \times 10^{-1} \bmod 71 = 32 \times 64 \bmod 71 = 60 \\
+   x_3 &= (60^2 - 65 - 4) \bmod 71 = (121 - 69) \bmod 71 = 52 \\
+   y_3 &= (60(65 - 52) - 44) \bmod 71 = 736 \bmod 71 = 26
+   \end{aligned}
+   $$
+
+   Pertanto $3P = (52, 26)$.
+
+3. **Calcolo di $6P = 3P + 3P = (52, 26) + (52, 26)$:**
+
+   $$
+   \begin{aligned}
+   \lambda &= (3 \times 52^2 + 1)(2 \times 26)^{-1} \bmod 71 = 19 \times 52^{-1} \bmod 71 = 19 \times (-19)^{-1} \bmod 71 = 70 \equiv -1 \\
+   x_6 &= ((-1)^2 - 52 - 52) \bmod 71 = (-103) \bmod 71 = 39 \\
+   y_6 &= ((-1)(52 - 39) - 26) \bmod 71 = (-39) \bmod 71 = 32
+   \end{aligned}
+   $$
+
+   Pertanto $6P = (39, 32)$.
+
+4. **Calcolo di $12P = 6P + 6P = (39, 32) + (39, 32)$:**
+
+   $$
+   \begin{aligned}
+   \lambda &= (3 \times 39^2 + 1)(2 \times 32)^{-1} \bmod 71 = 20 \times 64^{-1} \bmod 71 = 20 \times 10 \bmod 71 = 58 \equiv -13 \\
+   x_{12} &= ((-13)^2 - 39 - 39) \bmod 71 = 91 \bmod 71 = 20 \\
+   y_{12} &= ((-13)(39 - 20) - 32) \bmod 71 = (-279) \bmod 71 = 5
+   \end{aligned}
+   $$
+
+   Pertanto $12P = (20, 5) \neq \mathcal{O}$. Ciò esclude già la struttura $\mathbb{Z}_{12} \times \mathbb{Z}_6$ e dimostra che $(\mathcal{E}, +) \cong \mathbb{Z}_{36} \times \mathbb{Z}_2$.
+
+5. **Calcolo di $18P = 12P + 6P = (20, 5) + (39, 32)$:**
+
+   $$
+   \begin{aligned}
+   \lambda &= (32 - 5)(39 - 20)^{-1} \bmod 71 = 27 \times 19^{-1} \bmod 71 = 27 \times 15 \bmod 71 = 50 \equiv -21 \\
+   x_{18} &= ((-21)^2 - 20 - 39) \bmod 71 = 382 \bmod 71 = 27 \\
+   y_{18} &= ((-21)(20 - 27) - 5) \bmod 71 = 142 \bmod 71 = 0
+   \end{aligned}
+   $$
+
+   Pertanto $18P = (27, 0) \neq \mathcal{O}$.
+
+6. **Calcolo di $36P = 18P + 18P = (27, 0) + (27, 0)$:**
+   Poiché $18P = (27, 0) = T_1$ ha coordinata $y_{18} = 0$, si ottiene immediatamente:
+
+   $$
+   36P = \mathcal{O}
+   $$
+
+Poiché $36P = \mathcal{O}$, l'ordine di $P$ divide $36$; non essendo annullato da alcuno dei divisori propri massimali di $36$ ($36/3 = 12$ e $36/2 = 18$, dato che $12P \neq \mathcal{O}$ e $18P \neq \mathcal{O}$), l'ordine esatto di $P = (4, 5)$ è esattamente $36$.
+
+> [!example] Risultato Finale Esercizio 7.13(c)
+> - Struttura del gruppo: $(\mathcal{E}, +) \cong \mathbf{\mathbb{Z}_{36} \times \mathbb{Z}_2}$
+> - Ordine massimo di un elemento in $\mathcal{E}$: $\mathbf{36}$
+> - Esempio di elemento di ordine massimo: $\mathbf{P = (4, 5)}$
+>
+> *(Verifica: $12P = (20, 5) \neq \mathcal{O}$, $18P = (27, 0) \neq \mathcal{O}$ e $36P = \mathcal{O}$.)*
