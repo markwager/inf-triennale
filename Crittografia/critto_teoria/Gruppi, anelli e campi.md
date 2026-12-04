@@ -203,7 +203,13 @@ Dal **Lagrange's Theorem** e dalla definizione di ordine di un elemento discendo
         
         ha ordine esattamente uguale a $\frac{n}{\gcd(n, n/q)} = \frac{n}{n/q} = q$. Di conseguenza, $\langle \alpha^{n/q} \rangle$ è l'unico sottogruppo ciclico di $\langle \alpha \rangle$ avente ordine $q$.
         
-          
+
+
+5. **Test di primitività (criterio sui fattori primi dell'ordine):** Sia $(G, \cdot)$ un gruppo ciclico finito di ordine $n$ (in particolare $G = \mathbb{Z}_p^*$ con $p$ primo e $n = p - 1$). Un elemento $\alpha \in G$ è un **elemento primitivo** (cioè ha ordine esattamente $n$) **se e solo se** per ogni fattore primo $q$ che divide $n$ vale:
+
+   $$\alpha^{n/q} \neq 1 \qquad (\text{in } \mathbb{Z}_p^*:\; \alpha^{(p-1)/q} \not\equiv 1 \pmod p)$$
+
+   *(Dimostrazione rapida: per la Proprietà 1, l'ordine $d$ di $\alpha$ divide $n$. Se $d < n$, allora $d$ è un divisore proprio di $n$, quindi esiste almeno un fattore primo $q \mid n$ tale che $d \mid (n/q)$, da cui $\alpha^{n/q} = 1$ per la Proprietà 2. Viceversa, se $\alpha^{n/q} \neq 1$ per ogni primo $q \mid n$, nessun divisore proprio di $n$ può essere l'ordine di $\alpha$, per cui $d = n$.)*
         
 
 ## A.3 Anelli, Classi di Resto e Omomorfismi
