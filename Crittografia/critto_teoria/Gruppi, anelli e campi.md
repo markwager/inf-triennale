@@ -1188,3 +1188,69 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
 - **Corollario 2.11 L&N (Esistenza di Polinomi Irriducibili di Ogni Grado):** Per ogni campo finito $\mathbb{F}_q$ e per ogni intero positivo $n$, esiste almeno un polinomio irriducibile in $\mathbb{F}_q[x]$ di grado $n$.
 
   - **Dimostrazione:** Sia $\mathbb{F}_r$ il campo di estensione di $\mathbb{F}_q$ di ordine $q^n$ (esistente per il **Teorema 2.5**), per cui $[\mathbb{F}_r : \mathbb{F}_q] = n$ (per il **Lemma 2.1**). Per il **Teorema 2.10** si ha $\mathbb{F}_r = \mathbb{F}_q(\zeta)$ per qualche elemento $\zeta \in \mathbb{F}_r$. Per le proprietà del polinomio minimo di un elemento algebrico, il polinomio minimo di $\zeta$ su $\mathbb{F}_q$ è irriducibile in $\mathbb{F}_q[x]$ e il suo grado coincide esattamente con il grado dell'estensione semplice $[\mathbb{F}_q(\zeta) : \mathbb{F}_q] = n$. $\blacksquare$
+
+
+---
+
+## A.5 Schema Riepilogativo (Mappa di Studio dell'Appendice A)
+
+### 1. Gli Isomorfismi Principali
+
+| Isomorfismo | Condizioni / Mappa | Significato pratico | Riferimento |
+| :--- | :--- | :--- | :--- |
+| $R_1 / \ker(\phi) \cong \phi(R_1)$ | $\phi : R_1 \to R_2$ omomorfismo di anelli | **Teorema Fondamentale dell'Omomorfismo**: il quoziente per il nucleo è isomorfo all'immagine. | Sez. A.3.3 (Teo. A.3.11) |
+| $\mathbb{Z}/(n) \cong \mathbb{Z}_n$ | $\phi(a) = a \bmod n$, $\ker(\phi) = (n)$ | Le classi di resto modulo $(n)$ si identificano con i resti $\{0, \dots, n-1\}$. | Sez. A.3.3 (Es. A.3.12) |
+| $\mathbb{Z}/(p) \cong \mathbb{Z}_p \cong \mathbb{F}_p$ | $p$ numero primo | Per $p$ primo l'anello è un **campo finito** di ordine $p$ (campo di Galois $\mathbb{F}_p$). | Sez. A.3.3, A.4.1 |
+| $\mathbb{Z}_M \cong \mathbb{Z}_{m_1} \times \dots \times \mathbb{Z}_{m_r}$ | $M = \prod m_i$, $\gcd(m_i, m_j) = 1$ | **Teorema Cinese del Resto (CRT)**: $\chi(x) = (x \bmod m_1, \dots, x \bmod m_r)$ è invertibile. | Sez. A.3.4 (Teo. A.3.20) |
+| $(\mathbb{Z}_p[x]/(f(x)), +) \cong (\mathbb{Z}_p)^k$ | $\deg(f) = k$ | **Isomorfismo additivo**: i polinomi di grado $< k$ si sommano come vettori di lunghezza $k$ in $\mathbb{Z}_p$. | Sez. A.4.5 |
+| $K_{\text{primo}} \cong \mathbb{Z}_p \cong \mathbb{F}_p$ | $F$ campo finito di caratteristica $p$ | Ogni campo finito contiene una copia di $\mathbb{Z}_p$ ed è una sua estensione. | Sez. A.4.3 (Teo. A.4.9), A.4.6 |
+| $F_1 \cong F_2 \cong \mathbb{F}_q$ | $|F_1| = |F_2| = q = p^k$ | **Unicità**: tutti i campi finiti dello stesso ordine sono isomorfi tra loro (e al campo di spezzamento di $x^q - x$ su $\mathbb{F}_p$). | Sez. A.4.5 (Es. A.4.15), A.4.6 (Teo. 2.5) |
+
+---
+
+### 2. Calcolo degli Ordini (Gruppi, Anelli, Campi ed Elementi)
+
+| Struttura / Oggetto | Ordine (Cardinalità) | Note e formule rapide | Riferimento |
+| :--- | :--- | :--- | :--- |
+| Gruppo additivo $(\mathbb{Z}_n, +)$ | $n$ | Elementi $\{0, 1, \dots, n-1\}$. | Sez. A.2.1 |
+| Gruppo delle unità $(\mathbb{Z}_n^*, \cdot)$ | $\phi(n)$ | $\phi(p) = p-1$; $\;\phi(p^k) = p^{k-1}(p-1)$; $\;\phi(pq) = (p-1)(q-1)$. | Sez. A.3.1 |
+| Gruppo moltiplicativo $(\mathbb{Z}_p^*, \cdot)$ | $p - 1$ | Con $p$ primo: si esclude solo lo $0$. | Sez. A.4.1 |
+| Campo finito $\mathbb{F}_q = \mathbb{Z}_p[x]/(f(x))$ | $q = p^k$ | $p$ primo, $f(x)$ irriducibile di grado $k$. | Sez. A.4.3 (Teo. A.4.11) |
+| Gruppo moltiplicativo $\mathbb{F}_q^* = \mathbb{F}_q \setminus \{[0]\}$ | $q - 1 = p^k - 1$ | È **sempre ciclico** (Teo. 2.8). | Sez. A.4.1, A.4.6 |
+| Estensione $F$ su sottocampo $K$ | $q^m$ | Con $|K| = q$ e grado $m = [F : K]$. | Sez. A.4.6 (Lemma 2.1) |
+| Sottogruppo generato $\langle \alpha \rangle$ | $n = \operatorname{ord}(\alpha)$ | Per Lagrange, $n$ divide sempre $|G|$. | Sez. A.2.2, A.2.3 |
+| Potenza $\alpha^k$ (con $\operatorname{ord}(\alpha) = n$) | $\dfrac{n}{\gcd(n, k)}$ | Se $q \mid n$, allora $\gamma = \alpha^{n/q}$ ha ordine esattamente $q$. | Sez. A.2.4 |
+| Numero di generatori (elementi primitivi) | $\phi(n)$ | In un gruppo ciclico di ordine $n$; in $\mathbb{F}_q^*$ sono $\phi(q - 1)$. | Sez. A.2.4, A.4.6 |
+
+---
+
+### 3. Definizioni Fondamentali da Padroneggiare
+
+- **Gruppi (Sez. A.2):** Gruppo e Gruppo Abeliano (4 + 1 assiomi), Sottogruppo, Ordine di un elemento ($\alpha^n = 1$), Gruppo Ciclico e Generatore / Elemento Primitivo.
+- **Anelli e Quozienti (Sez. A.3):** Anello (commutativo, con identità), Unità ($R^*$), Ideale e Ideale Principale $(a)$, Classe di resto $[a] = a + J$, Anello Quoziente $R/J$, Omomorfismo, Kernel ($\ker \phi$) e Isomorfismo.
+- **Campi e Polinomi (Sez. A.4):** Campo e Campo Finito, Dominio di Integrità (assenza di divisori dello zero), Polinomio Irriducibile, Sottocampo ed Estensione di campo, Campo di Spezzamento (*Splitting Field*), Caratteristica di un campo ($p \cdot 1 = 0$).
+
+---
+
+### 4. Teoremi con Dimostrazione più Importanti (Percorso Completo)
+
+1. **Teorema 1.31 L&N (Sez. A.4.1):** *Ogni dominio di integrità finito è un campo.*
+   - **Idea chiave:** i prodotti $aa_1, \dots, aa_n$ ($a \neq 0$) sono tutti distinti (perché non ci sono divisori dello zero), quindi esauriscono $R$ e uno di essi deve essere $e = 1$ (esistenza dell'inverso).
+2. **Teorema 1.38 L&N / Es. A.4.2 (Sez. A.4.1):** *$\mathbb{Z}/(n)$ è un campo $\iff n$ è primo.*
+   - **Idea chiave:** ($\Leftarrow$) se $p$ è primo, $p \mid ab \implies p \mid a$ o $p \mid b$, quindi è dominio di integrità finito $\implies$ campo (per Teo. 1.31); ($\Rightarrow$) se $n = n_1 n_2$ è composto, $[n_1][n_2] = [0]$ (divisori dello zero).
+3. **Teorema A.4.9 Stinson (Sez. A.4.3):** *Esiste un campo finito di ordine $q \iff q = p^k$ ($p$ primo, $k \ge 1$).*
+   - **Idea chiave:** ($\Rightarrow$) caratteristica $p$ deve essere prima (no divisori dello zero), $F$ è spazio vettoriale di dimensione $k$ su $\mathbb{Z}_p \implies |F| = p^k$; ($\Leftarrow$) $\mathbb{Z}_p$ per $k=1$, $\mathbb{Z}_p[x]/(f(x))$ per $k \ge 2$.
+4. **Teorema 1.61 L&N / A.4.11 Stinson (Sez. A.4.3):** *Se $f(x) \in \mathbb{Z}_p[x]$ è irriducibile di grado $k$, allora $\mathbb{Z}_p[x]/(f(x))$ è un campo di ordine $p^k$.*
+   - **Idea chiave:** (1) divisione euclidea $\implies$ resti di grado $< k \implies p^k$ classi; (2) $f$ irriducibile $\implies \gcd(a, f) = 1 \implies$ Bézout $sf + ta = 1 \implies [t] = [a]^{-1}$.
+5. **Lemmi 2.1, 2.3 e 2.4 L&N (Sez. A.4.6):**
+   - **Lemma 2.1:** $|F| = q^m$ con $m = [F:K]$ (spazio vettoriale su $K$).
+   - **Lemma 2.3:** $a^q = a$ per ogni $a \in \mathbb{F}_q$ (da Lagrange su $F^*$ di ordine $q-1$).
+   - **Lemma 2.4:** $x^q - x = \prod_{a \in F} (x - a)$ e $F$ è campo di spezzamento di $x^q - x$ su $K$.
+6. **Teorema 2.5 L&N (Sez. A.4.6):** *Esistenza e Unicità dei campi finiti di ordine $q = p^n$.*
+   - **Idea chiave:** *Esistenza:* campo di spezzamento $F$ di $x^q - x$ su $\mathbb{F}_p$; derivata $(x^q - x)' = -1 \implies q$ radici distinte; l'insieme delle radici $S$ è un sottocampo $\implies F = S$ ha $q$ elementi. *Unicità:* per Lemma 2.4 ogni campo di ordine $q$ è campo di spezzamento di $x^q - x$ su $\mathbb{F}_p$, unico a meno di isomorfismo (Teo. 1.91).
+7. **Teorema 2.6 L&N (Sez. A.4.6):** *Criterio dei Sottocampi ($\mathbb{F}_{p^m} \subseteq \mathbb{F}_{p^n} \iff m \mid n$, e tale sottocampo è unico).*
+   - **Idea chiave:** ($\Rightarrow$) dal Lemma 2.1; ($\Leftarrow$) $m \mid n \implies (p^m - 1) \mid (p^n - 1) \implies (x^{p^m} - x) \mid (x^{p^n} - x)$, quindi tutte le radici stanno già in $\mathbb{F}_{p^n}$.
+8. **Teorema 2.8 L&N (Sez. A.4.6):** *Il gruppo moltiplicativo $\mathbb{F}_q^*$ è ciclico.*
+   - **Idea chiave:** si fattorizza $h = q - 1 = \prod p_i^{r_i}$, si costruisce per ogni fattore un elemento $b_i$ di ordine esatto $p_i^{r_i}$, e il prodotto $b = b_1 \cdots b_m$ ha ordine esattamente $h = q - 1$.
+9. **Teorema 2.10 e Corollario 2.11 L&N (Sez. A.4.6):** *Ogni estensione finita $\mathbb{F}_r / \mathbb{F}_q$ è semplice ($\mathbb{F}_r = \mathbb{F}_q(\zeta)$ con $\zeta$ primitivo) ed esiste almeno un polinomio irriducibile di ogni grado $n$ in $\mathbb{F}_q[x]$.*
+   - **Idea chiave:** il polinomio minimo di $\zeta$ su $\mathbb{F}_q$ è irriducibile di grado $[\mathbb{F}_q(\zeta) : \mathbb{F}_q] = n$.
