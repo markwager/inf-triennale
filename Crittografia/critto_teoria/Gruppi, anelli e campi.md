@@ -788,7 +788,7 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
 >
 > 1. **Estensione algebrica (_Algebraic extension_):** Un elemento $\alpha \in F$ si dice **algebrico su $K$** se è radice di almeno un polinomio non nullo $f \in K[x]$. L'estensione $F$ si dice **algebrica su $K$** se ogni elemento $\alpha \in F$ è algebrico su $K$.
 > 2. **Campo algebricamente chiuso (_Algebraically closed field_):** Un campo $F$ si dice **algebricamente chiuso** se ogni polinomio $f \in F[x]$ di grado positivo possiede almeno una radice in $F$ (o, equivalentemente, se ogni polinomio di grado positivo in $F[x]$ si spezza in $F$).
-> 3. **Chiusura algebrica (_Algebraic closure_):** Un'estensione $\bar{K}$ di $K$ si dice una **chiusura algebrica** di $K$ se:
+> 3. **Chiusura algebrica (_Algebraic closure_):** $\bar{K}$ si dice una **chiusura algebrica** di $K$ se:
 >    - $\bar{K}$ è un'**estensione algebrica** di $K$;
 >    - $\bar{K}$ è **algebricamente chiuso**.
 
@@ -825,7 +825,7 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
     
       
     
-- **Teorema (Costruzione di Campi Finiti tramite Anello Quoziente — Teorema 1.61 L&N / A.4.11 Stinson):** Sia $p$ un numero primo e $k \ge 1$ un intero. Se $f(x) \in \mathbb{Z}_p[x]$ è un polinomio **irriducibile** di grado $k$, allora $\mathbb{Z}_p[x]$ quoziente (o modulo) l'ideale principale $(f(x))$:
+- **Teorema (Costruzione di Campi Finiti tramite Anello Quoziente — Teorema 1.61 L&N / A.4.11 Stinson):** Sia $p$ un numero primo e $k \ge 2$ un intero. Se $f(x) \in \mathbb{Z}_p[x]$ è un polinomio **irriducibile** di grado $k$, allora $\mathbb{Z}_p[x]$ quoziente (o modulo) l'ideale principale $(f(x))$:
     
       
     

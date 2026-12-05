@@ -1425,3 +1425,333 @@ Poiché $36P = \mathcal{O}$, l'ordine di $P$ divide $36$; non essendo annullato 
 > - Esempio di elemento di ordine massimo: $\mathbf{P = (4, 5)}$
 >
 > *(Verifica: $12P = (20, 5) \neq \mathcal{O}$, $18P = (27, 0) \neq \mathcal{O}$ e $36P = \mathcal{O}$.)*
+
+
+---
+
+## Esercizio 5.13 (Silverman, Cap. V, p. 155)
+
+> [!abstract] Testo dell'Esercizio 5.13
+> Sia $E/\mathbb{F}_q$ una curva ellittica, e per ogni $n \ge 1$ sia:
+>
+> $$a_n = q^n + 1 - \#E(\mathbb{F}_{q^n})$$
+>
+> (Per convenzione, si pone $a_0 = 2$.) Dimostrare che:
+>
+> $$a_{n+2} = a_1 a_{n+1} - q a_n \qquad \text{per ogni } n \ge 0$$
+>
+> *(Questa ricorrenza lineare permette di calcolare $a_n$ — e quindi $\#E(\mathbb{F}_{q^n})$ — a partire dai soli valori iniziali $a_0 = 2$ e $a_1 = q + 1 - \#E(\mathbb{F}_q)$.)*
+
+### Soluzione – Dimostrazione Formale
+
+Richiamiamo dalla **Sezione 7.5.4** (e da Silverman, Cap. V) che la quantità $a_1 = q + 1 - \#E(\mathbb{F}_q)$ è la **traccia di Frobenius** (*trace of Frobenius*) della curva ellittica $E$ definita su $\mathbb{F}_q$ (dove $a_1$ soddisfa il Teorema di Hasse $\vert{}a_1\vert{} \le 2\sqrt{q}$).
+
+**Passo 1: Polinomio caratteristico di Frobenius e formula per $\#E(\mathbb{F}_{q^n})$**
+
+Consideriamo il polinomio caratteristico dell'endomorfismo di Frobenius $\varphi_q : E \to E$:
+
+$$P(T) = T^2 - a_1 T + q$$
+
+Siano $\alpha, \beta \in \mathbb{C}$ le due radici complesse di $P(T)$, cosicché $T^2 - a_1 T + q = (T - \alpha)(T - \beta)$. Per le relazioni tra radici e coefficienti (formule di Viète), valgono:
+
+$$\alpha + \beta = a_1 \qquad \text{e} \qquad \alpha \beta = q$$
+
+Per la formula fondamentale sul numero di punti di una curva ellittica sulle estensioni finite $\mathbb{F}_{q^n}$ (derivabile dalla funzione zeta di $E/\mathbb{F}_q$, Silverman V.2.3.1), per ogni intero $n \ge 1$ si ha:
+
+$$\#E(\mathbb{F}_{q^n}) = q^n + 1 - \alpha^n - \beta^n$$
+
+Pertanto la traccia $a_n = q^n + 1 - \#E(\mathbb{F}_{q^n})$ si esprime come somma delle potenze $n$-esime delle radici:
+
+$$a_n = \alpha^n + \beta^n \qquad \forall\, n \ge 1$$
+
+Osserviamo che la formula resta valida anche per $n = 0$, poiché $\alpha^0 + \beta^0 = 1 + 1 = 2 = a_0$.
+
+**Passo 2: Derivazione della ricorrenza lineare**
+
+Poiché $\alpha$ e $\beta$ sono radici del polinomio $T^2 - a_1 T + q = 0$, esse soddisfano le equazioni:
+
+$$\alpha^2 = a_1 \alpha - q \qquad \text{e} \qquad \beta^2 = a_1 \beta - q$$
+
+Fissato un qualunque intero $n \ge 0$, moltiplichiamo la prima identità per $\alpha^n$ e la seconda per $\beta^n$:
+
+$$\alpha^{n+2} = a_1 \alpha^{n+1} - q \alpha^n \qquad \text{e} \qquad \beta^{n+2} = a_1 \beta^{n+1} - q \beta^n$$
+
+Sommando membro a membro le due uguaglianze otteniamo:
+
+$$\alpha^{n+2} + \beta^{n+2} = a_1(\alpha^{n+1} + \beta^{n+1}) - q(\alpha^n + \beta^n)$$
+
+Sostituendo $a_k = \alpha^k + \beta^k$ per $k \in \{n, n+1, n+2\}$, segue esattamente la tesi:
+
+$$a_{n+2} = a_1 a_{n+1} - q a_n \qquad \forall\, n \ge 0 \qquad \blacksquare$$
+
+---
+
+## Esercizio 5.15 (Silverman, Cap. V, p. 155)
+
+> [!abstract] Testo dell'Esercizio 5.15
+> Sia $E/\mathbb{F}_p$ una curva ellittica **supersingolare** con $p \ge 5$ primo, e sia $n \ge 1$ un intero. Dimostrare che:
+>
+> $$\#E(\mathbb{F}_{p^n}) = \begin{cases} p^n + 1 & \text{se } n \text{ è dispari,} \\ \left(p^{n/2} - (-1)^{n/2}\right)^2 & \text{se } n \text{ è pari.} \end{cases}$$
+
+### Soluzione – Dimostrazione Formale
+
+Poniamo come nell'**Esercizio 5.13** (con $q = p$):
+
+$$a_n = p^n + 1 - \#E(\mathbb{F}_{p^n}) \quad (n \ge 1), \qquad a_0 = 2$$
+
+**Passo 1: Dimostrazione che $a_1 = 0$ (cioè $\#E(\mathbb{F}_p) = p + 1$)**
+
+Poiché $E/\mathbb{F}_p$ è una curva ellittica **supersingolare** (cfr. **Sezione 7.5.4**), per la caratterizzazione della supersingolarità tramite la traccia di Frobenius (Silverman, Exercise 5.10(a)) vale:
+
+$$a_1 \equiv 0 \pmod p$$
+
+ovvero $p$ divide $a_1$. D'altra parte, per il **Teorema di Hasse** (**Sezione 7.5.4**), la traccia $a_1$ soddisfa:
+
+$$\vert{}a_1\vert{} \le 2\sqrt{p}$$
+
+Se per assurdo fosse $a_1 \neq 0$, dovremmo avere $\vert{}a_1\vert{} \ge p$, e dunque:
+
+$$p \le \vert{}a_1\vert{} \le 2\sqrt{p} \implies p^2 \le 4p \implies p \le 4$$
+
+che contraddice l'ipotesi $p \ge 5$. Ne segue necessariamente:
+
+$$a_1 = 0 \qquad \left(\text{cioè } \#E(\mathbb{F}_p) = p + 1\right)$$
+
+**Passo 2: Risoluzione della ricorrenza dell'Esercizio 5.13**
+
+Applicando la ricorrenza dimostrata nell'**Esercizio 5.13** con $q = p$ e $a_1 = 0$, otteniamo:
+
+$$a_{n+2} = 0 \cdot a_{n+1} - p a_n = -p a_n \qquad \forall\, n \ge 0$$
+
+con condizioni iniziali $a_0 = 2$ e $a_1 = 0$.
+
+Distinguiamo ora i due casi in base alla parità di $n \ge 1$:
+
+1. **Caso $n$ dispari ($n = 2k + 1$ con $k \ge 0$):**
+   Procediamo per induzione su $k$:
+   - *Base ($k = 0$, cioè $n = 1$):* $a_1 = 0$.
+   - *Passo induttivo:* assunto $a_{2k-1} = 0$, dalla ricorrenza segue $a_{2k+1} = -p a_{2k-1} = -p \cdot 0 = 0$.
+
+   Pertanto $a_n = 0$ per ogni $n$ dispari, da cui:
+
+   $$\#E(\mathbb{F}_{p^n}) = p^n + 1 - a_n = p^n + 1$$
+
+2. **Caso $n$ pari ($n = 2m$ con $m = n/2 \ge 1$):**
+   Dimostriamo per induzione su $m \ge 0$ che $a_{2m} = 2(-1)^m p^m$:
+   - *Base ($m = 0$, cioè $n = 0$):* $a_0 = 2 = 2(-1)^0 p^0$.
+   - *Passo induttivo:* assunto $a_{2m} = 2(-1)^m p^m$, dalla ricorrenza segue:
+     $$a_{2(m+1)} = a_{2m+2} = -p a_{2m} = -p \cdot 2(-1)^m p^m = 2(-1)^{m+1} p^{m+1}$$
+
+   Ponendo $m = n/2$, si ha dunque $a_n = 2(-1)^{n/2} p^{n/2}$. Sostituendo nella definizione di $a_n$ e ricordando che $((-1)^{n/2})^2 = 1$:
+
+   $$\begin{aligned} \#E(\mathbb{F}_{p^n}) &= p^n + 1 - a_n \\ &= p^n - 2(-1)^{n/2} p^{n/2} + 1 \\ &= \left(p^{n/2}\right)^2 - 2(-1)^{n/2} p^{n/2} + \left((-1)^{n/2}\right)^2 \\ &= \left(p^{n/2} - (-1)^{n/2}\right)^2 \end{aligned}$$
+
+Entrambi i casi sono così dimostrati. $\blacksquare$
+
+> [!note] Nota (Collegamento con la crittografia — Sezione 7.5.4)
+> Per $n = 2$, la formula fornisce $\#E(\mathbb{F}_{p^2}) = (p - (-1))^2 = (p + 1)^2$, mostrando che il grado di immersione (*embedding degree*) rispetto a un divisore di $p + 1$ è appena $k = 2$: è uno dei motivi per cui le curve supersingolari su $\mathbb{F}_p$ ($p \ge 5$) sono vulnerabili all'attacco MOV discusso nella **Sezione 7.5.4**.
+
+---
+
+## Esercizio 11.13 (Silverman, Cap. XI)
+
+> [!abstract] Testo dell'Esercizio 11.13
+> Sia $E/\mathbb{F}_p$ una curva ellittica definita su un campo di ordine primo. Come descritto nella sezione (XI.5.4), un modo per definire una funzione di mescolamento (*mixing function*) $f : E(\mathbb{F}_p) \to E(\mathbb{F}_p)$ da usare nell'**algoritmo $\rho$ di Pollard** consiste nello scrivere $E(\mathbb{F}_p)$ come unione disgiunta di tre insiemi $A, B, C$. Utilizzare l'algoritmo $\rho$ di Pollard per risolvere il problema del logaritmo discreto su curva ellittica ($Q = [m]P$) nei tre casi seguenti:
+>
+> - **(a)** $p = 541$, $\; E : y^2 = x^3 + 442x + 211$, $\; P = (238, 345)$, $\; Q = (180, 148)$.
+> - **(b)** $p = 7919$, $\; E : y^2 = x^3 + 1356x + 1654$, $\; P = (6007, 296)$, $\; Q = (2821, 6396)$.
+> - **(c)** $p = 104729$, $\; E : y^2 = x^3 + 25780x + 74070$, $\; P = (6588, 76182)$, $\; Q = (14624, 59879)$.
+
+### 1. Impostazione Teorica (Adattamento additivo di Algorithm 7.2 a $E(\mathbb{F}_p)$)
+
+L'algoritmo $\rho$ di Pollard introdotto in notazione moltiplicativa nella **Sezione 7.2.2** (**Algorithm 7.2**) si traduce direttamente nel gruppo abeliano additivo $(E(\mathbb{F}_p), +)$ definito nella **Sezione 7.5.2** (dove l'elemento neutro è il punto all'infinito $\mathcal{O}$ e l'esponenziazione $\alpha^a \beta^b$ diventa la combinazione lineare $[\alpha]P + [\beta]Q$).
+
+Sia $N = \operatorname{ord}(P)$ l'ordine del punto base $P$ in $E(\mathbb{F}_p)$ e sia $Q = [m]P \in \langle P \rangle$ (con $0 \le m \le N - 1$ incognita da determinare).
+
+1. **Partizione del gruppo $E(\mathbb{F}_p) = A \cup B \cup C$:**
+   Analogamente all'**Example 7.3**, partizioniamo $E(\mathbb{F}_p)$ in tre insiemi disgiunti in base alla coordinata $x(R) \in \{0, 1, \dots, p - 1\}$ (ponendo $\mathcal{O} \in A$ in modo che $\mathcal{O} \notin B$):
+   $$\begin{aligned} A &= \{\mathcal{O}\} \cup \{R = (x, y) \in E(\mathbb{F}_p) : x \equiv 1 \pmod 3\} \\ B &= \{R = (x, y) \in E(\mathbb{F}_p) : x \equiv 0 \pmod 3\} \\ C &= \{R = (x, y) \in E(\mathbb{F}_p) : x \equiv 2 \pmod 3\} \end{aligned}$$
+
+2. **Funzione iterativa $f$ e proprietà invariante:**
+   Partendo da $(R_0, \alpha_0, \beta_0) = (\mathcal{O}, 0, 0)$ (oppure da una coppia iniziale casuale $([\alpha_0]P + [\beta_0]Q, \alpha_0, \beta_0)$), definiamo:
+   $$f(R, \alpha, \beta) = \begin{cases} (R + Q, \; \alpha, \; (\beta + 1) \bmod N) & \text{se } R \in A \\ ([2]R, \; 2\alpha \bmod N, \; 2\beta \bmod N) & \text{se } R \in B \\ (R + P, \; (\alpha + 1) \bmod N, \; \beta) & \text{se } R \in C \end{cases}$$
+   dove le somme e i raddoppi tra punti seguono le formule della **Sezione 7.5.2** modulo $p$, mentre i coefficienti $\alpha_i, \beta_i$ vengono ridotti modulo $N$. Ad ogni passo è preservata l'invariante:
+   $$R_i = [\alpha_i]P + [\beta_i]Q$$
+
+3. **Collisione tartaruga-lepre ($R_i = R_{2i}$) ed estrazione di $m$:**
+   Con il metodo di Floyd (passo singolo $R_i$ e passo doppio $R_{2i}$ in memoria $O(1)$), individuiamo una collisione $R_i = R_{2i}$. Sostituendo $Q = [m]P$:
+   $$[\alpha_i + m\beta_i]P = [\alpha_{2i} + m\beta_{2i}]P \iff m(\beta_{2i} - \beta_i) \equiv \alpha_i - \alpha_{2i} \pmod N$$
+   - Se $d = \gcd(\beta_{2i} - \beta_i, N) = 1$, si ricava subito l'unica soluzione:
+     $$m = (\alpha_i - \alpha_{2i})(\beta_{2i} - \beta_i)^{-1} \bmod N$$
+   - Se $1 < d < N$ (e $d \mid (\alpha_i - \alpha_{2i})$), si riduce la congruenza modulo $N/d$ ottenendo $m_0$ e si testano i $d$ candidati $m = m_0 + t(N/d)$ ($0 \le t < d$) verificando quale soddisfa $[m]P = Q$. (Se $d = N$, si riavvia con un punto iniziale casuale.)
+
+### 2. Implementazione in Python (Ordine via Hasse + Pollard $\rho$ su $E(\mathbb{F}_p)$)
+
+```python
+import math
+import random
+from typing import Dict, Optional, Tuple
+
+Point = Optional[Tuple[int, int]]  # None rappresenta il punto all'infinito O
+
+
+def ec_add(P: Point, Q: Point, a: int, p: int) -> Point:
+    """Legge di addizione su E: y^2 = x^3 + a*x + b mod p (Sez. 7.5.2)."""
+    if P is None:
+        return Q
+    if Q is None:
+        return P
+    x1, y1 = P
+    x2, y2 = Q
+    if x1 == x2 and (y1 + y2) % p == 0:
+        return None
+    if P == Q:
+        lam = ((3 * x1 * x1 + a) * pow(2 * y1, -1, p)) % p
+    else:
+        lam = ((y2 - y1) * pow(x2 - x1, -1, p)) % p
+    x3 = (lam * lam - x1 - x2) % p
+    y3 = (lam * (x1 - x3) - y1) % p
+    return (x3, y3)
+
+
+def ec_mul(k: int, P: Point, a: int, p: int) -> Point:
+    """Moltiplicazione scalare [k]P tramite double-and-add."""
+    if k == 0 or P is None:
+        return None
+    if k < 0:
+        P = (P[0], (-P[1]) % p)
+        k = -k
+    res: Point = None
+    addend: Point = P
+    while k > 0:
+        if k & 1:
+            res = ec_add(res, addend, a, p)
+        addend = ec_add(addend, addend, a, p)
+        k >>= 1
+    return res
+
+
+def factorize(n: int) -> Dict[int, int]:
+    factors: Dict[int, int] = {}
+    d = 2
+    while d * d <= n:
+        while n % d == 0:
+            factors[d] = factors.get(d, 0) + 1
+            n //= d
+        d += 1
+    if n > 1:
+        factors[n] = factors.get(n, 0) + 1
+    return factors
+
+
+def point_order(P: Point, a: int, p: int) -> int:
+    """
+    Trova l'ordine esatto N = ord(P) in E(F_p) usando solo il Teorema di Hasse:
+    scorre linearmente l'intervallo [p + 1 - 2*sqrt(p), p + 1 + 2*sqrt(p)]
+    fino a trovare un multiplo M tale che [M]P = O, poi riduce M ai suoi
+    fattori primi per ottenere l'ordine minimo esatto.
+    """
+    if P is None:
+        return 1
+
+    bound = math.isqrt(4 * p)
+    L = max(1, p + 1 - bound)
+    U = p + 1 + bound
+
+    # Scansione lineare nell'intervallo di Hasse: [L]P, [L+1]P, ..., [U]P
+    curr = ec_mul(L, P, a, p)
+    M = None
+    for cand in range(L, U + 1):
+        if curr is None:
+            M = cand
+            break
+        curr = ec_add(curr, P, a, p)
+
+    if M is None:
+        raise RuntimeError("Nessun multiplo dell'ordine trovato nell'intervallo di Hasse.")
+
+    # Riduzione al minimo ordine esatto N | M (Teorema di Lagrange)
+    for q in factorize(M):
+        while M % q == 0 and ec_mul(M // q, P, a, p) is None:
+            M //= q
+    return M
+
+
+def f_step(
+    R: Point, alpha: int, beta: int, P: Point, Q: Point, a: int, p: int, N: int
+) -> Tuple[Point, int, int]:
+    """Funzione di mescolamento f(R, alpha, beta) con partizione A, B, C."""
+    if R is None or R[0] % 3 == 1:      # R in A
+        return ec_add(R, Q, a, p), alpha, (beta + 1) % N
+    elif R[0] % 3 == 0:                 # R in B
+        return ec_add(R, R, a, p), (2 * alpha) % N, (2 * beta) % N
+    else:                               # R in C (x mod 3 == 2)
+        return ec_add(R, P, a, p), (alpha + 1) % N, beta
+
+
+def pollard_rho_ecdlp(
+    p: int, a: int, b: int, P: Tuple[int, int], Q: Tuple[int, int], seed: int = 0
+) -> Tuple[int, int, int]:
+    """
+    Risolve Q = [m]P in E(F_p): y^2 = x^3 + a*x + b tramite Pollard's rho.
+    Restituisce (N, steps, m).
+    """
+    assert (4 * a**3 + 27 * b**2) % p != 0, "Curva singolare!"
+    assert (P[1]**2 - (P[0]**3 + a * P[0] + b)) % p == 0, "P non appartiene alla curva!"
+    assert (Q[1]**2 - (Q[0]**3 + a * Q[0] + b)) % p == 0, "Q non appartiene alla curva!"
+
+    N = point_order(P, a, p)
+    rng = random.Random(seed)
+
+    # Tentativo iniziale da (O, 0, 0), poi eventualmente ripartenze casuali se collisione degenere
+    a0, b0 = 0, 0
+    while True:
+        R_start = ec_add(ec_mul(a0, P, a, p), ec_mul(b0, Q, a, p), a, p)
+        R_i, ai, bi = R_start, a0, b0
+        R_2i, a2i, b2i = R_start, a0, b0
+
+        steps = 0
+        while True:
+            steps += 1
+            R_i, ai, bi = f_step(R_i, ai, bi, P, Q, a, p, N)
+            R_2i, a2i, b2i = f_step(R_2i, a2i, b2i, P, Q, a, p, N)
+            R_2i, a2i, b2i = f_step(R_2i, a2i, b2i, P, Q, a, p, N)
+            if R_i == R_2i:
+                break
+
+        da = (ai - a2i) % N
+        db = (b2i - bi) % N
+        d = math.gcd(db, N)
+
+        if d < N and da % d == 0:
+            N_red = N // d
+            m0 = ((da // d) * pow(db // d, -1, N_red)) % N_red
+            for t in range(d):
+                m = m0 + t * N_red
+                if ec_mul(m, P, a, p) == Q:
+                    return N, steps, m
+
+        # Collisione banale (d == N): riparti da una combinazione iniziale casuale
+        a0 = rng.randrange(N)
+        b0 = rng.randrange(N)
+
+
+if __name__ == "__main__":
+    instances = [
+        ("a", 541, 442, 211, (238, 345), (180, 148)),
+        ("b", 7919, 1356, 1654, (6007, 296), (2821, 6396)),
+        ("c", 104729, 25780, 74070, (6588, 76182), (14624, 59879)),
+    ]
+    for label, p, a, b, P, Q in instances:
+        N, steps, m = pollard_rho_ecdlp(p, a, b, P, Q)
+        ok = ec_mul(m, P, a, p) == Q
+        print(f"({label}) p = {p} | ord(P) = {N} | collisione al passo i = {steps} | m = {m} | Verifica [m]P == Q: {ok}")
+```
+
+### 3. Tabella Riepilogativa dei Risultati (da compilare dopo l'esecuzione)
+
+| Istanza | $p$ | Curva $E : y^2 = x^3 + ax + b$ | $P$ | $Q$ | Ordine $N = \operatorname{ord}(P)$ | Passo collisione $i$ | Soluzione $m$ ($Q = [m]P$) |
+| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| **(a)** | $541$ | $y^2 = x^3 + 442x + 211$ | $(238, 345)$ | $(180, 148)$ | `[da eseguire]` | `[da eseguire]` | `[da eseguire]` |
+| **(b)** | $7919$ | $y^2 = x^3 + 1356x + 1654$ | $(6007, 296)$ | $(2821, 6396)$ | `[da eseguire]` | `[da eseguire]` | `[da eseguire]` |
+| **(c)** | $104729$ | $y^2 = x^3 + 25780x + 74070$ | $(6588, 76182)$ | $(14624, 59879)$ | `[da eseguire]` | `[da eseguire]` | `[da eseguire]` |
