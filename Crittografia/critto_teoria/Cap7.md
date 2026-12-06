@@ -1413,5 +1413,264 @@ Una volta calcolato $\#\mathcal{E}$, l'obiettivo è individuare un **cyclic subg
   2. **Curve di traccia uno (*curves of trace one*):** Curve ellittiche definite su $\mathbb{Z}_p$ (con $p$ primo) aventi esattamente $\#\mathcal{E} = p$ punti; su queste curve il problema del Logaritmo Discreto può essere risolto facilmente.
 - **Parametri raccomandati:** Evitando le classi di curve deboli sopra elencate, una curva ellittica dotata di un sottogruppo ciclico di dimensione pari a circa **$2^{224}$** fornisce un ambiente sicuro per un crittosistema, a condizione che l'ordine del sottogruppo sia divisibile per almeno un **fattore primo grande** (al fine di proteggersi da un attacco tramite l'algoritmo di **Pohlig-Hellman**).
 
-  
 
+
+
+---
+
+## Parte V: Reticoli e Crittografia (Lattices and Cryptography)
+
+Ricordiamo che uno **spazio vettoriale** (*vector space*) $V$ sui numeri reali $\mathbb{R}$ è un insieme di vettori in cui due vettori possono essere sommati tra loro e un vettore può essere moltiplicato per un numero reale. Un **reticolo** (*lattice*) è simile a uno spazio vettoriale, con la differenza che siamo vincolati a moltiplicare i vettori di un reticolo soltanto per **numeri interi**.
+
+---
+
+### 6.1 Un Crittosistema a Chiave Pubblica Congruenziale (A Congruential Public Key Cryptosystem)
+
+In questa sezione descriviamo un *toy model* di un vero crittosistema a chiave pubblica. Questa versione risulta avere un collegamento inaspettato con i reticoli di dimensione $2$, e quindi una vulnerabilità fatale, poiché la dimensione è molto bassa. Tuttavia, è istruttiva come esempio di come i reticoli possano comparire nella crittoanalisi anche quando il problema difficile sottostante sembra non avere nulla a che fare con i reticoli.
+
+#### Costruzione del Crittosistema e Correttezza
+
+- **Generazione delle chiavi (Alice):**
+  Alice sceglie un grande intero positivo $q$ (parametro pubblico) e due interi positivi segreti $f$ e $g$ che soddisfano:
+  $$f < \sqrt{q/2}, \qquad \sqrt{q/4} < g < \sqrt{q/2}, \qquad \text{e} \qquad \gcd(f, q) = 1$$
+  Calcola poi la quantità:
+  $$h \equiv f^{-1}g \pmod q \qquad \text{con } 0 < h < q$$
+  Si noti che $f$ e $g$ sono piccoli rispetto a $q$, poiché sono $\mathcal{O}(\sqrt{q})$, mentre la quantità $h$ sarà generalmente $\mathcal{O}(q)$. La **private key** di Alice è la coppia di piccoli interi $(f, g)$, mentre la sua **public key** è $(q, h)$.
+
+- **Cifratura (Bob):**
+  Per inviare un messaggio, Bob sceglie un **plaintext** $m$ e un intero casuale $r$ (una *chiave effimera*) che soddisfano le disuguaglianze:
+  $$0 < m < \sqrt{q/4} \qquad \text{e} \qquad 0 < r < \sqrt{q/2}$$
+  Calcola quindi il **ciphertext** usando la chiave pubblica di Alice:
+  $$e \equiv rh + m \pmod q \qquad \text{con } 0 < e < q$$
+  e lo invia ad Alice.
+
+- **Decifratura (Alice):**
+  Alice decifra il messaggio calcolando prima:
+  $$a \equiv fe \pmod q \qquad \text{con } 0 < a < q$$
+  e poi:
+  $$b \equiv f^{-1}a \pmod g \qquad \text{con } 0 < b < g \qquad (6.1)$$
+  *(Nota: $f^{-1}$ nella (6.1) è l'inverso di $f$ modulo $g$.)*
+
+- **Verifica della correttezza ($b = m$):**
+  Osserviamo innanzitutto che la quantità $a$ soddisfa:
+  $$a \equiv fe \equiv f(rh + m) \equiv frf^{-1}g + fm \equiv rg + fm \pmod q$$
+  I vincoli sulla dimensione di $f, g, r, m$ implicano che l'intero $rg + fm$ è strettamente minore di $q$:
+  $$rg + fm < \sqrt{\frac{q}{2}}\sqrt{\frac{q}{2}} + \sqrt{\frac{q}{2}}\sqrt{\frac{q}{4}} < q$$
+  Pertanto, quando Alice calcola $a \equiv fe \pmod q$ con $0 < a < q$, ottiene il valore esatto:
+  $$a = rg + fm \qquad (6.2)$$
+
+  Questo è il punto chiave: la formula (6.2) è un'**uguaglianza tra interi** e non semplicemente una congruenza modulo $q$. Infine Alice calcola:
+  $$b \equiv f^{-1}a \equiv f^{-1}(rg + fm) \equiv f^{-1}fm \equiv m \pmod g \qquad \text{con } 0 < b < g$$
+  Poiché $m < \sqrt{q/4} < g$, ne segue esattamente che **$b = m$**.
+
+> [!note] Osservazione Algebrica: Scelta del Rappresentante (*Lifting*) e Proiezioni Canoniche
+> Poiché in generale $g \nmid q$, non esiste un omomorfismo ben definito diretto da $\mathbb{Z}_q$ a $\mathbb{Z}_g$ (aggiungere un multiplo di $q$ altera il resto modulo $g$). Disponiamo invece dei due **omomorfismi suriettivi canonici** che partono da $\mathbb{Z}$:
+>
+> $$\mathbb{Z}_q \xleftarrow{\;\pi_q\;} \mathbb{Z} \xrightarrow{\;\pi_g\;} \mathbb{Z}_g$$
+>
+> *(Nota: nel caso generale o in NTRU il secondo modulo è spesso indicato con $p$, ossia $\pi_p : \mathbb{Z} \twoheadrightarrow \mathbb{Z}_p$.)*
+>
+> Per passare dalla congruenza modulo $q$ alla congruenza modulo $g$ nella **(6.1)**, Alice esegue un **sollevamento** (*lifting*) da $\mathbb{Z}_q$ a $\mathbb{Z}$, scegliendo l'unico rappresentante intero $a \in \mathbb{Z}$ nell'intervallo $0 \le a < q$. Grazie ai vincoli sulla taglia dei parametri ($0 < rg + fm < q$), questo rappresentante coincide con l'**intero esatto** $a = rg + fm \in \mathbb{Z}$ (equazione **(6.2)**), al quale è quindi lecito applicare la seconda proiezione suriettiva $\pi_g : \mathbb{Z} \twoheadrightarrow \mathbb{Z}_g$.
+
+> [!abstract] Crittosistema Congruenziale (Tabella 6.1)
+>
+> | **Alice** | **Bob** |
+> | :--- | :--- |
+> | **Creazione delle chiavi (*Key Creation*)** | |
+> | Sceglie un grande modulo intero $q$.<br>Sceglie interi segreti $f$ e $g$ con $f < \sqrt{q/2}$, $\sqrt{q/4} < g < \sqrt{q/2}$ e $\gcd(f, g) = 1$.<br>Calcola $h \equiv f^{-1}g \pmod q$.<br>Pubblica la chiave pubblica $(q, h)$. | |
+> | **Cifratura (*Encryption*)** | |
+> | | Sceglie un testo in chiaro $m$ con $m < \sqrt{q/2}$.<br>Usa la chiave pubblica $(q, h)$ di Alice per calcolare $e \equiv rh + m \pmod q$.<br>Invia il testo cifrato $e$ ad Alice. |
+> | **Decifratura (*Decryption*)** | |
+> | Calcola $a \equiv fe \pmod q$ *(nel testo originale c'è il refuso $\bmod e$)* con $0 < a < q$.<br>Calcola $b \equiv f^{-1}a \pmod g$ con $0 < b < g$.<br>Allora $b$ è il testo in chiaro $m$. | |
+
+> [!example] Example 6.1 (Esempio Numerico del Crittosistema Congruenziale)
+> - **Parametri e Chiavi (Alice):** Alice sceglie:
+>   $$q = 122430513841, \qquad f = 231231, \qquad g = 195698$$
+>   Qui $f \approx 0.66\sqrt{q}$ e $g \approx 0.56\sqrt{q}$ sono valori ammissibili. Alice calcola:
+>   $$f^{-1} \equiv 49194372303 \pmod q \qquad \text{e} \qquad h \equiv f^{-1}g \equiv 39245579300 \pmod q$$
+>   La chiave pubblica di Alice è la coppia $(q, h) = (122430513841, \; 39245579300)$.
+> - **Cifratura (Bob):** Bob decide di inviare ad Alice il *plaintext* $m = 123456$ usando il valore casuale $r = 101010$. Utilizza la chiave pubblica di Alice per calcolare il *ciphertext*:
+>   $$e \equiv rh + m \equiv 18357558717 \pmod q$$
+>   e lo invia ad Alice.
+> - **Decifratura (Alice):** Per decifrare $e$, Alice usa prima il suo valore segreto $f$ per calcolare:
+>   $$a \equiv fe \equiv 48314309316 \pmod q$$
+>   *(Si noti che $a = 48314309316 < 122430513841 = q$.)* Usa poi il valore $f^{-1} \equiv 193495 \pmod g$ per calcolare:
+>   $$f^{-1}a \equiv 193495 \cdot 48314309316 \equiv 123456 \pmod g$$
+>   recuperando esattamente il *plaintext* $m = 123456$ di Bob.
+
+#### Crittoanalisi: Riduzione a un Reticolo Bidimensionale
+
+Come potrebbe Eve attaccare questo sistema? Una ricerca a forza bruta su tutte le possibili chiavi private o su tutti i possibili testi in chiaro richiede $\mathcal{O}(q)$ operazioni. Tuttavia, cercando di ricavare la chiave privata $(f, g)$ dalla chiave pubblica nota $(q, h)$, se Eve riesce a trovare una qualsiasi coppia di interi positivi $(F, G)$ tale che:
+
+$$Fh \equiv G \pmod q \qquad \text{con} \qquad F = \mathcal{O}(\sqrt{q}) \quad \text{e} \quad G = \mathcal{O}(\sqrt{q}) \qquad (6.3)$$
+
+allora è probabile che $(F, G)$ funzioni come chiave di decifratura. Riscrivendo la congruenza (6.3) come $Fh = G + qR$, il compito di Eve si riformula nel trovare una coppia di interi relativamente piccoli $(F, G)$ con la proprietà che:
+
+$$\underbrace{F}_{\text{intero incognito}} \underbrace{(1, h)}_{\text{vettore noto}} - \underbrace{R}_{\text{intero incognito}} \underbrace{(0, q)}_{\text{vettore noto}} = \overbrace{(F, G)}^{\text{vettore piccolo incognito}}$$
+
+Eve conosce quindi due vettori $\mathbf{v}_1 = (1, h)$ e $\mathbf{v}_2 = (0, q)$, ciascuno di lunghezza $\mathcal{O}(q)$, e vuole trovare una combinazione lineare a **coefficienti interi** $\mathbf{w} = a_1\mathbf{v}_1 + a_2\mathbf{v}_2$ di lunghezza $\mathcal{O}(\sqrt{q})$, ovvero un vettore corto non nullo nell'insieme:
+
+$$L = \{a_1\mathbf{v}_1 + a_2\mathbf{v}_2 : a_1, a_2 \in \mathbb{Z}\}$$
+
+Questo insieme $L$ è un esempio di **reticolo bidimensionale** (*two-dimensional lattice*): assomiglia a uno spazio vettoriale bidimensionale con base $\{\mathbf{v}_1, \mathbf{v}_2\}$, ma con la restrizione di poter prendere soltanto combinazioni lineari a coefficienti interi. Sfortunatamente per Bob e Alice, esiste un metodo estremamente rapido per trovare vettori corti nei reticoli bidimensionali: la **riduzione reticolare di Gauss** (Sezione 6.12.1), usata per violare il *toy model* nella Sezione 6.13.1.
+
+---
+
+### 6.3 Un Breve Ripasso sugli Spazi Vettoriali (A Brief Review of Vector Spaces)
+
+Consideriamo spazi vettoriali contenuti in $\mathbb{R}^m$ per qualche intero positivo $m$.
+
+> [!abstract] Definizioni Fondamentali sugli Spazi Vettoriali
+> - **Spazio vettoriale (*Vector Space*):** Un sottoinsieme $V \subseteq \mathbb{R}^m$ tale che:
+>   $$\alpha_1\mathbf{v}_1 + \alpha_2\mathbf{v}_2 \in V \qquad \text{per ogni } \mathbf{v}_1, \mathbf{v}_2 \in V \text{ e ogni } \alpha_1, \alpha_2 \in \mathbb{R}$$
+>   Equivalentemente, un sottoinsieme di $\mathbb{R}^m$ chiuso rispetto all'addizione e alla moltiplicazione per scalari in $\mathbb{R}$.
+> - **Combinazione lineare e *Span*:** Dati $\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_k \in V$, una **combinazione lineare** è un qualsiasi vettore della forma:
+>   $$\mathbf{w} = \alpha_1\mathbf{v}_1 + \alpha_2\mathbf{v}_2 + \dots + \alpha_k\mathbf{v}_k \qquad \text{con } \alpha_1, \dots, \alpha_k \in \mathbb{R}$$
+>   L'insieme di tutte le combinazioni lineari $\{\alpha_1\mathbf{v}_1 + \dots + \alpha_k\mathbf{v}_k : \alpha_1, \dots, \alpha_k \in \mathbb{R}\}$ è chiamato lo **span** (sottospazio generato) di $\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$.
+> - **Indipendenza lineare (*Linear Independence*):** Un insieme di vettori $\mathbf{v}_1, \dots, \mathbf{v}_k \in V$ è **linearmente indipendente** se l'unico modo per ottenere:
+>   $$\alpha_1\mathbf{v}_1 + \alpha_2\mathbf{v}_2 + \dots + \alpha_k\mathbf{v}_k = \mathbf{0} \qquad (6.5)$$
+>   è avere $\alpha_1 = \alpha_2 = \dots = \alpha_k = 0$. È **linearmente dipendente** se la (6.5) vale con almeno un $\alpha_i \neq 0$.
+> - **Base (*Basis*):** Una **base** per $V$ è un insieme di vettori linearmente indipendenti $\mathbf{v}_1, \dots, \mathbf{v}_n$ il cui *span* è $V$. Ciò equivale a dire che ogni vettore $\mathbf{w} \in V$ si scrive nella forma $\mathbf{w} = \alpha_1\mathbf{v}_1 + \dots + \alpha_n\mathbf{v}_n$ per un'**unica** scelta di $\alpha_1, \dots, \alpha_n \in \mathbb{R}$.
+
+> [!important] Proposition 6.11 (Basi, Dimensione e Cambio di Base)
+> Sia $V \subset \mathbb{R}^m$ uno spazio vettoriale.
+> 1. Esiste una base per $V$.
+> 2. Due qualsiasi basi per $V$ hanno lo stesso numero di elementi. Tale numero è chiamato la **dimensione** di $V$.
+> 3. Sia $\mathbf{v}_1, \dots, \mathbf{v}_n$ una base per $V$ e sia $\mathbf{w}_1, \dots, \mathbf{w}_n$ un altro insieme di $n$ vettori in $V$. Scrivendo ciascun $\mathbf{w}_j$ come combinazione lineare dei $\mathbf{v}_i$:
+>    $$\begin{aligned}
+>    \mathbf{w}_1 &= \alpha_{11}\mathbf{v}_1 + \alpha_{12}\mathbf{v}_2 + \dots + \alpha_{1n}\mathbf{v}_n \\
+>    \mathbf{w}_2 &= \alpha_{21}\mathbf{v}_1 + \alpha_{22}\mathbf{v}_2 + \dots + \alpha_{2n}\mathbf{v}_n \\
+>    &\;\;\vdots \qquad\qquad\qquad\quad \vdots \\
+>    \mathbf{w}_n &= \alpha_{n1}\mathbf{v}_1 + \alpha_{n2}\mathbf{v}_2 + \dots + \alpha_{nn}\mathbf{v}_n
+>    \end{aligned}$$
+>    allora $\mathbf{w}_1, \dots, \mathbf{w}_n$ è anch'essa una base per $V$ **se e solo se** il determinante della matrice $(\alpha_{ij})$ è diverso da $0$:
+>    $$\det \begin{pmatrix} \alpha_{11} & \alpha_{12} & \cdots & \alpha_{1n} \\ \alpha_{21} & \alpha_{22} & \cdots & \alpha_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ \alpha_{n1} & \alpha_{n2} & \cdots & \alpha_{nn} \end{pmatrix} \neq 0$$
+
+*(Nota: gli spazi vettoriali possono essere definiti anche su altri campi; ad esempio, nella Sezione 3.6 compaiono spazi vettoriali sul campo finito $\mathbb{F}_2$.)*
+
+#### Prodotto Scalare, Norma Euclidea e Basi Ortogonali
+
+> [!abstract] Definizione (Prodotto Scalare e Norma Euclidea)
+> Siano $\mathbf{v} = (x_1, x_2, \dots, x_m)$ e $\mathbf{w} = (y_1, y_2, \dots, y_m)$ vettori in $V \subset \mathbb{R}^m$.
+> - Il **prodotto scalare** (*dot product*) di $\mathbf{v}$ e $\mathbf{w}$ è:
+>   $$\mathbf{v} \cdot \mathbf{w} = x_1 y_1 + x_2 y_2 + \dots + x_m y_m$$
+>   I vettori $\mathbf{v}$ e $\mathbf{w}$ si dicono **ortogonali** se $\mathbf{v} \cdot \mathbf{w} = 0$.
+> - La **lunghezza**, o **norma euclidea** (*Euclidean norm*), di $\mathbf{v}$ è:
+>   $$\|\mathbf{v}\| = \sqrt{x_1^2 + x_2^2 + \dots + x_m^2}$$
+>   ed è legata al prodotto scalare dalla relazione $\mathbf{v} \cdot \mathbf{v} = \|\mathbf{v}\|^2$.
+
+> [!important] Proposition 6.12 (Angolo tra Vettori e Disuguaglianza di Cauchy–Schwarz)
+> Siano $\mathbf{v}, \mathbf{w} \in V \subset \mathbb{R}^m$.
+> 1. Detto $\theta$ l'angolo tra $\mathbf{v}$ e $\mathbf{w}$ (applicati nell'origine $\mathbf{0}$), vale:
+>    $$\mathbf{v} \cdot \mathbf{w} = \|\mathbf{v}\|\,\|\mathbf{w}\|\cos(\theta) \qquad (6.6)$$
+> 2. **Disuguaglianza di Cauchy–Schwarz:**
+>    $$|\mathbf{v} \cdot \mathbf{w}| \le \|\mathbf{v}\|\,\|\mathbf{w}\| \qquad (6.7)$$
+
+- **Dimostrazione della (6.7):**
+  Se $\mathbf{w} = \mathbf{0}$ la disuguaglianza è banale; assumiamo quindi $\mathbf{w} \neq \mathbf{0}$ e consideriamo la funzione:
+  $$\begin{aligned}
+  f(t) = \|\mathbf{v} - t\mathbf{w}\|^2 &= (\mathbf{v} - t\mathbf{w}) \cdot (\mathbf{v} - t\mathbf{w}) \\
+  &= \|\mathbf{v}\|^2 - 2t(\mathbf{v} \cdot \mathbf{w}) + t^2\|\mathbf{w}\|^2
+  \end{aligned}$$
+  Poiché $f(t) \ge 0$ per ogni $t \in \mathbb{R}$, valutiamo $f(t)$ nel suo punto di minimo $t = (\mathbf{v} \cdot \mathbf{w}) / \|\mathbf{w}\|^2$:
+  $$0 \le f\left(\frac{\mathbf{v} \cdot \mathbf{w}}{\|\mathbf{w}\|^2}\right) = \|\mathbf{v}\|^2 - \frac{(\mathbf{v} \cdot \mathbf{w})^2}{\|\mathbf{w}\|^2}$$
+  Semplificando ed estraendo la radice quadrata si ottiene $|\mathbf{v} \cdot \mathbf{w}| \le \|\mathbf{v}\|\,\|\mathbf{w}\|$. $\blacksquare$
+
+> [!abstract] Definizione (Base Ortogonale e Base Ortonormale)
+> Una **base ortogonale** (*orthogonal basis*) per uno spazio vettoriale $V$ è una base $\mathbf{v}_1, \dots, \mathbf{v}_n$ tale che:
+> $$\mathbf{v}_i \cdot \mathbf{v}_j = 0 \qquad \text{per ogni } i \neq j$$
+> La base è **ortonormale** (*orthonormal*) se inoltre $\|\mathbf{v}_i\| = 1$ per ogni $i$.
+
+- **Norma rispetto a una base ortogonale/ortonormale:** Se $\mathbf{v}_1, \dots, \mathbf{v}_n$ è una base ortogonale e $\mathbf{v} = a_1\mathbf{v}_1 + \dots + a_n\mathbf{v}_n$, i termini misti si annullano ($\mathbf{v}_i \cdot \mathbf{v}_j = 0$ per $i \neq j$), per cui:
+  $$\|\mathbf{v}\|^2 = \sum_{i=1}^n \sum_{j=1}^n a_i a_j (\mathbf{v}_i \cdot \mathbf{v}_j) = \sum_{i=1}^n a_i^2 \|\mathbf{v}_i\|^2$$
+  Se la base è ortonormale, la formula si semplifica ulteriormente in $\|\mathbf{v}\|^2 = \sum_{i=1}^n a_i^2$.
+
+---
+
+### 6.12.1 Riduzione Reticolare di Gauss in Dimensione 2 (Gaussian Lattice Reduction)
+
+L'algoritmo per trovare una base ottimale in un reticolo di dimensione $2$ è dovuto a **Gauss**. L'idea di fondo consiste nel sottrarre alternativamente multipli di un vettore della base dall'altro finché non è più possibile alcun ulteriore miglioramento.
+
+#### Intuizione Geometrica e Restrizione ai Multipli Interi
+
+Sia $L \subset \mathbb{R}^2$ un reticolo bidimensionale con vettori di base $\mathbf{v}_1$ e $\mathbf{v}_2$. Scambiando $\mathbf{v}_1$ e $\mathbf{v}_2$ se necessario, possiamo assumere che $\|\mathbf{v}_1\| < \|\mathbf{v}_2\|$.
+
+- **Proiezione ortogonale (in $\mathbb{R}^2$):** Se fosse lecito sottrarre da $\mathbf{v}_2$ un multiplo reale arbitrario di $\mathbf{v}_1$, potremmo sostituire $\mathbf{v}_2$ con il vettore ortogonale a $\mathbf{v}_1$:
+  $$\mathbf{v}_2^* = \mathbf{v}_2 - \frac{\mathbf{v}_1 \cdot \mathbf{v}_2}{\|\mathbf{v}_1\|^2}\mathbf{v}_1$$
+  che rappresenta la proiezione di $\mathbf{v}_2$ sul complemento ortogonale di $\mathbf{v}_1$.
+
+> [!example] Figura 6.6 – Proiezione ortogonale di $\mathbf{v}_2$ rispetto a $\mathbf{v}_1$
+> ![[Pasted image 20261206100734.png]]
+
+- **Riduzione sul reticolo (multipli interi):** Usare $\mathbf{v}_2^*$ equivale a "barare", poiché in generale $\mathbf{v}_2^* \notin L$. Nel reticolo ci è consentito sottrarre da $\mathbf{v}_2$ soltanto **multipli interi** di $\mathbf{v}_1$; scegliamo quindi l'intero più vicino al coefficiente di proiezione e sostituiamo $\mathbf{v}_2$ con:
+  $$\mathbf{v}_2 - m\mathbf{v}_1 \qquad \text{con} \qquad m = \left\lfloor \frac{\mathbf{v}_1 \cdot \mathbf{v}_2}{\|\mathbf{v}_1\|^2} \right\rceil$$
+  Se il nuovo $\mathbf{v}_2$ è ancora più lungo di $\mathbf{v}_1$, ci fermiamo; altrimenti scambiamo $\mathbf{v}_1$ e $\mathbf{v}_2$ e ripetiamo il procedimento.
+
+> [!important] Proposition 6.63 (Riduzione Reticolare di Gauss / Gaussian Lattice Reduction)
+> Sia $L \subset \mathbb{R}^2$ un reticolo bidimensionale con vettori di base $\mathbf{v}_1$ e $\mathbf{v}_2$. L'algoritmo seguente termina e produce una buona base per $L$. Più precisamente, al termine dell'algoritmo:
+> 1. Il vettore $\mathbf{v}_1$ è un **vettore non nullo di lunghezza minima** in $L$ (l'algoritmo risolve **$\mathsf{SVP}$**, *Shortest Vector Problem*).
+> 2. L'angolo $\theta$ tra $\mathbf{v}_1$ e $\mathbf{v}_2$ soddisfa $|\cos\theta| \le \dfrac{\|\mathbf{v}_1\|}{2\|\mathbf{v}_2\|}$, e quindi in particolare $\dfrac{\pi}{3} \le \theta \le \dfrac{2\pi}{3}$.
+
+> [!abstract] Algoritmo: `GAUSSIAN LATTICE REDUCTION`$(\mathbf{v}_1, \mathbf{v}_2)$
+> **Loop**
+> 1. **if** $\|\mathbf{v}_2\| < \|\mathbf{v}_1\|$ **then** scambia $\mathbf{v}_1$ e $\mathbf{v}_2$
+> 2. $m \leftarrow \left\lfloor \dfrac{\mathbf{v}_1 \cdot \mathbf{v}_2}{\|\mathbf{v}_1\|^2} \right\rceil$
+> 3. **if** $m = 0$ **then return** $(\mathbf{v}_1, \mathbf{v}_2)$
+> 4. $\mathbf{v}_2 \leftarrow \mathbf{v}_2 - m\mathbf{v}_1$
+> **Continue Loop**
+
+- **Dimostrazione (minimalità di $\mathbf{v}_1$):**
+  Supponiamo che l'algoritmo sia terminato restituendo $\mathbf{v}_1$ e $\mathbf{v}_2$. Ciò significa che $\|\mathbf{v}_2\| \ge \|\mathbf{v}_1\|$ e che:
+  $$\frac{|\mathbf{v}_1 \cdot \mathbf{v}_2|}{\|\mathbf{v}_1\|^2} \le \frac{1}{2} \qquad (6.50)$$
+  *(Geometricamente, la (6.50) afferma che non è possibile accorciare $\mathbf{v}_2$ sottraendo un multiplo intero di $\mathbf{v}_1$.)*
+  Sia ora $\mathbf{v} = a_1\mathbf{v}_1 + a_2\mathbf{v}_2 \in L$ un qualsiasi vettore non nullo del reticolo ($a_1, a_2 \in \mathbb{Z}$, non entrambi nulli). Allora:
+  $$\begin{aligned}
+  \|\mathbf{v}\|^2 &= \|a_1\mathbf{v}_1 + a_2\mathbf{v}_2\|^2 \\
+  &= a_1^2\|\mathbf{v}_1\|^2 + 2a_1 a_2(\mathbf{v}_1 \cdot \mathbf{v}_2) + a_2^2\|\mathbf{v}_2\|^2 \\
+  &\ge a_1^2\|\mathbf{v}_1\|^2 - 2|a_1 a_2|\,|\mathbf{v}_1 \cdot \mathbf{v}_2| + a_2^2\|\mathbf{v}_2\|^2 \\
+  &\ge a_1^2\|\mathbf{v}_1\|^2 - |a_1 a_2|\|\mathbf{v}_1\|^2 + a_2^2\|\mathbf{v}_2\|^2 && \text{(dalla (6.50))} \\
+  &\ge a_1^2\|\mathbf{v}_1\|^2 - |a_1 a_2|\|\mathbf{v}_1\|^2 + a_2^2\|\mathbf{v}_1\|^2 && \text{(poiché } \|\mathbf{v}_2\| \ge \|\mathbf{v}_1\|\text{)} \\
+  &= \left(a_1^2 - |a_1|\,|a_2| + a_2^2\right)\|\mathbf{v}_1\|^2
+  \end{aligned}$$
+  Per qualsiasi coppia di numeri reali $t_1, t_2$, la quantità:
+  $$t_1^2 - t_1 t_2 + t_2^2 = \left(t_1 - \frac{1}{2}t_2\right)^2 + \frac{3}{4}t_2^2 = \frac{3}{4}t_1^2 + \left(\frac{1}{2}t_1 - t_2\right)^2$$
+  è strettamente positiva a meno che $t_1 = t_2 = 0$. Poiché $a_1, a_2 \in \mathbb{Z}$ non sono entrambi nulli, il fattore intero $a_1^2 - |a_1|\,|a_2| + a_2^2$ è almeno $1$, da cui $\|\mathbf{v}\|^2 \ge \|\mathbf{v}_1\|^2$. Dunque $\mathbf{v}_1$ è un vettore non nullo di lunghezza minima in $L$. $\blacksquare$
+
+> [!example] Example 6.64 (Applicazione della Riduzione Reticolare di Gauss)
+> Consideriamo il reticolo $L$ avente base iniziale:
+> $$\mathbf{v}_1 = (66586820, \; 65354729) \qquad \text{e} \qquad \mathbf{v}_2 = (6513996, \; 6393464)$$
+> - **Passo 1:** Poiché $\|\mathbf{v}_1\|^2 \approx 8.71 \cdot 10^{15}$ e $\|\mathbf{v}_2\|^2 \approx 8.33 \cdot 10^{13}$, scambiamo i due vettori ottenendo $\mathbf{v}_1 = (6513996, 6393464)$ e $\mathbf{v}_2 = (66586820, 65354729)$. Calcoliamo il moltiplicatore:
+>   $$m = \left\lfloor \frac{\mathbf{v}_1 \cdot \mathbf{v}_2}{\|\mathbf{v}_1\|^2} \right\rceil = \lfloor 10.2221 \rceil = 10$$
+>   e sostituiamo $\mathbf{v}_2 \leftarrow \mathbf{v}_2 - 10\mathbf{v}_1 = (1446860, \; 1420089)$, che ha norma $\|\mathbf{v}_2\|^2 \approx 4.11 \cdot 10^{12} < \|\mathbf{v}_1\|^2$.
+> - **Passo 2:** Scambiamo nuovamente $\mathbf{v}_1 = (1446860, 1420089)$ e $\mathbf{v}_2 = (6513996, 6393464)$. Con $m = \lfloor 4.502 \rceil = 5$ otteniamo $\mathbf{v}_2 - 5\mathbf{v}_1 = (-720304, -706981)$ con $\|\mathbf{v}_2\|^2 \approx 1.01 \cdot 10^{12}$, quindi scambiamo ancora.
+> - **Sequenza completa delle iterazioni:**
+>
+> | Passo | $\mathbf{v}_1$ | $\mathbf{v}_2$ | $m$ |
+> | :---: | :---: | :---: | :---: |
+> | $1$ | $(6513996, \; 6393464)$ | $(66586820, \; 65354729)$ | $10$ |
+> | $2$ | $(1446860, \; 1420089)$ | $(6513996, \; 6393464)$ | $5$ |
+> | $3$ | $(-720304, \; -706981)$ | $(1446860, \; 1420089)$ | $-2$ |
+> | $4$ | $(6252, \; 6127)$ | $(-720304, \; -706981)$ | $-115$ |
+> | $5$ | $(-1324, \; -2376)$ | $(6252, \; 6127)$ | $-3$ |
+> | **$6$** | **$(2280, \; -1001)$** | $(-1324, \; -2376)$ | **$0$** |
+>
+> La base finale è molto corta, e $\mathbf{v}_1 = (2280, -1001)$ è una soluzione di $\mathsf{SVP}$ per il reticolo $L$.
+
+---
+
+### 6.13.1 Attacco ai Crittosistemi Congruenziali (Congruential Cryptosystems)
+
+Riprendendo il *toy model* della **Sezione 6.1**, Eve conosce la chiave pubblica $(q, h)$ (con $h \equiv f^{-1}g \pmod q$) e vuole recuperare la chiave privata $(f, g)$. Poiché il vettore segreto $(f, g)$ appartiene al reticolo $L$ generato da:
+
+$$\mathbf{v}_1 = (1, h) \qquad \text{e} \qquad \mathbf{v}_2 = (0, q)$$
+
+e dati i vincoli $f, g = \mathcal{O}(\sqrt{q})$, $(f, g)$ è con alta probabilità il vettore non nullo più corto in $L$.
+
+> [!example] Violazione dell'Example 6.1 tramite Riduzione di Gauss
+> - **Dati pubblici noti a Eve:**
+>   $$q = 122430513841 \qquad \text{e} \qquad h = 39245579300$$
+> - **Reticolo di attacco:** Eve applica la riduzione reticolare di Gauss (**Proposition 6.63**) al reticolo generato dalla base:
+>   $$\mathbf{v}_1 = (1, \; 39245579300) \qquad \text{e} \qquad \mathbf{v}_2 = (0, \; 122430513841)$$
+> - **Risultato:** L'algoritmo impiega soltanto **$11$ iterazioni** per trovare la base corta:
+>   $$(-231231, \; -195698) \qquad \text{e} \qquad (-368222, \; 217835)$$
+>   A meno di un irrilevante cambio di segno, il primo vettore restituisce immediatamente la chiave privata di Alice: **$f = 231231$** e **$g = 195698$**.
