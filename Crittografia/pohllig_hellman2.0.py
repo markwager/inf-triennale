@@ -717,7 +717,7 @@ def build_fields_and_run_pohlig_hellman() -> None:
         p = choose_prime_interactive()
 
         while True:
-            k = ask_int("Inserisci il grado k del polinomio irriducibile f(x) (1 per Z_p, >= 2 per estensione): ")
+            k = ask_int("Inserisci il grado k>=1 del polinomio irriducibile f(x): ")
             if k >= 1:
                 break
             print("Il grado k deve essere almeno 1.")
@@ -770,10 +770,9 @@ def build_fields_and_run_pohlig_hellman() -> None:
 
 
 def run_book_examples() -> None:
-    """Esegue gli esempi del Capitolo 7 (Example 7.4 ed Esercizio 7.5)."""
+    """Esegue gli esempi del Capitolo 7 (Esercizio 7.5)."""
     print("\n--- Esempi dagli appunti (Cap. 7) ---")
     tests = [
-        ("Example 7.4", 29, 2, 18),
         ("Esercizio 7.5(1)", 28703, 5, 8563),
         ("Esercizio 7.5(2)", 31153, 10, 12611),
     ]
@@ -788,7 +787,7 @@ def main() -> None:
     while True:
         print("\nMenu principale:")
         print("  1) Costruisci campi finiti F = Z_p[x]/(f(x)), estrai F^* e applica Pohlig-Hellman")
-        print("  2) Esegui gli esempi del Capitolo 7 (Ex. 7.4, Es. 7.5)")
+        print("  2) Esegui gli esempi del Capitolo 7 (Es. 7.5)")
         print("  0) Esci")
         op = input("Scelta: ").strip()
 
