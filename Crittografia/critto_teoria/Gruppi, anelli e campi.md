@@ -1144,7 +1144,11 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
 
        D'altra parte, $x^q - x$ deve spezzarsi in $S$ perché $S$ contiene tutte le sue radici. Per la minimalità del campo di spezzamento $F$, deve essere $F = S$; poiché $S$ ha $q$ elementi, $F$ è un campo finito con $q = p^n$ elementi.
 
-    2. **Unicità:** Sia $F$ un qualsiasi campo finito con $q = p^n$ elementi. Per il **Teorema 2.2**, $F$ ha caratteristica $p$ e quindi contiene (una copia isomorfa di) $\mathbb{F}_p$ come sottocampo. Dal **Lemma 2.4** segue che $F$ è un campo di spezzamento di $x^q - x$ su $\mathbb{F}_p$. La tesi segue dunque immediatamente dall'unicità a meno di isomorfismo dei campi di spezzamento (**Teorema 1.91**, **Sez. A.4.2**). $\blacksquare$
+    2. **Unicità:** Sia $E$ un qualsiasi campo finito con $q = p^n$ elementi (usiamo $E$ per distinguerlo dal campo di spezzamento $F$ costruito nella Parte 1). Per il **Teorema 2.2**, $E$ ha caratteristica $p$ e quindi contiene (una copia isomorfa di) $\mathbb{F}_p$ come sottocampo primo. Applicando il **Lemma 2.4** al campo $E$ e al suo sottocampo $\mathbb{F}_p$, segue che **anche $E$ è un campo di spezzamento** di $x^q - x$ su $\mathbb{F}_p$. Poiché sia $E$ sia $F$ sono campi di spezzamento dello stesso polinomio $x^q - x$ sullo stesso campo base $\mathbb{F}_p$, per l'unicità a meno di isomorfismo dei campi di spezzamento (**Teorema 1.91**, **Sez. A.4.2**) si ottiene:
+
+       $$E \cong F$$
+
+       Di conseguenza, ogni campo finito $E$ di ordine $q = p^n$ è isomorfo al campo di spezzamento $F$ di $x^q - x$ su $\mathbb{F}_p$ (e quindi due qualsiasi campi finiti $E_1, E_2$ di ordine $q = p^n$ sono isomorfi tra loro: $E_1 \cong F \cong E_2$). $\blacksquare$
 
   - _Notazione:_ La parte di unicità del Teorema 2.5 giustifica parlare **del** campo finito (o **campo di Galois**) con $q$ elementi (o di ordine $q$), denotato con **$\mathbb{F}_q$** (oppure $GF(q)$), dove $q = p^n$ è una potenza della caratteristica prima $p$.
 
