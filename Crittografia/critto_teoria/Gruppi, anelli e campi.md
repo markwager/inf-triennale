@@ -757,7 +757,7 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
 
 
 > [!abstract] Definizione 1.90 L&N (Campo di Spezzamento — _Splitting Field_)
->  Sia $f \in K[x]$ un polinomio di grado positivo e sia $F$ un'estensione del campo $K$ (_extension field_ di $K$). Si dice che $f$ **si spezza** (_splits_) in $F$ se $f$ può essere scritto come prodotto di fattori lineari in $F[x]$, cioè se esistono elementi $\alpha_1, \alpha_2, \dots, \alpha_n \in F$ tali che:
+>  Sia $f \in K[x]$ un polinomio di grado positivo e sia $F$ un'estensione del campo $K$ (_extension field_ di $K$). Si dice che $f$ **si spezza** (_splits_) in $F$ se $f$ può essere scritto come prodotto di fattori lineari in $F[x]$, cioè se esistono elementi $\alpha_1, \alpha_2, \dots, \alpha_n \in F$ radici tali che:
 > 
 >   
 > 
@@ -773,9 +773,9 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
 > 
 > $$F = K(\alpha_1, \alpha_2, \dots, \alpha_n)$$
 
-- **Notazione $K(\alpha_1, \dots, \alpha_n)$:** Rappresenta l'estensione di $K$ ottenuta aggiungendo gli elementi $\alpha_1, \dots, \alpha_n$, definita come l'intersezione di tutti i sottocampi di $F$ che contengono sia $K$ sia $\{\alpha_1, \dots, \alpha_n\}$ — ovvero il **più piccolo sottocampo** di $F$ contenente $K$ e tutte le radici $\alpha_1, \dots, \alpha_n$.
+- **Notazione $K(\alpha_1, \dots, \alpha_n)$:** Rappresenta l'estensione di $K$ ottenuta aggiungendo gli elementi $\alpha_1, \dots, \alpha_n$, ovvero il **più piccolo sottocampo** di $F$ contenente $K$ e tutte le radici $\alpha_1, \dots, \alpha_n$.
     
-- **Minimalità:** Un campo di spezzamento $F$ di $f$ su $K$ è quindi il campo più piccolo che contiene tutte le radici di $f$, nel senso che nessun sottocampo proprio di $F$ che estende $K$ contiene tutte le radici di $f$.
+- **Minimalità:** Un campo di spezzamento $F$ di $f$ su $K$ è quindi il campo più piccolo che contiene tutte le radici di $f$, nel senso che nessun sottoscampo proprio di $F$ che estende $K$ contiene tutte le radici di $f$.
     
 
 > [!important] Teorema 1.91 L&N (Esistenza e Unicità del Campo di Spezzamento — _Existence and Uniqueness of Splitting Field_)
