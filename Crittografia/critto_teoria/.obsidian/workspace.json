@@ -83,8 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200,
-    "collapsed": true
+    "width": 200
   },
   "right": {
     "id": "7ff625c4cf5bbafe",
@@ -192,12 +191,12 @@
   "active": "abcc90c66a31f577",
   "lastOpenFiles": [
     "Cap7.md",
-    "Pasted image 20261206100734.png",
+    "Elliptic Curves Number Theory And Cryptography 2n.pdf",
     "Gruppi, anelli e campi.md",
+    "Pasted image 20261206100734.png",
     "ex cap7.md",
     "Silverman-Arithmetic_of_EC.pdf",
     "Ex campi.md",
-    "Elliptic Curves Number Theory And Cryptography 2n.pdf",
     "Introduction to Finite Fields and their Applications (H. Lidl, H. Niederreiter) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "(Undergraduate texts in mathematics) Jeffrey Hoffstein, Jill Pipher, J.H. Silverman - An introduction to mathematical cryptography-Springer (2008).pdf",
     "Cap6.md",

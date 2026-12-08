@@ -7,29 +7,25 @@ import random
 # 1. PRIMALITÀ, FATTORIZZAZIONE E ORDINI IN Z_p^*
 # ==============================================================================
 
-def is_prime(n: int) -> bool:
-    """
-    Test di primalità Miller-Rabin:
-    deterministico per tutti gli interi < 3.317 * 10^24, probabilistico oltre.
-    """
+def is_prime(n: int, k: int = 20) -> bool:
+    """Test di primalità probabilistico di Miller-Rabin standard (k round casuali)."""
     if n < 2:
         return False
-    small_primes = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
-    for sp in small_primes:
-        if n == sp:
-            return True
-        if n % sp == 0:
-            return False
+    if n in (2, 3):
+        return True
+    if n % 2 == 0:
+        return False
 
+    # Scrive n - 1 = 2^s * d con d dispari
     d = n - 1
     s = 0
     while d % 2 == 0:
         d //= 2
         s += 1
 
-    for a in small_primes:
-        if a >= n:
-            continue
+    # Esegue k test con basi casuali a in [2, n - 2]
+    for _ in range(k):
+        a = random.randint(2, n - 2)
         x = pow(a, d, n)
         if x == 1 or x == n - 1:
             continue
@@ -39,6 +35,7 @@ def is_prime(n: int) -> bool:
                 break
         else:
             return False
+
     return True
 
 
@@ -68,9 +65,12 @@ def random_prime_in_range(lower: int, upper: int) -> int:
         f"Nessun numero primo trovato in [{lower}, {upper}] dopo {max_attempts} tentativi."
     )
 
+    #per intervalli piccoli, si esegue algoritmo Miller-Rabin
+    #per intervalli grandi, c'è una scrematura iniziale dei numeri pari per non sovraccaricare Miller-Rabin
+
 
 def factorize(n: int) -> dict[int, int]:
-    """Scompone l'ordine n = prod(p_i^{c_i}) nei suoi fattori primi."""
+    """Scompone l'ordine n = prod(p_i^{c_i}) nei suoi fattori primi. metto pi in k e c_i in valore"""
     factors: dict[int, int] = {}
     while n % 2 == 0:
         factors[2] = factors.get(2, 0) + 1
