@@ -205,7 +205,7 @@ def poly_powmod(base: list[int], exp: int, mod_poly: list[int], p: int) -> list[
     """Esponenziazione modulare base(x)^exp mod mod_poly(x) in Z_p[x] (Algorithm 6.5)."""
     x = poly_mod(base, mod_poly, p)
     c = exp
-    l = max(1, c.bit_length())  # lunghezza l bit della rappresentazione binaria di c
+    l = max(1, c.bit_length())  # lunghezza in bin di c
 
     z = [1]  # 1. z <- 1
     for i in range(l - 1, -1, -1):  # 2. for i <- l - 1 down to 0
