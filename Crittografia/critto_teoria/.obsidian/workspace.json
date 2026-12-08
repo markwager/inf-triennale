@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gruppi, anelli e campi.md",
+                "file": "Cap7.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Gruppi, anelli e campi"
+              "title": "Cap7"
             }
           }
         ]
@@ -190,11 +190,11 @@
   },
   "active": "abcc90c66a31f577",
   "lastOpenFiles": [
+    "ex cap7.md",
+    "Gruppi, anelli e campi.md",
     "Cap7.md",
     "Elliptic Curves Number Theory And Cryptography 2n.pdf",
-    "Gruppi, anelli e campi.md",
     "Pasted image 20261206100734.png",
-    "ex cap7.md",
     "Silverman-Arithmetic_of_EC.pdf",
     "Ex campi.md",
     "Introduction to Finite Fields and their Applications (H. Lidl, H. Niederreiter) (z-library.sk, 1lib.sk, z-lib.sk).pdf",

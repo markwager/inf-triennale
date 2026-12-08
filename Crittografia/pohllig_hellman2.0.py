@@ -202,16 +202,19 @@ def poly_inv(a: list[int], mod_poly: list[int], p: int) -> list[int]:
 
 
 def poly_powmod(base: list[int], exp: int, mod_poly: list[int], p: int) -> list[int]:
-    """Esponenziazione modulare base(x)^exp mod mod_poly(x) in Z_p[x]."""
-    res = [1]
-    b = poly_mod(base, mod_poly, p)
-    e = exp
-    while e > 0:
-        if e & 1:
-            res = poly_mod(poly_mul(res, b, p), mod_poly, p)
-        b = poly_mod(poly_mul(b, b, p), mod_poly, p)
-        e >>= 1
-    return res
+    """Esponenziazione modulare base(x)^exp mod mod_poly(x) in Z_p[x] (Algorithm 6.5)."""
+    x = poly_mod(base, mod_poly, p)
+    c = exp
+    l = max(1, c.bit_length())  # lunghezza l bit della rappresentazione binaria di c
+
+    z = [1]  # 1. z <- 1
+    for i in range(l - 1, -1, -1):  # 2. for i <- l - 1 down to 0
+        z = poly_mod(poly_mul(z, z, p), mod_poly, p)  # z <- z^2 mod mod_poly(x)
+        c_i = (c >> i) & 1
+        if c_i == 1:  # if c_i = 1 then z <- (z * x) mod mod_poly(x)
+            z = poly_mod(poly_mul(z, x, p), mod_poly, p)
+
+    return z  # 3. return (z)
 
 
 def is_irreducible(f: list[int], p: int) -> bool:
