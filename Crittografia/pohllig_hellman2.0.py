@@ -375,14 +375,31 @@ class ExtensionMultiplicativeGroup:
 # 3. ALGORITMO DI POHLIG-HELLMAN (Z_p^* E CAMPI DI ESTENSIONE F^*)
 # ==============================================================================
 
-def chinese_remainder_theorem(remainders: list[int], moduli: list[int]) -> int:
+def chinese_remainder_theorem(
+    remainders: list[int], moduli: list[int], verbose: bool = False
+) -> int:
     """Ricompone a mod M a partire dalle congruenze a == a_i (mod m_i) (Theorem A.3.20)."""
     M = math.prod(moduli)
     a = 0
-    for a_i, m_i in zip(remainders, moduli):
+
+    if verbose:
+        print("\nSistema di congruenze (resti parziali):")
+        for a_i, m_i in zip(remainders, moduli):
+            print(f"  a == {a_i} (mod {m_i})")
+        print(f"\nRisoluzione CRT (modulo totale M = {M}):")
+
+    terms: list[str] = []
+    for idx, (a_i, m_i) in enumerate(zip(remainders, moduli), start=1):
         M_i = M // m_i
         y_i = pow(M_i, -1, m_i)
-        a = (a + a_i * M_i * y_i) % M
+        term = a_i * M_i * y_i
+        a = (a + term) % M
+        if verbose:
+            print(f"  i={idx}: a_{idx} = {a_i}, m_{idx} = {m_i} -> M_{idx} = {M_i}, y_{idx} = {y_i} (mod {m_i})")
+            terms.append(f"{a_i}*{M_i}*{y_i}")
+
+    if verbose:
+        print(f"  a = ({' + '.join(terms)}) mod {M} = {a}")
     return a
 
 
@@ -443,6 +460,7 @@ def pohlig_hellman(
     if verbose:
         fatt_str = " * ".join(f"{q}^{c}" if c > 1 else f"{q}" for q, c in factors.items())
         print(f"\nOrdine del sottogruppo <{alpha}>: n = {n} = {fatt_str}")
+        print("Calcolo dei resti parziali a mod q^c:")
 
     for q, c in factors.items():
         digits = pohlig_hellman_prime_power(p, n, alpha, beta, q, c)
@@ -450,12 +468,15 @@ def pohlig_hellman(
         remainders.append(x)
         moduli.append(q ** c)
         if verbose:
+            expansion = " + ".join(
+                f"{a_j}*{q}^{j}" if j > 0 else f"{a_j}" for j, a_j in enumerate(digits)
+            )
             print(
-                f"  - Fattore q = {q}, c = {c} -> cifre base {q}: {digits} "
-                f"-> a == {x} (mod {q ** c})"
+                f"  - Fattore q = {q}, c = {c} (q^c = {q ** c}): "
+                f"cifre base {q} = {digits} -> x = {expansion} = {x} -> a == {x} (mod {q ** c})"
             )
 
-    a = chinese_remainder_theorem(remainders, moduli)
+    a = chinese_remainder_theorem(remainders, moduli, verbose=verbose)
     if verbose:
         print(f"Ricomposizione CRT: a = {a} (mod {n})")
     return a
@@ -505,6 +526,7 @@ def pohlig_hellman_poly(
     if verbose:
         fatt_str = " * ".join(f"{q}^{c}" if c > 1 else f"{q}" for q, c in factors.items())
         print(f"\nOrdine del sottogruppo <[{poly_to_str(alpha)}]>: n = {n} = {fatt_str}")
+        print("Calcolo dei resti parziali a mod q^c:")
 
     for q, c in factors.items():
         gamma = poly_powmod(alpha, n // q, field.f, field.p)
@@ -522,12 +544,15 @@ def pohlig_hellman_poly(
         remainders.append(x)
         moduli.append(q ** c)
         if verbose:
+            expansion = " + ".join(
+                f"{a_j}*{q}^{j}" if j > 0 else f"{a_j}" for j, a_j in enumerate(digits)
+            )
             print(
-                f"  - Fattore q = {q}, c = {c} -> cifre base {q}: {digits} "
-                f"-> a == {x} (mod {q ** c})"
+                f"  - Fattore q = {q}, c = {c} (q^c = {q ** c}): "
+                f"cifre base {q} = {digits} -> x = {expansion} = {x} -> a == {x} (mod {q ** c})"
             )
 
-    a = chinese_remainder_theorem(remainders, moduli)
+    a = chinese_remainder_theorem(remainders, moduli, verbose=verbose)
     if verbose:
         print(f"Ricomposizione CRT: a = {a} (mod {n})")
     return a
