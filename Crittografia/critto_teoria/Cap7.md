@@ -1338,7 +1338,7 @@ Due curve collegate da una trasformazione di questo tipo si dicono **isomorfe** 
 >
 > $$j(E) = 1728 \frac{4A^3}{4A^3 + 27B^2}$$
 
-*(Il denominatore $4A^3 + 27B^2$ è non nullo per ipotesi di non singolarità; il fattore $1728 = 12^3$ è una convenzione storica legata alla teoria delle forme modulari e garantisce che i coefficienti restino interi nella teoria su $\mathbb{C}$.)*
+*(Il denominatore $4A^3 + 27B^2$ è non nullo per ipotesi di non singolarità)
 
 > [!important] Teorema (Classificazione tramite l'Invariante $j$)
 > Sia $K$ un campo con $\operatorname{char}(K) \neq 2, 3$ e sia $\bar{K}$ la sua chiusura algebrica.
@@ -1426,19 +1426,19 @@ Ricordiamo che uno **spazio vettoriale** (*vector space*) $V$ sui numeri reali $
 
 ### 6.1 Un Crittosistema a Chiave Pubblica Congruenziale (A Congruential Public Key Cryptosystem)
 
-In questa sezione descriviamo un *toy model* di un vero crittosistema a chiave pubblica. Questa versione risulta avere un collegamento inaspettato con i reticoli di dimensione $2$, e quindi una vulnerabilità fatale, poiché la dimensione è molto bassa. Tuttavia, è istruttiva come esempio di come i reticoli possano comparire nella crittoanalisi anche quando il problema difficile sottostante sembra non avere nulla a che fare con i reticoli.
+In questa sezione descriviamo un *toy model* di un vero crittosistema a chiave pubblica. Questa versione risulta avere un collegamento con i reticoli di dimensione $2$, e quindi una vulnerabilità, poiché la dimensione è molto bassa. Tuttavia, è istruttiva come esempio di come i reticoli possano comparire nella crittoanalisi anche quando il problema difficile sottostante sembra non avere nulla a che fare con i reticoli.
 
 #### Costruzione del Crittosistema e Correttezza
 
 - **Generazione delle chiavi (Alice):**
-  Alice sceglie un grande intero positivo $q$ (parametro pubblico) e due interi positivi segreti $f$ e $g$ che soddisfano:
+  Alice sceglie un grande intero positivo $q$ (parametro pubblico) e due interi positivi segreti $f$ e $g$ in $\mathbb{Z}$ che soddisfano:
   $$f < \sqrt{q/2}, \qquad \sqrt{q/4} < g < \sqrt{q/2}, \qquad \text{e} \qquad \gcd(f, q) = 1$$
   Calcola poi la quantità:
   $$h \equiv f^{-1}g \pmod q \qquad \text{con } 0 < h < q$$
   Si noti che $f$ e $g$ sono piccoli rispetto a $q$, poiché sono $\mathcal{O}(\sqrt{q})$, mentre la quantità $h$ sarà generalmente $\mathcal{O}(q)$. La **private key** di Alice è la coppia di piccoli interi $(f, g)$, mentre la sua **public key** è $(q, h)$.
 
 - **Cifratura (Bob):**
-  Per inviare un messaggio, Bob sceglie un **plaintext** $m$ e un intero casuale $r$ (una *chiave effimera*) che soddisfano le disuguaglianze:
+  Per inviare un messaggio, Bob sceglie un **plaintext** $m$ e un intero casuale $r$ in $\mathbb{Z}$ (una *chiave effimera*) che soddisfano le disuguaglianze:
   $$0 < m < \sqrt{q/4} \qquad \text{e} \qquad 0 < r < \sqrt{q/2}$$
   Calcola quindi il **ciphertext** usando la chiave pubblica di Alice:
   $$e \equiv rh + m \pmod q \qquad \text{con } 0 < e < q$$
@@ -1456,7 +1456,7 @@ In questa sezione descriviamo un *toy model* di un vero crittosistema a chiave p
   $$a \equiv fe \equiv f(rh + m) \equiv frf^{-1}g + fm \equiv rg + fm \pmod q$$
   I vincoli sulla dimensione di $f, g, r, m$ implicano che l'intero $rg + fm$ è strettamente minore di $q$:
   $$rg + fm < \sqrt{\frac{q}{2}}\sqrt{\frac{q}{2}} + \sqrt{\frac{q}{2}}\sqrt{\frac{q}{4}} < q$$
-  Pertanto, quando Alice calcola $a \equiv fe \pmod q$ con $0 < a < q$, ottiene il valore esatto:
+  Pertanto, quando Alice calcola $a \equiv fe \pmod q$ con $0 < a < q$, ottiene il valore esatto (verdizzazione):
   $$a = rg + fm \qquad (6.2)$$
 
   Questo è il punto chiave: la formula (6.2) è un'**uguaglianza tra interi** e non semplicemente una congruenza modulo $q$. Infine Alice calcola:
@@ -1512,25 +1512,34 @@ Eve conosce quindi due vettori $\mathbf{v}_1 = (1, h)$ e $\mathbf{v}_2 = (0, q)$
 
 $$L = \{a_1\mathbf{v}_1 + a_2\mathbf{v}_2 : a_1, a_2 \in \mathbb{Z}\}$$
 
-Questo insieme $L$ è un esempio di **reticolo bidimensionale** (*two-dimensional lattice*): assomiglia a uno spazio vettoriale bidimensionale con base $\{\mathbf{v}_1, \mathbf{v}_2\}$, ma con la restrizione di poter prendere soltanto combinazioni lineari a coefficienti interi. Sfortunatamente per Bob e Alice, esiste un metodo estremamente rapido per trovare vettori corti nei reticoli bidimensionali: la **riduzione reticolare di Gauss** (Sezione 6.12.1), usata per violare il *toy model* nella Sezione 6.13.1.
+Questo insieme $L$ è un esempio di **reticolo bidimensionale**: assomiglia a uno spazio vettoriale bidimensionale con base $\{\mathbf{v}_1, \mathbf{v}_2\}$, ma con la restrizione di poter prendere soltanto combinazioni lineari a coefficienti interi. Sfortunatamente per Bob e Alice, esiste un metodo estremamente rapido per trovare vettori corti nei reticoli bidimensionali: la **riduzione reticolare di Gauss** (Sezione 6.12.1), usata per violare il *toy model* nella Sezione 6.13.1.
 
 ---
 
 ### 6.3 Un Breve Ripasso sugli Spazi Vettoriali (A Brief Review of Vector Spaces)
 
-Consideriamo spazi vettoriali contenuti in $\mathbb{R}^m$ per qualche intero positivo $m$.
+Consideriamo sspazi vettoriali contenuti in $\mathbb{R}^m$ per qualche intero positivo $m$.
 
 > [!abstract] Definizioni Fondamentali sugli Spazi Vettoriali
-> - **Spazio vettoriale (*Vector Space*):** Un sottoinsieme $V \subseteq \mathbb{R}^m$ tale che:
->   $$\alpha_1\mathbf{v}_1 + \alpha_2\mathbf{v}_2 \in V \qquad \text{per ogni } \mathbf{v}_1, \mathbf{v}_2 \in V \text{ e ogni } \alpha_1, \alpha_2 \in \mathbb{R}$$
->   Equivalentemente, un sottoinsieme di $\mathbb{R}^m$ chiuso rispetto all'addizione e alla moltiplicazione per scalari in $\mathbb{R}$.
-> - **Combinazione lineare e *Span*:** Dati $\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_k \in V$, una **combinazione lineare** è un qualsiasi vettore della forma:
->   $$\mathbf{w} = \alpha_1\mathbf{v}_1 + \alpha_2\mathbf{v}_2 + \dots + \alpha_k\mathbf{v}_k \qquad \text{con } \alpha_1, \dots, \alpha_k \in \mathbb{R}$$
->   L'insieme di tutte le combinazioni lineari $\{\alpha_1\mathbf{v}_1 + \dots + \alpha_k\mathbf{v}_k : \alpha_1, \dots, \alpha_k \in \mathbb{R}\}$ è chiamato lo **span** (sottospazio generato) di $\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$.
-> - **Indipendenza lineare (*Linear Independence*):** Un insieme di vettori $\mathbf{v}_1, \dots, \mathbf{v}_k \in V$ è **linearmente indipendente** se l'unico modo per ottenere:
+> - **Spazio vettoriale (*Vector Space*):** Un sottoinsieme non vuoto $V \subseteq \mathbb{R}^m$ ($V \neq \emptyset$) tale che:
+>   $$\forall \mathbf{v}_1, \mathbf{v}_2 \in V, \;\; \forall \alpha_1, \alpha_2 \in \mathbb{R} : \quad \alpha_1\mathbf{v}_1 + \alpha_2\mathbf{v}_2 \in V$$
+>   Equivalentemente, un sottoinsieme non vuoto di $\mathbb{R}^m$ chiuso rispetto alle due operazioni:
+>   $$\begin{cases} \forall \mathbf{v}_1, \mathbf{v}_2 \in V : \quad \mathbf{v}_1 + \mathbf{v}_2 \in V \\ \forall \mathbf{v} \in V, \;\; \forall \alpha \in \mathbb{R} : \quad \alpha\mathbf{v} \in V \end{cases}$$
+> - **Combinazione lineare e *Span*:** Dato un insieme di vettori $S = \{\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_k\} \subseteq V$, una **combinazione lineare** (*linear combination*) è un qualsiasi vettore della forma:
+>   $$\mathbf{w} = \sum_{i=1}^{k} \alpha_i \mathbf{v}_i = \alpha_1\mathbf{v}_1 + \alpha_2\mathbf{v}_2 + \dots + \alpha_k\mathbf{v}_k \qquad (\alpha_1, \dots, \alpha_k \in \mathbb{R})$$
+>   Lo **span** (sottospazio generato) di $S$, indicato con $\operatorname{span}(\mathbf{v}_1, \dots, \mathbf{v}_k)$ oppure $\operatorname{span}(S)$, è definito come:
+>   $$\operatorname{span}(\mathbf{v}_1, \dots, \mathbf{v}_k) := \left\{ \sum_{i=1}^{k} \alpha_i \mathbf{v}_i \;:\; \alpha_1, \dots, \alpha_k \in \mathbb{R} \right\}$$
+> - **Indipendenza lineare (*Linear Independence*):** Un insieme di vettori $\{\mathbf{v}_1, \dots, \mathbf{v}_k\} \subseteq V$ è **linearmente indipendente** se l'unico modo per ottenere:
 >   $$\alpha_1\mathbf{v}_1 + \alpha_2\mathbf{v}_2 + \dots + \alpha_k\mathbf{v}_k = \mathbf{0} \qquad (6.5)$$
->   è avere $\alpha_1 = \alpha_2 = \dots = \alpha_k = 0$. È **linearmente dipendente** se la (6.5) vale con almeno un $\alpha_i \neq 0$.
-> - **Base (*Basis*):** Una **base** per $V$ è un insieme di vettori linearmente indipendenti $\mathbf{v}_1, \dots, \mathbf{v}_n$ il cui *span* è $V$. Ciò equivale a dire che ogni vettore $\mathbf{w} \in V$ si scrive nella forma $\mathbf{w} = \alpha_1\mathbf{v}_1 + \dots + \alpha_n\mathbf{v}_n$ per un'**unica** scelta di $\alpha_1, \dots, \alpha_n \in \mathbb{R}$.
+>   è avere $\alpha_1 = \alpha_2 = \dots = \alpha_k = 0$, ovvero:
+>   $$\forall \alpha_1, \dots, \alpha_k \in \mathbb{R} : \quad \sum_{i=1}^{k} \alpha_i \mathbf{v}_i = \mathbf{0} \implies \alpha_1 = \alpha_2 = \dots = \alpha_k = 0$$
+>   È **linearmente dipendente** (*linearly dependent*) se la (6.5) vale con almeno un $\alpha_i \neq 0$, cioè se $\exists\, (\alpha_1, \dots, \alpha_k) \in \mathbb{R}^k \setminus \{(0, \dots, 0)\}$ tale che $\sum_{i=1}^{k} \alpha_i \mathbf{v}_i = \mathbf{0}$.
+> - **Base (*Basis*):** Un insieme $\mathcal{B} = \{\mathbf{v}_1, \dots, \mathbf{v}_n\} \subseteq V$ è una **base** per $V$ se soddisfa entrambe le seguenti proprietà:
+>   1. **Indipendenza lineare:** $\sum_{i=1}^{n} \alpha_i \mathbf{v}_i = \mathbf{0} \implies \alpha_1 = \dots = \alpha_n = 0$;
+>   2. **Generazione dello spazio:** $\operatorname{span}(\mathcal{B}) = \operatorname{span}(\mathbf{v}_1, \dots, \mathbf{v}_n) = V$.
+>
+>   In forma compatta equivalente:
+>   $$\mathcal{B} = \{\mathbf{v}_1, \dots, \mathbf{v}_n\} \text{ è una base di } V \iff \forall \mathbf{w} \in V, \;\; \exists!\, (\alpha_1, \dots, \alpha_n) \in \mathbb{R}^n \text{ t.c. } \mathbf{w} = \sum_{i=1}^{n} \alpha_i \mathbf{v}_i$$
 
 > [!important] Proposition 6.11 (Basi, Dimensione e Cambio di Base)
 > Sia $V \subset \mathbb{R}^m$ uno spazio vettoriale.
@@ -1584,6 +1593,140 @@ Consideriamo spazi vettoriali contenuti in $\mathbb{R}^m$ per qualche intero pos
 - **Norma rispetto a una base ortogonale/ortonormale:** Se $\mathbf{v}_1, \dots, \mathbf{v}_n$ è una base ortogonale e $\mathbf{v} = a_1\mathbf{v}_1 + \dots + a_n\mathbf{v}_n$, i termini misti si annullano ($\mathbf{v}_i \cdot \mathbf{v}_j = 0$ per $i \neq j$), per cui:
   $$\|\mathbf{v}\|^2 = \sum_{i=1}^n \sum_{j=1}^n a_i a_j (\mathbf{v}_i \cdot \mathbf{v}_j) = \sum_{i=1}^n a_i^2 \|\mathbf{v}_i\|^2$$
   Se la base è ortonormale, la formula si semplifica ulteriormente in $\|\mathbf{v}\|^2 = \sum_{i=1}^n a_i^2$.
+
+
+---
+
+### 7.4 Reticoli: Definizioni e Proprietà di Base (Lattices: Basic Definitions and Properties)
+
+Dopo aver visto gli esempi nelle Sezioni 7.1 e 7.2 e aver richiamato le proprietà fondamentali degli spazi vettoriali nella Sezione 7.3, introduciamo le definizioni formali di reticolo e le sue proprietà principali.
+
+> [!abstract] Definizione (Reticolo, Base e Dimensione)
+> Siano $\mathbf{v}_1, \dots, \mathbf{v}_n \in \mathbb{R}^m$ un insieme di vettori linearmente indipendenti.
+> - Il **reticolo** (*lattice*) $L$ generato da $\mathbf{v}_1, \dots, \mathbf{v}_n$ è l'insieme di tutte le combinazioni lineari di $\mathbf{v}_1, \dots, \mathbf{v}_n$ con coefficienti in $\mathbb{Z}$:
+>   $$L = \{a_1\mathbf{v}_1 + a_2\mathbf{v}_2 + \dots + a_n\mathbf{v}_n : a_1, a_2, \dots, a_n \in \mathbb{Z}\}$$
+> - Una **base** (*basis*) per $L$ è un qualsiasi insieme di vettori linearmente indipendenti che genera $L$.
+> - Due qualsiasi basi di $L$ hanno sempre lo stesso numero di elementi; tale numero è chiamato la **dimensione** (*dimension*) di $L$.
+
+#### Cambio di Base e Reticoli Integrali
+
+Supponiamo che $\mathbf{v}_1, \dots, \mathbf{v}_n$ sia una base per un reticolo $L$ e che $\mathbf{w}_1, \dots, \mathbf{w}_n \in L$ sia un'altra collezione di vettori in $L$. Proprio come per gli spazi vettoriali (**Proposition 6.11**), possiamo scrivere ciascun $\mathbf{w}_j$ come combinazione lineare dei vettori della base:
+
+$$\begin{aligned}
+\mathbf{w}_1 &= a_{11}\mathbf{v}_1 + a_{12}\mathbf{v}_2 + \dots + a_{1n}\mathbf{v}_n \\
+\mathbf{w}_2 &= a_{21}\mathbf{v}_1 + a_{22}\mathbf{v}_2 + \dots + a_{2n}\mathbf{v}_n \\
+&\;\;\vdots \qquad\qquad\qquad\quad \vdots \\
+\mathbf{w}_n &= a_{n1}\mathbf{v}_1 + a_{n2}\mathbf{v}_2 + \dots + a_{nn}\mathbf{v}_n
+\end{aligned}$$
+
+dove però, trattandosi di reticoli, tutti i coefficienti $a_{ij}$ sono **interi**.
+
+- **Condizione di invertibilità sugli interi:** Per esprimere i $\mathbf{v}_i$ in termini dei $\mathbf{w}_j$, occorre invertire la matrice dei coefficienti:
+  $$A = \begin{pmatrix} a_{11} & a_{12} & \cdots & a_{1n} \\ a_{21} & a_{22} & \cdots & a_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ a_{n1} & a_{n2} & \cdots & a_{nn} \end{pmatrix}$$
+  Affinché i $\mathbf{v}_i$ siano a loro volta combinazioni lineari dei $\mathbf{w}_j$ con coefficienti **interi**, gli elementi di $A^{-1}$ devono essere interi. Pertanto:
+  $$1 = \det(I) = \det(AA^{-1}) = \det(A)\det(A^{-1})$$
+  Poiché sia $\det(A)$ sia $\det(A^{-1})$ sono interi, deve valere necessariamente $\det(A) = \pm 1$. Viceversa, se $\det(A) = \pm 1$, la teoria della matrice aggiunta garantisce che $A^{-1}$ ha effettivamente entrate intere *(si veda l'Esercizio 7.10)*.
+
+> [!important] Proposition 7.14 (Cambio di Base in un Reticolo)
+> Due qualsiasi basi per un reticolo $L$ sono legate da una matrice avente coefficienti interi e determinante uguale a $\pm 1$.
+
+Per scopi computazionali, è spesso conveniente lavorare con reticoli i cui vettori hanno coordinate intere. Ad esempio:
+
+$$\mathbb{Z}^n = \{(x_1, x_2, \dots, x_n) : x_1, \dots, x_n \in \mathbb{Z}\}$$
+
+è il reticolo costituito da tutti i vettori di $\mathbb{R}^n$ con coordinate intere.
+
+> [!abstract] Definizione (Reticolo Integrale / *Integral Lattice*)
+> Un **reticolo integrale** (o *intero*, *integral/integer lattice*) è un reticolo i cui vettori hanno tutti coordinate intere. Equivalentemente, un reticolo integrale è un sottogruppo additivo di $\mathbb{Z}^m$ per qualche $m \ge 1$.
+
+> [!example] Example 7.15 (Cambio di Base in un Reticolo Tridimensionale)
+> Si consideri il reticolo tridimensionale $L \subset \mathbb{R}^3$ generato dai tre vettori (espressi in coordinate):
+> $$\mathbf{v}_1 = (2, 1, 3), \qquad \mathbf{v}_2 = (1, 2, 0), \qquad \mathbf{v}_3 = (2, -3, -5)$$
+>
+> - **Matrice della base iniziale ($A$):** È conveniente disporre $\mathbf{v}_1, \mathbf{v}_2, \mathbf{v}_3$ come righe di una matrice:
+>   $$A = \begin{pmatrix} 2 & 1 & 3 \\ 1 & 2 & 0 \\ 2 & -3 & -5 \end{pmatrix}$$
+> - **Costruzione di tre nuovi vettori in $L$ e matrice di cambio base ($U$):** Definiamo:
+>   $$\mathbf{w}_1 = \mathbf{v}_1 + \mathbf{v}_3, \qquad \mathbf{w}_2 = \mathbf{v}_1 - \mathbf{v}_2 + 2\mathbf{v}_3, \qquad \mathbf{w}_3 = \mathbf{v}_1 + 2\mathbf{v}_2$$
+>   Ciò equivale a moltiplicare la matrice $A$ a sinistra per la matrice $U$ (le cui righe contengono i coefficienti delle combinazioni lineari che generano $\mathbf{w}_1, \mathbf{w}_2, \mathbf{w}_3$):
+>   $$U = \begin{pmatrix} 1 & 0 & 1 \\ 1 & -1 & 2 \\ 1 & 2 & 0 \end{pmatrix}$$
+>   ottenendo i nuovi vettori $\mathbf{w}_1, \mathbf{w}_2, \mathbf{w}_3$ come righe della matrice prodotto:
+>   $$B = UA = \begin{pmatrix} 4 & -2 & -2 \\ 5 & -7 & -7 \\ 4 & 5 & 3 \end{pmatrix}$$
+> - **Verifica della base e trasformazione inversa ($U^{-1}$):** Poiché $\det(U) = -1$, per la **Proposition 7.14** i vettori $\mathbf{w}_1, \mathbf{w}_2, \mathbf{w}_3$ formano anch'essi una base per $L$ e permettono quindi di esprimere reciprocamente $\mathbf{v}_1, \mathbf{v}_2, \mathbf{v}_3$. L'inversa di $U$ è:
+>   $$U^{-1} = \begin{pmatrix} 4 & -2 & -1 \\ -2 & 1 & 1 \\ -3 & 2 & 1 \end{pmatrix}$$
+>   le cui righe forniscono esattamente i coefficienti per esprimere i $\mathbf{v}_i$ come combinazioni lineari dei $\mathbf{w}_j$:
+>   $$\mathbf{v}_1 = 4\mathbf{w}_1 - 2\mathbf{w}_2 - \mathbf{w}_3, \qquad \mathbf{v}_2 = -2\mathbf{w}_1 + \mathbf{w}_2 + \mathbf{w}_3, \qquad \mathbf{v}_3 = -3\mathbf{w}_1 + 2\mathbf{w}_2 + \mathbf{w}_3$$
+>   *(Poiché sia $\{\mathbf{v}_i\}$ sia $\{\mathbf{w}_j\}$ sono basi dello stesso reticolo $L$, possono essere espressi gli uni come combinazioni lineari intere degli altri in modo del tutto intercambiabile.)*
+
+> [!note] Osservazione 7.16 (Rappresentazione Matriciale e Gruppo $\mathrm{GL}_n(\mathbb{Z})$)
+> Se $L \subset \mathbb{R}^m$ è un reticolo di dimensione $n$, una base per $L$ può essere scritta come le righe di una matrice $A \in \mathbb{R}^{n \times m}$ ($n$ righe e $m$ colonne). Una nuova base per $L$ si ottiene moltiplicando $A$ a sinistra per una matrice $U \in \mathbb{Z}^{n \times n}$ con entrate intere e determinante $\pm 1$.
+>
+> L'insieme di tali matrici $U$ è chiamato il **gruppo lineare generale su $\mathbb{Z}$** (*general linear group over $\mathbb{Z}$*) ed è denotato con $\mathrm{GL}_n(\mathbb{Z})$ *(cfr. Example 2.11(g))*: è il gruppo delle matrici a entrate intere la cui inversa ha anch'essa entrate intere.
+
+#### Caratterizzazione Alternativa: Sottogruppi Additivi Discreti
+
+Esiste un modo alternativo e più astratto di definire i reticoli che intreccia geometria e algebra.
+
+> [!abstract] Definizione (Sottogruppo Additivo Discreto / *Discrete Additive Subgroup*)
+> - Un sottoinsieme $L \subseteq \mathbb{R}^m$ è un **sottogruppo additivo** (*additive subgroup*) se è chiuso rispetto all'addizione e alla sottrazione.
+> - $L$ è chiamato **sottogruppo additivo discreto** (*discrete additive subgroup*) se esiste una costante positiva $\epsilon > 0$ tale che, per ogni $\mathbf{v} \in L$:
+>   $$L \cap \{\mathbf{w} \in \mathbb{R}^m : \|\mathbf{v} - \mathbf{w}\| < \epsilon\} = \{\mathbf{v}\} \qquad (7.8)$$
+
+- **Interpretazione geometrica:** Se si prende un qualsiasi vettore $\mathbf{v} \in L$ e si traccia una sfera piena di raggio $\epsilon$ centrata in $\mathbf{v}$, non cade alcun altro punto di $L$ all'interno della sfera.
+
+> [!important] Theorem 7.17 (Equivalenza tra Reticoli e Sottogruppi Additivi Discreti)
+> Un sottoinsieme di $\mathbb{R}^m$ è un reticolo **se e solo se** è un sottogruppo additivo discreto.
+
+- **Dimostrazione:** Omessa *(lasciata al lettore; si veda l'Esercizio 7.9)*. $\blacksquare$
+
+#### Dominio Fondamentale, Determinante e Disuguaglianza di Hadamard
+
+Un reticolo è simile a uno spazio vettoriale, con la differenza che è generato da tutte le combinazioni lineari dei suoi vettori di base usando coefficienti interi anziché reali arbitrari. È spesso utile visualizzare un reticolo come una disposizione ordinata di punti in $\mathbb{R}^m$, ponendo un punto sulla punta di ciascun vettore.
+
+> [!abstract] Definizione (Dominio Fondamentale / *Fundamental Domain*)
+> Sia $L$ un reticolo di dimensione $n$ e siano $\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n$ una base per $L$. Il **dominio fondamentale** (*fundamental domain*, o **parallelepipedo fondamentale**, *fundamental parallelepiped*) per $L$ corrispondente a questa base è l'insieme:
+> $$\mathcal{F}(\mathbf{v}_1, \dots, \mathbf{v}_n) = \{t_1\mathbf{v}_1 + t_2\mathbf{v}_2 + \dots + t_n\mathbf{v}_n : 0 \le t_i < 1\} \qquad (7.9)$$
+
+> [!example] Figura 7.1 – Reticolo e dominio fondamentale in dimensione $2$
+> L'area ombreggiata illustra un dominio fondamentale per un reticolo in $\mathbb{R}^2$:
+>
+> ![[Pasted image 20261211162614.png]]
+
+Il risultato seguente mostra una delle ragioni per cui i domini fondamentali sono centrali nello studio dei reticoli.
+
+> [!important] Proposition 7.18 (Decomposizione Unica e Tassellazione tramite $\mathcal{F}$)
+> Sia $L \subset \mathbb{R}^n$ un reticolo di dimensione $n$ e sia $\mathcal{F}$ un dominio fondamentale per $L$. Allora ogni vettore $\mathbf{w} \in \mathbb{R}^n$ può essere scritto nella forma:
+> $$\mathbf{w} = \mathbf{t} + \mathbf{v} \qquad \text{per un unico } \mathbf{t} \in \mathcal{F} \text{ e un unico } \mathbf{v} \in L$$
+> Equivalentemente, l'unione dei domini fondamentali traslati:
+> $$\mathcal{F} + \mathbf{v} = \{\mathbf{t} + \mathbf{v} : \mathbf{t} \in \mathcal{F}\}$$
+> al variare di $\mathbf{v} \in L$ ricopre esattamente $\mathbb{R}^n$ *(si veda la Fig. 7.2)*.
+
+- **Dimostrazione:**
+  Sia $\mathbf{v}_1, \dots, \mathbf{v}_n$ una base di $L$ che genera il dominio fondamentale $\mathcal{F}$. Poiché $\mathbf{v}_1, \dots, \mathbf{v}_n$ sono $n$ vettori linearmente indipendenti in $\mathbb{R}^n$, essi costituiscono una base di $\mathbb{R}^n$.
+  1. **Esistenza:** Ogni $\mathbf{w} \in \mathbb{R}^n$ si scrive come $\mathbf{w} = \alpha_1\mathbf{v}_1 + \alpha_2\mathbf{v}_2 + \dots + \alpha_n\mathbf{v}_n$ per certi $\alpha_1, \dots, \alpha_n \in \mathbb{R}$. Decomponendo ciascun $\alpha_i$ in parte frazionaria e parte intera:
+     $$\alpha_i = t_i + a_i \qquad \text{con } 0 \le t_i < 1 \text{ e } a_i \in \mathbb{Z}$$
+     si ottiene:
+     $$\mathbf{w} = \overbrace{t_1\mathbf{v}_1 + t_2\mathbf{v}_2 + \dots + t_n\mathbf{v}_n}^{\mathbf{t} \in \mathcal{F}} + \overbrace{a_1\mathbf{v}_1 + a_2\mathbf{v}_2 + \dots + a_n\mathbf{v}_n}^{\mathbf{v} \in L}$$
+     che fornisce la decomposizione desiderata.
+  2. **Unicità:** Supponiamo che $\mathbf{w} = \mathbf{t} + \mathbf{v} = \mathbf{t}' + \mathbf{v}'$ ammetta due rappresentazioni con $\mathbf{t}, \mathbf{t}' \in \mathcal{F}$ e $\mathbf{v}, \mathbf{v}' \in L$. Allora:
+     $$(t_1 + a_1)\mathbf{v}_1 + (t_2 + a_2)\mathbf{v}_2 + \dots + (t_n + a_n)\mathbf{v}_n = (t'_1 + a'_1)\mathbf{v}_1 + (t'_2 + a'_2)\mathbf{v}_2 + \dots + (t'_n + a'_n)\mathbf{v}_n$$
+     Per l'indipendenza lineare di $\mathbf{v}_1, \dots, \mathbf{v}_n$, i coefficienti devono coincidere uno a uno, cioè $t_i + a_i = t'_i + a'_i$ per ogni $i = 1, \dots, n$. Ne segue che:
+     $$t_i - t'_i = a'_i - a_i \in \mathbb{Z}$$
+     Poiché $0 \le t_i, t'_i < 1$, la differenza $t_i - t'_i$ appartiene all'intervallo $(-1, 1)$; l'unico intero in tale intervallo è $0$, quindi $t_i = t'_i$ per ogni $i$. Di conseguenza $\mathbf{t} = \mathbf{t}'$, e quindi anche $\mathbf{v} = \mathbf{w} - \mathbf{t} = \mathbf{w} - \mathbf{t}' = \mathbf{v}'$. $\blacksquare$
+
+Tutti i domini fondamentali di uno stesso reticolo $L$ hanno lo stesso volume *(dimostrato più avanti nel Corollario 7.22 per reticoli di dimensione $n$ in $\mathbb{R}^n$)*: tale volume è quindi un invariante fondamentale del reticolo.
+
+> [!abstract] Definizione (Determinante o Covolume di un Reticolo)
+> Sia $L$ un reticolo di dimensione $n$ e sia $\mathcal{F}$ un dominio fondamentale per $L$. Il volume $n$-dimensionale di $\mathcal{F}$ è chiamato il **determinante** (*determinant*) di $L$ — o talvolta il **covolume** (*covolume*) di $L$ — ed è denotato con $\det(L)$.
+
+Pensando i vettori della base $\mathbf{v}_1, \dots, \mathbf{v}_n$ come gli spigoli di lunghezza assegnata del parallelepipedo $\mathcal{F}$, il volume massimo a parità di lunghezze si raggiunge quando i vettori sono a due a due ortogonali. Da ciò discende il seguente limite superiore:
+
+> [!important] Proposition 7.19 (Disuguaglianza di Hadamard / *Hadamard's Inequality*)
+> Sia $L$ un reticolo, sia $\mathbf{v}_1, \dots, \mathbf{v}_n$ una qualsiasi base per $L$ e sia $\mathcal{F}$ il corrispondente dominio fondamentale. Allora:
+> $$\det(L) = \operatorname{Vol}(\mathcal{F}) \le \|\mathbf{v}_1\|\,\|\mathbf{v}_2\|\cdots\|\mathbf{v}_n\| \qquad (7.10)$$
+
+- **Osservazioni sul calcolo di $\det(L)$:**
+  - Più la base è vicina all'essere ortogonale, più la disuguaglianza di Hadamard **(7.10)** si avvicina all'uguaglianza.
+  - Calcolare $\det(L)$ è particolarmente semplice quando la dimensione del reticolo coincide con quella dello spazio ambiente (cioè $L \subset \mathbb{R}^n$ con $\dim(L) = n$), caso trattato nella proposizione successiva *(per il caso generale $n < m$, si veda l'Esercizio 7.14)*.
 
 ---
 
