@@ -303,10 +303,10 @@ class FiniteFieldExtension:
     def _print_construction(self) -> None:
         f_str = poly_to_str(self.f)
         print(f"\n--- Costruzione del campo finito F = Z_{self.p}[x] / ({f_str}) ---")
-        print(f"  Caratteristica (primo) : p = {self.p}")
-        print(f"  Grado dell'estensione  : k = {self.k}")
-        print(f"  Polinomio irriducibile : f(x) = {f_str}")
-        print(f"  Ordine del campo       : |F| = p^k = {self.p}^{self.k} = {self.order}")
+        print(f"  Caratteristica (primo)           : p = {self.p}")
+        print(f"  Grado del polinomio irriducibile : k = {self.k}")
+        print(f"  Polinomio irriducibile           : f(x) = {f_str}")
+        print(f"  Ordine del campo                 : |F| = p^k = {self.p}^{self.k} = {self.order}")
 
         limit = 50
         sample = [f"[{poly_to_str(el)}]" for el in itertools.islice(self.iter_elements(), limit)]
