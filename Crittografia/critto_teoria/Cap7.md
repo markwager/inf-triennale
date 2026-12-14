@@ -596,13 +596,21 @@ $$c(b_{2i} - b_i) \equiv a_i - a_{2i} \pmod n$$
 
 #### 3. Definizione Formale dell'Algoritmo ed Esempio
 
-> [!abstract] Algorithm 7.2: `POLLARD RHO DISCRETE LOG ALGORITHM`$(G, n, \alpha, \beta)$ **procedure** $f(x, a, b)$     **if** $x \in S_1$         **then** $f \leftarrow (\beta x, a, (b + 1) \bmod n)$     **else if** $x \in S_2$         **then** $f \leftarrow (x^2, 2a \bmod n, 2b \bmod n)$     **else**         $f \leftarrow (\alpha x, (a + 1) \bmod n, b)$     **return** $(f)$
-> 
->   
-> 
-> **main**     define the partition $G = S_1 \cup S_2 \cup S_3$     $(x, a, b) \leftarrow f(1, 0, 0)$     $(x_0, a_0, b_0) \leftarrow f(x, a, b)$     **while** $x \neq x_0$ **do** $\begin{cases} (x, a, b) \leftarrow f(x, a, b) \\ (x_0, a_0, b_0) \leftarrow f(x_0, a_0, b_0) \\ (x_0, a_0, b_0) \leftarrow f(x_0, a_0, b_0) \end{cases}$     **if** $\gcd(b_0 - b, n) \neq 1$         **then return** ("failure")     **else return** $((a - a_0)(b_0 - b)^{-1} \bmod n)$
-> 
->   
+> [!abstract] Algorithm 7.2: `POLLARD RHO DISCRETE LOG ALGORITHM`$(G, n, \alpha, \beta)$
+> **procedure** $f(x, a, b)$
+> 1. **if** $x \in S_1$ **then** $f \leftarrow (\beta x, \; a, \; (b + 1) \bmod n)$
+> 2. **else if** $x \in S_2$ **then** $f \leftarrow (x^2, \; 2a \bmod n, \; 2b \bmod n)$
+> 3. **else** $f \leftarrow (\alpha x, \; (a + 1) \bmod n, \; b)$
+> 4. **return** $(f)$
+>
+> **main**
+> 1. define the partition $G = S_1 \cup S_2 \cup S_3$
+> 2. $(x, a, b) \leftarrow f(1, 0, 0)$
+> 3. $(x_0, a_0, b_0) \leftarrow f(x, a, b)$
+> 4. **while** $x \neq x_0$ **do** $\begin{cases} (x, a, b) \leftarrow f(x, a, b) \\ (x_0, a_0, b_0) \leftarrow f(x_0, a_0, b_0) \\ (x_0, a_0, b_0) \leftarrow f(x_0, a_0, b_0) \end{cases}$
+> 5. **if** $\gcd(b_0 - b, n) \neq 1$
+>    **then return** (`"failure"`)
+>    **else return** $((a - a_0)(b_0 - b)^{-1} \bmod n)$
 
 _(Nota sul codice: nell'`Algorithm 7.2`, la tripla $(x, a, b)$ rappresenta il passo singolo $(x_i, a_i, b_i)$, mentre $(x_0, a_0, b_0)$ viene aggiornata due volte nel ciclo `while` e rappresenta il passo doppio $(x_{2i}, a_{2i}, b_{2i})$)_.
 
@@ -909,7 +917,7 @@ Non possiamo semplicemente fattorizzare $\beta$ su $\mathcal{B}$, perché $\beta
 >     
 >       
 >     
->     $$\begin{aligned} > \log_5 9451 &= (4 \log_5 2 + 1 \log_5 3 + 2 \log_5 5 + 1 \log_5 7 - s) \bmod 10006 \\ > &= (4 \times 6578 + 6190 + 2 \times 1 + 1301 - 7736) \bmod 10006 \\ > &= (26312 + 6190 + 2 + 1301 - 7736) \bmod 10006 \\ > &= 26069 \bmod 10006 = \mathbf{6057} > \end{aligned}$$
+>     $$\begin{aligned}  \log_5 9451 &= (4 \log_5 2 + 1 \log_5 3 + 2 \log_5 5 + 1 \log_5 7 - s) \bmod 10006 \\  &= (4 \times 6578 + 6190 + 2 \times 1 + 1301 - 7736) \bmod 10006 \\  &= (26312 + 6190 + 2 + 1301 - 7736) \bmod 10006 \\  &= 26069 \bmod 10006 = \mathbf{6057}  \end{aligned}$$
 >     
 >     **Verifica:** Calcolando $5^{6057} \bmod 10007$ (tramite _square-and-multiply_) si ottiene effettivamente $9451$.
 >     
@@ -934,140 +942,145 @@ La complessità asintotica dell'`INDEX CALCULUS ALGORITHM` è **sub-esponenziale
 
 
 
-### 7.4 Campi finiti
+### 7.4 Campi Finiti (Finite Fields)
 
-Il *Crittosistema di ElGamal* può essere implementato in qualsiasi gruppo in cui il problema del **Logaritmo Discreto** sia infattibile. Nella descrizione del Crittosistema 7.1 abbiamo utilizzato il gruppo moltiplicativo $\mathbb{Z}_p^*$, ma anche altri gruppi sono candidati idonei. Due di queste classi di gruppi sono:
+Il *Crittosistema di ElGamal* può essere implementato in qualsiasi gruppo in cui il problema del **Logaritmo Discreto** sia infattibile. Nella descrizione del **Cryptosystem 7.1** abbiamo utilizzato il gruppo moltiplicativo $\mathbb{Z}_p^*$, ma anche altri gruppi sono candidati idonei. Due di queste classi di gruppi sono:
 
-1. il gruppo moltiplicativo del campo finito $\mathbb{F}_{p^n}$
+1. il gruppo moltiplicativo del campo finito $\mathbb{F}_{p^n}$;
 2. il gruppo di una curva ellittica definita su un campo finito.
 
-> **Definizione 7.1:** Supponiamo che $p$ sia primo. Definiamo $\mathbb{Z}_p[x]$ come l'insieme di tutti i polinomi nell'indeterminata $x$. Definendo l'addizione e la moltiplicazione di polinomi nel modo consueto (e riducendo i coefficienti modulo $p$), costruiamo un anello.
+#### Costruzione dell'Anello Quoziente $\mathbb{Z}_p[x]/(f(x))$
+
+> [!abstract] Definition 7.1 (Anello dei Polinomi $\mathbb{Z}_p[x]$, Divisibilità e Congruenza)
+> Supponiamo che $p$ sia primo. Definiamo $\mathbb{Z}_p[x]$ come l'insieme di tutti i polinomi nell'indeterminata $x$: dotandolo dell'addizione e della moltiplicazione usuali tra polinomi (riducendo i coefficienti modulo $p$), costruiamo un anello.
 >
-> Per $f(x), g(x) \in \mathbb{Z}_p[x]$, diciamo che $f(x)$ *divide* $g(x)$ (notazione: $f(x) \mid g(x)$) se esiste $q(x) \in \mathbb{Z}_p[x]$ tale che
-> $$g(x) = q(x)f(x).$$
+> - **Divisibilità:** Per $f(x), g(x) \in \mathbb{Z}_p[x]$, diciamo che $f(x)$ *divide* $g(x)$ (notazione: $f(x) \mid g(x)$) se esiste $q(x) \in \mathbb{Z}_p[x]$ tale che:
+>   $$g(x) = q(x)f(x)$$
+> - **Grado:** Per $f(x) \in \mathbb{Z}_p[x]$, definiamo $\deg(f)$, il *grado* di $f$, come l'esponente più alto presente in un termine di $f$.
+> - **Congruenza modulo $f(x)$:** Supponiamo che $f(x), g(x), h(x) \in \mathbb{Z}_p[x]$ e $\deg(f) = n \ge 1$. Definiamo:
+>   $$g(x) \equiv h(x) \pmod{f(x)}$$
+>   se $f(x) \mid (g(x) - h(x))$.
+
+- **Divisione Euclidea e Rappresentanti Canonici:** La definizione di congruenza tra polinomi è del tutto analoga a quella tra interi, e consente di definire l'anello dei polinomi «modulo $f(x)$», indicato con $\mathbb{Z}_p[x]/(f(x))$, nello stesso modo in cui $\mathbb{Z}_m$ si costruisce a partire da $\mathbb{Z}$. Supponendo $\deg(f) = n$, se dividiamo un qualunque polinomio $g(x) \in \mathbb{Z}_p[x]$ per $f(x)$ tramite la consueta divisione lunga tra polinomi, otteniamo un *quoziente* $q(x)$ e un *resto* $r(x)$ unici tali che:
+  $$g(x) = q(x)f(x) + r(x) \qquad (7.4)$$
+  con:
+  $$\deg(r) < n \qquad (7.5)$$
+- **Elementi e Operazioni di $\mathbb{Z}_p[x]/(f(x))$:** Ogni polinomio in $\mathbb{Z}_p[x]$ è congruo modulo $f(x)$ a un unico polinomio di grado al più $n - 1$. Definiamo quindi gli elementi di $\mathbb{Z}_p[x]/(f(x))$ come i $p^n$ polinomi in $\mathbb{Z}_p[x]$ di grado al più $n - 1$; l'addizione e la moltiplicazione in $\mathbb{Z}_p[x]/(f(x))$ si eseguono come in $\mathbb{Z}_p[x]$, seguite da una riduzione modulo $f(x)$. Dotato di queste operazioni, $\mathbb{Z}_p[x]/(f(x))$ è un anello.
+
+#### Irriducibilità, Inversi Moltiplicativi ed Estensioni di Campo
+
+> [!abstract] Definition 7.2 (Polinomio Irriducibile)
+> Un polinomio $f(x) \in \mathbb{Z}_p[x]$ si dice *irriducibile* se non esistono polinomi $f_1(x), f_2(x) \in \mathbb{Z}_p[x]$ tali che:
+> $$f(x) = f_1(x)f_2(x)$$
+> dove $\deg(f_1) > 0$ e $\deg(f_2) > 0$.
+
+> [!important] Teorema (Criterio di Campo e Inversi in $\mathbb{Z}_p[x]/(f(x))$)
+> Come l'anello $\mathbb{Z}_m$ è un campo se e solo se $m$ è primo, così per i polinomi l'analogo della primalità è l'irriducibilità:
+> 1. L'anello quoziente $\mathbb{Z}_p[x]/(f(x))$ è un **campo finito** (di ordine $p^n$) **se e solo se** $f(x)$ è irriducibile.
+> 2. Gli inversi moltiplicativi in $\mathbb{Z}_p[x]/(f(x))$ si calcolano tramite l'`EXTENDED EUCLIDEAN ALGORITHM FOR POLYNOMIALS` (eseguendo la divisione lunga tra polinomi a ogni passaggio per ottenere quozienti e resti che soddisfano (7.4) e (7.5)).
+
+> [!example] Example 7.6 (Inverso Moltiplicativo tramite Algoritmo Euclideo Esteso per Polinomi)
+> Il polinomio $x^5 + x^2 + 1$ è irriducibile su $\mathbb{Z}_2[x]$. Calcoliamo l'inverso di $x^4 + x^3 + 1$ in $\mathbb{Z}_2[x]/(x^5 + x^2 + 1)$ applicando l'`EXTENDED EUCLIDEAN ALGORITHM FOR POLYNOMIALS` (seguendo gli stessi passaggi dell'Algoritmo 6.2 con la divisione lunga tra polinomi):
 >
-> Per $f(x) \in \mathbb{Z}_p[x]$, definiamo $\mathbf{deg}(f)$, il *grado* di $f$, come l'esponente più alto presente in un termine di $f$.
+> | $i$ | $r_i$ | $q_i$ | $s_i$ | $t_i$ |
+> | :---: | :---: | :---: | :---: | :---: |
+> | $0$ | $x^5 + x^2 + 1$ | | $1$ | $0$ |
+> | $1$ | $x^4 + x^3 + 1$ | $x + 1$ | $0$ | $1$ |
+> | $2$ | $x^3 + x^2 + x$ | $x$ | $1$ | $x + 1$ |
+> | $3$ | $x^2 + 1$ | $x + 1$ | $x$ | $x^2 + x + 1$ |
+> | $4$ | $1$ | $x^2 + 1$ | $x^2 + x + 1$ | $x^3 + x$ |
 >
-> Supponiamo che $f(x), g(x), h(x) \in \mathbb{Z}_p[x]$ e $\mathbf{deg}(f) = n \ge 1$. Definiamo
-> $$g(x) \equiv h(x) \pmod{f(x)}$$
-> se
-> $$f(x) \mid (g(x) - h(x)).$$
+> Dall'ultima riga ricaviamo l'identità di Bézout:
+> $$(x^2 + x + 1)(x^5 + x^2 + 1) + (x^3 + x)(x^4 + x^3 + 1) = 1$$
+> Riducendo modulo $x^5 + x^2 + 1$, ciò implica che **$x^3 + x$** è l'inverso moltiplicativo di $x^4 + x^3 + 1$ in $\mathbb{Z}_2[x]/(x^5 + x^2 + 1)$.
 
-Si noti la somiglianza tra la definizione di congruenza di polinomi e quella di congruenza di interi.
+> [!example] Example 7.7 (Rappresentazione Binaria e Tabella di Moltiplicazione in $\mathbb{F}_8$)
+> Costruiamo il campo di otto elementi $\mathbb{F}_8 = \mathbb{Z}_2[x]/(x^3 + x + 1)$ utilizzando il polinomio irriducibile di grado tre $f_2(x) = x^3 + x + 1 \in \mathbb{Z}_2[x]$ (per la verifica dell'irriducibilità in $\mathbb{Z}_2[x]$ e l'elenco completo delle potenze del generatore $[x]$, si vedano gli **Esempi A.4.5** e **A.4.15** nell'**Appendice A.4**). Gli otto elementi del campo sono i polinomi $0, 1, x, x + 1, x^2, x^2 + 1, x^2 + x$ e $x^2 + x + 1$.
+>
+> - **Esempio di moltiplicazione:** Per calcolare $(x^2 + 1)(x^2 + x + 1)$ in $\mathbb{Z}_2[x]/(x^3 + x + 1)$, moltiplichiamo i due polinomi in $\mathbb{Z}_2[x]$, ottenendo $x^4 + x^3 + x + 1$, e dividiamo per $x^3 + x + 1$:
+>   $$x^4 + x^3 + x + 1 = (x + 1)(x^3 + x + 1) + x^2 + x$$
+>   Pertanto, in $\mathbb{Z}_2[x]/(x^3 + x + 1)$ vale $(x^2 + 1)(x^2 + x + 1) = x^2 + x$.
+>
+> - **Tabella di moltiplicazione completa su $\mathbb{F}_8^*$:** Scrivendo ogni polinomio $a_2x^2 + a_1x + a_0$ come la terna ordinata di bit $a_2a_1a_0$, il prodotto tra elementi non nulli è dato da:
+>
+> | $\cdot$ | **$001$** | **$010$** | **$011$** | **$100$** | **$101$** | **$110$** | **$111$** |
+> | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+> | **$001$** | $001$ | $010$ | $011$ | $100$ | $101$ | $110$ | $111$ |
+> | **$010$** | $010$ | $100$ | $110$ | $011$ | $001$ | $111$ | $101$ |
+> | **$011$** | $011$ | $110$ | $101$ | $111$ | $100$ | $001$ | $010$ |
+> | **$100$** | $100$ | $011$ | $111$ | $110$ | $010$ | $101$ | $001$ |
+> | **$101$** | $101$ | $001$ | $100$ | $010$ | $111$ | $011$ | $110$ |
+> | **$110$** | $110$ | $111$ | $001$ | $101$ | $011$ | $010$ | $100$ |
+> | **$111$** | $111$ | $101$ | $010$ | $001$ | $110$ | $100$ | $011$ |
 
-Stiamo ora per definire un anello di polinomi «modulo $f(x)$». Questo anello è indicato con $\mathbb{Z}_p[x]/(f(x))$. La costruzione di $\mathbb{Z}_p[x]/(f(x))$ a partire da $\mathbb{Z}_p[x]$ si basa sull'idea delle congruenze modulo $f(x)$ ed è analoga alla costruzione di $\mathbb{Z}_m$ a partire da $\mathbb{Z}$.
+> [!note] Raccordo Teorico ed Estensioni Successive (Appendice A.4)
+> Per le dimostrazioni formali di esistenza, unicità a meno di isomorfismo di $\mathbb{F}_{p^n}$, caratterizzazione dei sottocampi $\mathbb{F}_{p^d}$ ($d \mid n$), ciclicità del gruppo moltiplicativo $\mathbb{F}_{p^n}^* = \mathbb{F}_{p^n} \setminus \{0\}$ (di ordine $p^n - 1$) e caratteristica $p$, si rimanda all'**Appendice A.4** (**Teoremi A.4.9, 1.61, 2.5, 2.6 e 2.8**, ed **Esempio A.4.15**).
+>
+> Ai fini della sezione successiva, ricordiamo che dato un campo finito $\mathbb{F}_{p^n}$ e un polinomio irriducibile $g(x) \in \mathbb{F}_{p^n}[x]$ di grado $k$, l'anello quoziente $\mathbb{F}_{p^n}[x]/(g(x))$ costruisce il **campo di estensione $\mathbb{F}_{p^{kn}}$ di grado $k$ su $\mathbb{F}_{p^n}$**.
 
-Supponiamo che $\mathbf{deg}(f) = n$. Se dividiamo $g(x)$ per $f(x)$, otteniamo un *quoziente* $q(x)$ e un *resto* $r(x)$ (unici), dove
+#### Index Calculus Classico nei Campi Binari $\mathbb{F}_{2^n}$
 
-$$g(x) = q(x)f(x) + r(x) \qquad (7.4)$$
+- **Adattamento della *Factor Base*:** In pratica, i campi finiti $\mathbb{F}_{2^n}$ sono i più studiati. Qualsiasi algoritmo generico si applica naturalmente a $\mathbb{F}_{2^n}$, ma soprattutto l'`INDEX CALCULUS ALGORITHM` può essere adattato in modo diretto sostituendo la *factor base* di piccoli numeri primi in $\mathbb{Z}_p$ con un insieme di **polinomi irriducibili di grado basso** in $\mathbb{Z}_2[x]$ e fattorizzando gli elementi di $\mathbb{F}_{2^n}$ su di essa.
+- **Complessità Computazionale:** Con le opportune modifiche, il tempo di precomputazione dell'`INDEX CALCULUS ALGORITHM` in $\mathbb{F}_{2^n}$ risulta essere:
+  $$O\left(e^{(1.405 + o(1))n^{1/3}(\ln n)^{2/3}}\right)$$
+  mentre il tempo per determinare un singolo logaritmo discreto è:
+  $$O\left(e^{(1.098 + o(1))n^{1/3}(\ln n)^{2/3}}\right)$$
+- **Evoluzione Storica e Record Computazionali:** Questo metodo fu impiegato con successo da Thomé nel 2001 per calcolare logaritmi discreti in $\mathbb{F}_{2^{607}}^*$; per valori di $n > 1024$ il problema era considerato infattibile (purché $2^n - 1$ avesse almeno un fattore primo grande per sventare un attacco di Pohlig-Hellman). Nel 2013 Joux introdusse una nuova variante dell'`INDEX CALCULUS ALGORITHM` particolarmente efficace per valori compositi di $n$, perfezionata poi nel 2014 da Robert Granger, Thorsten Kleinjung e Jens Zumbrägel per risolvere il logaritmo discreto fino a $\mathbb{F}_{2^{9234}}^*$.
 
-e
+---
 
-$$\mathbf{deg}(r) < n. \qquad (7.5)$$
+### 7.4.1 L'Index Calculus di Joux per Campi di Caratteristica Piccola (Joux's Index Calculus for Small Characteristic Fields)
 
-Ciò può essere fatto tramite la consueta divisione lunga tra polinomi. Pertanto, qualsiasi polinomio in $\mathbb{Z}_p[x]$ è congruo modulo $f(x)$ a un unico polinomio di grado al più $n - 1$.
+#### L'idea di base: Rappresentazione come Estensione e *Factor Base*
 
-Definiamo ora gli elementi di $\mathbb{Z}_p[x]/(f(x))$ come i $p^n$ polinomi in $\mathbb{Z}_p[x]$ di grado al più $n - 1$. L'addizione e la moltiplicazione in $\mathbb{Z}_p[x]/(f(x))$ sono definite come in $\mathbb{Z}_p[x]$, seguite da una riduzione modulo $f(x)$. Dotato di queste operazioni, $\mathbb{Z}_p[x]/(f(x))$ è un anello.
+L'approccio di Joux per risolvere il problema del **Logaritmo Discreto** in $(\mathbb{F}_{2^n}^*, \cdot)$ si basa sull'osservazione che, se $2^n = (q^2)^k$, allora $\mathbb{F}_{2^n}$ può essere visto come un'**estensione di grado $k$ di $\mathbb{F}_{q^2}$**.
 
-Ricordiamo che $\mathbb{Z}_m$ è un campo se e solo se $m$ è primo, e gli inversi moltiplicativi possono essere trovati utilizzando l'algoritmo euclideo. Una situazione simile vale per $\mathbb{Z}_p[x]/(f(x))$. L'analogo della primalità per i polinomi è l'irriducibilità, che definiamo come segue:
+- **Scelta dei parametri $q$ e $k$:** Affinché l'algoritmo sia efficace, si richiede che $k$ sia approssimativamente della stessa dimensione di $q$; se $n$ non possiede un fattore $k$ adeguato, può essere necessario lavorare in una piccola estensione di $\mathbb{F}_{2^n}$ il cui grado si fattorizzi nel modo desiderato.
+- **Scelta della *Factor Base*:** Gli elementi di $\mathbb{F}_{2^n} = \mathbb{F}_{(q^2)^k}$ vengono rappresentati come polinomi su $\mathbb{F}_{q^2}$, e Joux assume come *factor base* l'insieme di **tutti i polinomi su $\mathbb{F}_{q^2}$ aventi grado al più $2$**.
 
-> **Definizione 7.2:** Un polinomio $f(x) \in \mathbb{Z}_p[x]$ si dice *irriducibile* se non esistono polinomi $f_1(x), f_2(x) \in \mathbb{Z}_p[x]$ tali che
-> $$f(x) = f_1(x)f_2(x),$$
-> dove $\mathbf{deg}(f_1) > 0$ e $\mathbf{deg}(f_2) > 0$.
+#### 1. Costruzione Sistematica delle Relazioni
 
-Un fatto molto importante è che $\mathbb{Z}_p[x]/(f(x))$ è un campo se e solo se $f(x)$ è irriducibile. Inoltre, gli inversi moltiplicativi in $\mathbb{Z}_p[x]/(f(x))$ possono essere calcolati utilizzando una semplice modifica dell'`EXTENDED EUCLIDEAN ALGORITHM`. Non forniamo una descrizione formale dell'`EXTENDED EUCLIDEAN ALGORITHM FOR POLYNOMIALS`, ma illustriamo l'idea di base con un esempio.
+Ciò che distingue l'algoritmo di Joux dal tradizionale `INDEX CALCULUS ALGORITHM` è il procedimento con cui si ricavano relazioni tra gli elementi della *factor base*: anziché estrarre polinomi casuali sperando che si fattorizzino in fattori piccoli, Joux propone un metodo algebrico esplicito.
 
-**Esempio 7.6** Il polinomio $x^5 + x^2 + 1$ è irriducibile su $\mathbb{Z}_2[x]$. Supponiamo di voler calcolare l'inverso di $x^4 + x^3 + 1$ in $\mathbb{Z}_2[x]/(x^5 + x^2 + 1)$ utilizzando l'`EXTENDED EUCLIDEAN ALGORITHM FOR POLYNOMIALS`. Seguiamo sostanzialmente gli stessi passaggi dell'Algoritmo 6.2. L'unica modifica è che ora eseguiamo la divisione lunga tra polinomi a ogni passaggio, ottenendo quozienti e resti che soddisfano (7.4) e (7.5).
+- **La relazione fondamentale da $x^q - x$:** Gli elementi di $\mathbb{F}_q^*$ formano un sottogruppo di $\mathbb{F}_{q^2}^*$ di ordine $q - 1$ rispetto alla moltiplicazione; pertanto ogni $\alpha \in \mathbb{F}_q^*$ soddisfa $\alpha^{q-1} = 1$, ovvero $\alpha^q = \alpha$. I $q$ elementi di $\mathbb{F}_q$ sono quindi tutte radici del polinomio $x^q - x \in \mathbb{F}_{q^2}[x]$, che si fattorizza (cfr. **Lemma 2.4** nell'**Appendice A.4**) come prodotto di fattori lineari appartenenti alla *factor base*:
+  $$x^q - x = \prod_{\alpha \in \mathbb{F}_q} (x - \alpha) \qquad (7.6)$$
+- **Riduzione di grado tramite il polinomio irriducibile $I$:** Per utilizzare la (7.6) come relazione tra elementi della *factor base*, occorre che $x^q - x$ assuma un grado opportunamente basso quando viene rappresentato in $\mathbb{F}_{(q^2)^k} = \mathbb{F}_{q^2}[x]/(I)$. Se si individua un polinomio irriducibile $I \in \mathbb{F}_{q^2}[x]$ che divide $h_1 x^q - h_0$ per opportuni polinomi $h_0, h_1 \in \mathbb{F}_{q^2}[x]$ di grado piccolo, allora in $\mathbb{F}_{q^2}[x]/(I)$ vale $x^q = h_0/h_1$, rendendo $x^q - x$ un elemento della *factor base*. (Joux fornisce argomentazioni euristiche a supporto dell'esistenza generale di tali polinomi $I$.)
 
-Calcoliamo quanto segue:
+#### 2. Generazione di Nuove Relazioni tramite Trasformazioni Omografiche
 
-| $i$ | $r_i$ | $q_i$ | $s_i$ | $t_i$ |
-| :---: | :---: | :---: | :---: | :---: |
-| $0$ | $x^5 + x^2 + 1$ | | $1$ | $0$ |
-| $1$ | $x^4 + x^3 + 1$ | $x + 1$ | $0$ | $1$ |
-| $2$ | $x^3 + x^2 + x$ | $x$ | $1$ | $x + 1$ |
-| $3$ | $x^2 + 1$ | $x + 1$ | $x$ | $x^2 + x + 1$ |
-| $4$ | $1$ | $x^2 + 1$ | $x^2 + x + 1$ | $x^3 + x$ |
+A partire dalla singola relazione (7.6), è possibile generare sistematicamente molte altre relazioni tramite un cambio di variabili proiettivo:
 
-Pertanto, abbiamo trovato che
+1. **Sostituzione proiettiva:** Si scelgono quattro elementi $a, b, c, d \in \mathbb{F}_{q^2}$ tali che $ad - bc \neq 0$ e si sostituisce $x$ con $(ax + b)/(cx + d)$ in entrambi i membri della (7.6).
+2. **Eliminazione dei denominatori:** Moltiplicando entrambi i membri dell'espressione risultante per $(cx + d)^{q+1}$, si ottiene una nuova identità polinomiale che fornisce una relazione tra elementi lineari della *factor base*.
+3. **Iterazione e relazioni quadratiche:** Sebbene per alcune scelte (ad esempio quando $a, b, c, d \in \mathbb{F}_q$) l'espressione risultante non differisca da quella di partenza, ripetendo il procedimento per un numero sufficiente di quadruple $(a, b, c, d) \in \mathbb{F}_{q^2}^4$ si ottiene il numero desiderato di relazioni; una trasformazione leggermente diversa consente in modo analogo di ricavare relazioni per gli elementi quadratici della *factor base*.
 
-$$(x^2 + x + 1)(x^5 + x^2 + 1) + (x^3 + x)(x^4 + x^3 + 1) = 1.$$
+#### 3. Algebra Lineare, Fase di Discesa e Complessità Quasi-Polinomiale
 
-Ciò implica che $x^3 + x$ è l'inverso di $x^4 + x^3 + 1$ in $\mathbb{Z}_2[x]/(x^5 + x^2 + 1)$.
+- **Fase 1 – Precalcolo sulla *Factor Base*:** Raccolto un numero sufficiente di relazioni, si determinano i logaritmi discreti di tutti gli elementi della *factor base* tramite l'algebra lineare, esattamente come nell'approccio tradizionale. A differenza del metodo classico, tuttavia, la generazione delle relazioni e il calcolo dei logaritmi della *factor base* possono essere eseguiti (sotto determinate ipotesi euristiche) in **tempo polinomiale randomizzato**.
+- **Fase 2 – Fase di discesa (*Descent Phase*):** La parte computazionalmente più onerosa consiste nell'utilizzare i logaritmi appena trovati per calcolare il logaritmo discreto di un elemento arbitrario del campo tramite una *fase di discesa*, esprimendo l'elemento bersaglio in termini di polinomi di grado via via inferiore fino a ricondursi agli elementi della *factor base*.
+- **Complessità Computazionale:** Grazie all'approccio alla fase di discesa descritto da Barbulescu, Gaudry, Joux e Thomé, la complessità complessiva per il calcolo dei logaritmi discreti in $\mathbb{F}_{2^n}^*$ è:
+  $$2^{O((\log n)^2)}$$
+  nota come **complessità quasi-polinomiale** (*quasi-polynomial time*).
 
-**Esempio 7.7 (Rappresentazione binaria e tabella di moltiplicazione in $\mathbb{F}_8$)** Costruiamo il campo di otto elementi $\mathbb{F}_8 = \mathbb{Z}_2[x]/(x^3 + x + 1)$ utilizzando il polinomio irriducibile di grado tre $f_2(x) = x^3 + x + 1 \in \mathbb{Z}_2[x]$ (per la verifica dell'irriducibilità in $\mathbb{Z}_2[x]$ e per l'elenco completo delle potenze del generatore $[x]$, si vedano gli **Esempi A.4.5** e **A.4.15** nell'**Appendice A.4**). Gli otto elementi del campo sono gli otto polinomi $0, 1, x, x + 1, x^2, x^2 + 1, x^2 + x$ e $x^2 + x + 1$.
-
-Per calcolare il prodotto di due elementi del campo, moltiplichiamo i due polinomi tra loro e riduciamo modulo $x^3 + x + 1$ (ossia dividiamo per $x^3 + x + 1$ e troviamo il polinomio resto di grado al più due). Ad esempio, per calcolare $(x^2 + 1)(x^2 + x + 1)$ in $\mathbb{Z}_2[x]/(x^3 + x + 1)$, calcoliamo dapprima il prodotto in $\mathbb{Z}_2[x]$, che è $x^4 + x^3 + x + 1$, e poi dividiamo per $x^3 + x + 1$, ottenendo:
-
-$$x^4 + x^3 + x + 1 = (x + 1)(x^3 + x + 1) + x^2 + x.$$
-
-Pertanto, nel campo $\mathbb{Z}_2[x]/(x^3 + x + 1)$, vale $(x^2 + 1)(x^2 + x + 1) = x^2 + x$.
-
-Di seguito presentiamo la tabella di moltiplicazione completa per gli elementi non nulli di $\mathbb{F}_8$. Per compattezza (e come avviene nelle implementazioni binarie), scriviamo ogni polinomio $a_2x^2 + a_1x + a_0$ come la terna ordinata di bit $a_2a_1a_0$:
-
-| | **$001$** | **$010$** | **$011$** | **$100$** | **$101$** | **$110$** | **$111$** |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **$001$** | $001$ | $010$ | $011$ | $100$ | $101$ | $110$ | $111$ |
-| **$010$** | $010$ | $100$ | $110$ | $011$ | $001$ | $111$ | $101$ |
-| **$011$** | $011$ | $110$ | $101$ | $111$ | $100$ | $001$ | $010$ |
-| **$100$** | $100$ | $011$ | $111$ | $110$ | $010$ | $101$ | $001$ |
-| **$101$** | $101$ | $001$ | $100$ | $010$ | $111$ | $011$ | $110$ |
-| **$110$** | $110$ | $111$ | $001$ | $101$ | $011$ | $010$ | $100$ |
-| **$111$** | $111$ | $101$ | $010$ | $001$ | $110$ | $100$ | $011$ |
-
-Per le dimostrazioni formali di esistenza, unicità a meno di isomorfismo di $\mathbb{F}_{p^n}$, caratterizzazione dei sottocampi $\mathbb{F}_{p^d}$ ($d \mid n$), ciclicità del gruppo moltiplicativo $\mathbb{F}_{p^n}^* = \mathbb{F}_{p^n} \setminus \{0\}$ (di ordine $p^n - 1$) e caratteristica $p$, si rimanda all'**Appendice A.4** (Teoremi A.4.9, 1.61, 2.5, 2.6 e 2.8, ed Esempio A.4.15). Ai fini della sezione successiva, ricordiamo soltanto che, dato un campo finito $\mathbb{F}_{p^n}$ e un polinomio irriducibile $g(x) \in \mathbb{F}_{p^n}[x]$ di grado $k$, l'anello quoziente $\mathbb{F}_{p^n}[x]/(g(x))$ costruisce il campo di estensione $\mathbb{F}_{p^{kn}}$ di grado $k$ su $\mathbb{F}_{p^n}$.
-
-In pratica, i campi finiti $\mathbb{F}_{2^n}$ sono stati i più studiati. Qualsiasi algoritmo generico funziona naturalmente in un campo $\mathbb{F}_{2^n}$. Ancora più importante, tuttavia, l'`INDEX CALCULUS ALGORITHM` può essere modificato in modo diretto per funzionare in questi campi. Si ricordi che i passaggi principali dell'`INDEX CALCULUS ALGORITHM` consistono nel cercare di fattorizzare elementi in $\mathbb{Z}_p$ su una data *factor base* costituita da piccoli numeri primi. L'analogo di una *factor base* in $\mathbb{Z}_2[x]$ è un insieme di polinomi irriducibili di grado basso. L'idea consiste quindi nel cercare di fattorizzare elementi in $\mathbb{F}_{2^n}$ in polinomi appartenenti alla *factor base* data.
-
-Una volta apportate le opportune modifiche, il tempo di precomputazione dell'`INDEX CALCULUS ALGORITHM` in $\mathbb{F}_{2^n}$ risulta essere
-
-$$O\left(e^{(1.405 + o(1))n^{1/3}(\ln n)^{2/3}}\right),$$
-
-e il tempo per trovare un singolo logaritmo discreto è
-
-$$O\left(e^{(1.098 + o(1))n^{1/3}(\ln n)^{2/3}}\right).$$
-
-Questo algoritmo è stato utilizzato con successo da Thomé nel 2001 per calcolare logaritmi discreti in $\mathbb{F}_{2^{607}}^*$. Per valori di $n > 1024$, il problema del **Logaritmo Discreto** in $\mathbb{F}_{2^n}^*$ era considerato infattibile all'epoca, purché $2^n - 1$ avesse almeno un fattore primo «grande» (al fine di sventare un attacco di Pohlig-Hellman). Tuttavia, nel 2013, Joux ha introdotto una nuova variante dell'`INDEX CALCULUS ALGORITHM` che migliora l'efficienza dei calcoli dei logaritmi discreti in $\mathbb{F}_{2^n}$, specialmente per valori compositi di $n$. Questo approccio è stato successivamente perfezionato da vari ricercatori e, nel 2014, Robert Granger, Thorsten Kleinjung e Jens Zumbrägel hanno annunciato di aver utilizzato questo metodo per calcolare con successo logaritmi discreti in $\mathbb{F}_{2^{9234}}^*$. Discuteremo l'algoritmo di Joux nella prossima sezione.
-
-### 7.4.1 L'Index Calculus di Joux per campi di caratteristica piccola
-
-L'approccio di Joux per risolvere il problema del **Logaritmo Discreto** in $(\mathbb{F}_{2^n}^*, \cdot)$ si basa sull'osservazione che, se $2^n = (q^2)^k$, allora $\mathbb{F}_{2^n}$ può essere visto come un'estensione di grado $k$ di $\mathbb{F}_{q^2}$. (Affinché questo algoritmo sia efficace, richiediamo che $k$ sia approssimativamente della stessa dimensione di $q$; se $n$ non possiede un fattore $k$ adeguato, può essere necessario lavorare in una piccola estensione di $\mathbb{F}_{2^n}$ il cui grado possa essere fattorizzato nel modo desiderato.) Gli elementi di $\mathbb{F}_{2^n} = \mathbb{F}_{(q^2)^k}$ vengono visti come polinomi su $\mathbb{F}_{q^2}$, e Joux assume come *factor base* tutti i polinomi su $\mathbb{F}_{q^2}$ aventi grado al più $2$.
-
-Ciò in cui l'algoritmo di Joux differisce dal tradizionale `INDEX CALCULUS ALGORITHM` è il procedimento per ottenere relazioni tra gli elementi della *factor base*. Anziché prendere polinomi casuali e verificare se possano essere espressi come prodotto di fattori piccoli, Joux propone un metodo esplicito per costruire polinomi aventi la forma desiderata. Il punto di partenza è l'osservazione che gli elementi di $\mathbb{F}_q^*$ formano un sottogruppo di $\mathbb{F}_{q^2}^*$ di ordine $q - 1$ rispetto alla moltiplicazione. Ciò implica che qualsiasi elemento $\alpha \in \mathbb{F}_q^*$ soddisfa $\alpha^{q-1} = 1$, e dunque $\alpha^q = \alpha$. Pertanto, i $q$ elementi di $\mathbb{F}_q$ sono tutti radici del polinomio $x^q - x \in \mathbb{F}_{q^2}[x]$, e abbiamo quindi (cfr. **Lemma 2.4** nell'**Appendice A.4**)
-
-$$x^q - x = \prod_{\alpha \in \mathbb{F}_q} (x - \alpha). \qquad (7.6)$$
-
-L'equazione (7.6) mostra che $x^q - x$ è un prodotto di elementi della *factor base*. Per poterla utilizzare come una relazione tra elementi della *factor base*, abbiamo bisogno che $x^q - x$ abbia un grado opportunamente basso quando viene considerato come un elemento di $\mathbb{F}_{(q^2)^k}$. Ciò dipende dalla scelta del polinomio irriducibile utilizzato per rappresentare gli elementi di $\mathbb{F}_{(q^2)^k}$ come polinomi su $\mathbb{F}_{q^2}$. Se $I \in \mathbb{F}_{q^2}[x]$ è un polinomio irriducibile che divide $h_1 x^q - h_0$ per opportuni $h_0, h_1 \in \mathbb{F}_{q^2}[x]$, allora $x^q = h_0/h_1$ in $\mathbb{F}_{q^2}[x]/(I)$. Se riusciamo a trovare $I$, $h_0$ e $h_1$ adeguati tali che $h_0/h_1$ sia un polinomio di grado sufficientemente piccolo, allora $x^q - x$ è un elemento della nostra *factor base*, come desiderato. Joux fornisce argomentazioni euristiche per suggerire che, in generale, tali polinomi irriducibili adeguati esistano.
-
-Una volta ottenuta una singola relazione data dalla (7.6), possiamo usare un ingegnoso espediente per generare ulteriori relazioni. Siano $a, b, c$ e $d$ elementi di $\mathbb{F}_{q^2}$ con $ad - bc \neq 0$. Applichiamo un cambio di variabili a entrambi i membri della (7.6) in cui sostituiamo $x$ con $(ax + b)/(cx + d)$. Se poi moltiplichiamo entrambi i membri dell'espressione risultante per $(cx + d)^{q+1}$, otteniamo un'altra espressione polinomiale che ci fornisce una relazione tra elementi lineari della *factor base*. In alcuni casi, ad esempio quando $a, b, c, d \in \mathbb{F}_q$, l'espressione risultante potrebbe non differire dall'espressione originale. Tuttavia, ripetendo questo procedimento per un numero sufficiente di scelte di $a, b, c, d \in \mathbb{F}_{q^2}$, possiamo aspettarci di ottenere il numero desiderato di relazioni. Una trasformazione leggermente diversa può essere utilizzata in modo analogo per ottenere relazioni tra gli elementi quadratici della *factor base*.
-
-Una volta ottenuto un numero sufficiente di relazioni, possiamo trovare i logaritmi discreti di tutti gli elementi della *factor base* tramite l'algebra lineare; questo passaggio è direttamente analogo al passaggio corrispondente nell'approccio tradizionale dell'index calculus. A differenza del metodo tradizionale, tuttavia, la generazione delle relazioni e il calcolo dei logaritmi discreti degli elementi della *factor base* possono essere eseguiti (sotto determinate ipotesi euristiche) in tempo polinomiale randomizzato. La parte computazionalmente onerosa di questo approccio consiste in realtà nell'utilizzare questi valori dei logaritmi discreti per ricavare il logaritmo discreto di un elemento arbitrario del campo. Ciò comporta una *fase di discesa* (*descent phase*) in cui l'elemento di cui desideriamo calcolare il logaritmo viene espresso in termini di polinomi di grado via via inferiore, fino a raggiungere un punto in cui possono essere utilizzati i logaritmi noti degli elementi della *factor base*. Barbulescu, Gaudry, Joux e Thomé hanno descritto un approccio a questa fase di discesa che dà luogo a una complessità complessiva per il calcolo dei logaritmi discreti in $\mathbb{F}_{2^n}^*$ pari a $2^{O((\log n)^2)}$, nota come complessità **quasi-polinomiale**.
-
-**Esempio 7.8** Si consideri il campo $\mathbb{F}_{2^{12}}$ e si osservi che $2^{12} = (4^2)^3$. Si pongano $q = 4$ e $k = 3$. Sia $w$ un elemento primitivo di $\mathbb{F}_{16}$. Gli elementi di $\mathbb{F}_4 \subseteq \mathbb{F}_{16}$ sono $\{0, 1, w^5, w^{10}\}$.
-
-Il polinomio $x^3 - w$ è irriducibile su $\mathbb{F}_{16}$. Pertanto abbiamo $\mathbb{F}_{2^{12}} = \mathbb{F}_{16}[x]/(x^3 - w)$, e in questo campo vale $x^4 - wx = 0$, quindi $x^4 = wx$.
-
-Utilizzando la (7.6) ricaviamo la seguente relazione:
-
-$$\begin{aligned}
-x(x - 1)(x - w^5)(x - w^{10}) &= x^4 - x, \\
-&= (w - 1)x. \qquad (7.7)
-\end{aligned}$$
-
-Come esempio di come possiamo derivare nuove relazioni tra gli elementi della *factor base*, siano $a = 0, b = 1, c = wx$ e $d = 0$. Sostituendo $x$ con $1/(wx)$ nella (7.7) si ottiene
-
-$$\left(\frac{1}{wx}\right)\left(\frac{1 - wx}{wx}\right)\left(\frac{1 - w^6 x}{wx}\right)\left(\frac{1 - w^{11} x}{wx}\right) = \frac{w - 1}{wx}.$$
-
-Se ora moltiplichiamo entrambi i membri per $(wx)^4$, otteniamo
-
-$$\begin{aligned}
-(1 - wx)(1 - w^6 x)(1 - w^{11} x) &= (w - 1)w^3 x^3, \\
-&= w^5 - w^4,
-\end{aligned}$$
-
-poiché $x^3 = w$. Questa è una nuova relazione tra elementi della *factor base*. $\square$
-
-*(Nota: nell'Esempio 7.8 lo Stinson scrive per refuso $c = wx$ invece di $c = w \in \mathbb{F}_{16}$; sostituendo $a = 0, b = 1, c = w, d = 0$ in $(ax + b)/(cx + d)$ si ottiene infatti proprio $1/(wx)$.)*
+> [!example] Example 7.8 (Generazione di Relazioni nell'Algoritmo di Joux su $\mathbb{F}_{2^{12}}$)
+> Consideriamo il campo $\mathbb{F}_{2^{12}}$ e osserviamo che $2^{12} = (4^2)^3$: poniamo quindi $q = 4$ e $k = 3$. Sia $w$ un elemento primitivo di $\mathbb{F}_{16}$, così che il sottocampo $\mathbb{F}_4 \subseteq \mathbb{F}_{16}$ sia formato dagli elementi $\{0, 1, w^5, w^{10}\}$.
+>
+> - **Costruzione del campo e relazione base:** Il polinomio $x^3 - w$ è irriducibile su $\mathbb{F}_{16}$, pertanto $\mathbb{F}_{2^{12}} = \mathbb{F}_{16}[x]/(x^3 - w)$, dove vale $x^3 = w$ e dunque $x^4 = wx$ (cioè $x^4 - wx = 0$). Applicando la (7.6) ricaviamo la relazione iniziale:
+>   $$\begin{aligned}
+>   x(x - 1)(x - w^5)(x - w^{10}) &= x^4 - x \\
+>   &= (w - 1)x \qquad (7.7)
+>   \end{aligned}$$
+> - **Derivazione di una nuova relazione:** Scegliamo $a = 0, \; b = 1, \; c = w, \; d = 0 \in \mathbb{F}_{16}$ e sostituiamo $x$ con $1/(wx)$ nella (7.7):
+>   $$\left(\frac{1}{wx}\right)\left(\frac{1 - wx}{wx}\right)\left(\frac{1 - w^6 x}{wx}\right)\left(\frac{1 - w^{11} x}{wx}\right) = \frac{w - 1}{wx}$$
+>   Moltiplicando entrambi i membri per $(wx)^4$ e sostituendo $x^3 = w$, otteniamo:
+>   $$\begin{aligned}
+>   (1 - wx)(1 - w^6 x)(1 - w^{11} x) &= (w - 1)w^3 x^3 \\
+>   &= (w - 1)w^4 \\
+>   &= w^5 - w^4
+>   \end{aligned}$$
+>   che costituisce una nuova relazione lineare tra elementi della *factor base*.
+>
+> *(Nota: nell'Esempio 7.8 lo Stinson stampa per refuso $c = wx$ anziché $c = w \in \mathbb{F}_{16}$; sostituendo $a = 0, b = 1, c = w, d = 0$ in $(ax + b)/(cx + d)$ si ottiene infatti proprio $1/(wx)$.)*
 
 ---
 
