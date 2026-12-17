@@ -507,11 +507,11 @@ Notiamo che a destra dell'uguale compare sempre $\alpha^{a_j n/q} = \gamma^{a_j}
 
 #### L'idea di base: Cercare una collisione in memoria costante
 
-Sia $(G, \cdot)$ un gruppo moltiplicativo, $\alpha \in G$ un elemento di ordine $n$, e $\beta \in \langle \alpha \rangle$. Vogliamo calcolare il logaritmo discreto $c = \log_\alpha \beta \in \mathbb{Z}_n$ (qui chiamiamo l'incognita $c$ per lasciare libere le lettere $a$ e $b$).
+Sia $(G, \cdot)$ un gruppo moltiplicativo, $\alpha \in G$ un elemento di ordine $n$, e $\beta \in \langle \alpha \rangle$. Vogliamo calcolare il logaritmo discreto $c = \log_\alpha \beta \in \mathbb{Z}_n$.
 
   
 
-L'algoritmo Rho di Pollard genera una sequenza di elementi $x_0, x_1, x_2, \dots \in \langle \alpha \rangle$ tramite una funzione deterministica $f$ progettata per sembrare "casuale" (_random-looking_). Ogni elemento $x_i$ della sequenza viene sempre accompagnato da due esponenti noti $(a_i, b_i) \in \mathbb{Z}_n \times \mathbb{Z}_n$ tali da mantenere sempre vera la seguente **proprietà invariante**:
+L'algoritmo Rho di Pollard genera una sequenza di elementi $x_0, x_1, x_2, \dots \in \langle \alpha \rangle$ tramite una funzione deterministica $f$ progettata per sembrare "casuale" (_random-looking_). Ogni elemento $x_i$ della sequenza viene definito da due esponenti noti $(a_i, b_i) \in \mathbb{Z}_n \times \mathbb{Z}_n$ tali da mantenere sempre vera la seguente **proprietà invariante**:
 
   
 
@@ -674,7 +674,7 @@ Assumendo che la funzione $f$ si comporti come una mappa casuale su un insieme d
 
 #### L'idea di base: Specializzazione a $\mathbb{Z}_p^*$ e la Factor Base
 
-Mentre gli algoritmi visti prima (Pollard Rho e Pohlig-Hellman) sono _generici_ applicabili a qualsiasi gruppo finito $(G, \cdot)$, l'**Index Calculus Algorithm** è un metodo **specializzato**: si applica specificamente al calcolo dei logaritmi discreti in $\mathbb{Z}_p^*$ (con $p$ primo) quando la base $\alpha$ è un **primitive element** (elemento primitivo) modulo $p$, avente quindi ordine $n = \vert{}\mathbb{Z}_p^*\vert{} = p - 1$. Inoltre l'`INDEX CALCULUS ALGORITHM` è asintoticamente più veloce rispetto a tutti gli algoritmi generici visti finora.
+Mentre gli algoritmi visti prima (Pollard Rho e Pohlig-Hellman) sono _generici_ applicabili a qualsiasi gruppo finito $(G, \cdot)$, l'**Index Calculus Algorithm** è un metodo **specializzato**: si applica al calcolo dei logaritmi discreti in $\mathbb{Z}_p^*$ (con $p$ primo) quando la base $\alpha$ è un **primitive element** (elemento primitivo) modulo $p$, avente quindi ordine $n = \vert{}\mathbb{Z}_p^*\vert{} = p - 1$. Inoltre l'`INDEX CALCULUS ALGORITHM` è asintoticamente più veloce rispetto a tutti gli algoritmi generici visti finora.
 
   
 
