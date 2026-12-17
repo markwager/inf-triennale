@@ -1621,6 +1621,14 @@ Dopo aver visto gli esempi nelle Sezioni 7.1 e 7.2 e aver richiamato le propriet
 > - Una **base** (*basis*) per $L$ è un qualsiasi insieme di vettori linearmente indipendenti che genera $L$.
 > - Due qualsiasi basi di $L$ hanno sempre lo stesso numero di elementi; tale numero è chiamato la **dimensione** (*dimension*) di $L$.
 
+- **Terminologia (*rango* e *rango massimo*):** La dimensione $n$ di un reticolo $L \subset \mathbb{R}^m$ è chiamata anche **rango** (*rank*) di $L$. Quando $n = m$ (cioè il numero di vettori della base coincide con la dimensione dello spazio ambiente $\mathbb{R}^n$), $L$ è detto **reticolo di rango massimo** (*full-rank lattice*).
+- **Esempi in $\mathbb{R}^2$:**
+  - **Rango $1$:** fissato un vettore non nullo $\mathbf{v} \in \mathbb{R}^2$ ($\mathbf{v} \neq \mathbf{0}$), il reticolo è l'insieme dei suoi multipli interi lungo una retta:
+    $$L = \mathbb{Z}\mathbf{v} = \{m\mathbf{v} : m \in \mathbb{Z}\}$$
+  - **Rango $2$ (rango massimo in $\mathbb{R}^2$):** fissati due vettori $\mathbf{v}_1, \mathbf{v}_2 \in \mathbb{R}^2$ linearmente indipendenti (non paralleli), il reticolo è la griglia nel piano:
+    $$L = \{a_1\mathbf{v}_1 + a_2\mathbf{v}_2 : a_1, a_2 \in \mathbb{Z}\}$$
+- **Fatto cruciale:** basi diverse possono generare esattamente lo stesso reticolo.
+
 #### Cambio di Base e Reticoli Integrali
 
 Supponiamo che $\mathbf{v}_1, \dots, \mathbf{v}_n$ sia una base per un reticolo $L$ e che $\mathbf{w}_1, \dots, \mathbf{w}_n \in L$ sia un'altra collezione di vettori in $L$. Proprio come per gli spazi vettoriali (**Proposition 6.11**), possiamo scrivere ciascun $\mathbf{w}_j$ come combinazione lineare dei vettori della base:
@@ -1635,10 +1643,10 @@ $$\begin{aligned}
 dove però, trattandosi di reticoli, tutti i coefficienti $a_{ij}$ sono **interi**.
 
 - **Condizione di invertibilità sugli interi:** Per esprimere i $\mathbf{v}_i$ in termini dei $\mathbf{w}_j$, occorre invertire la matrice dei coefficienti:
-  $$A = \begin{pmatrix} a_{11} & a_{12} & \cdots & a_{1n} \\ a_{21} & a_{22} & \cdots & a_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ a_{n1} & a_{n2} & \cdots & a_{nn} \end{pmatrix}$$
-  Affinché i $\mathbf{v}_i$ siano a loro volta combinazioni lineari dei $\mathbf{w}_j$ con coefficienti **interi**, gli elementi di $A^{-1}$ devono essere interi. Pertanto:
-  $$1 = \det(I) = \det(AA^{-1}) = \det(A)\det(A^{-1})$$
-  Poiché sia $\det(A)$ sia $\det(A^{-1})$ sono interi, deve valere necessariamente $\det(A) = \pm 1$. Viceversa, se $\det(A) = \pm 1$, la teoria della matrice aggiunta garantisce che $A^{-1}$ ha effettivamente entrate intere *(si veda l'Esercizio 7.10)*.
+  $$M = \begin{pmatrix} a_{11} & a_{12} & \cdots & a_{1n} \\ a_{21} & a_{22} & \cdots & a_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ a_{n1} & a_{n2} & \cdots & a_{nn} \end{pmatrix}$$
+  Affinché $\{\mathbf{v}_i\}$ e $\{\mathbf{w}_j\}$ siano basi dello **stesso reticolo**, sia i coefficienti di $M$ sia quelli di $M^{-1}$ devono appartenere a $\mathbb{Z}$. Ne segue che $\det(M) \in \mathbb{Z}$ e $\det(M^{-1}) \in \mathbb{Z}$; poiché:
+  $$1 = \det(I) = \det(MM^{-1}) = \det(M)\det(M^{-1})$$
+  deve valere necessariamente $\det(M) = \pm 1$. Viceversa, se $\det(M) = \pm 1$, la teoria della matrice aggiunta garantisce che $M^{-1}$ ha effettivamente entrate intere *(si veda l'Esercizio 7.10)*.
 
 > [!important] Proposition 7.14 (Cambio di Base in un Reticolo)
 > Due qualsiasi basi per un reticolo $L$ sono legate da una matrice avente coefficienti interi e determinante uguale a $\pm 1$.
@@ -1685,6 +1693,10 @@ Esiste un modo alternativo e più astratto di definire i reticoli che intreccia 
 >   $$L \cap \{\mathbf{w} \in \mathbb{R}^m : \|\mathbf{v} - \mathbf{w}\| < \epsilon\} = \{\mathbf{v}\} \qquad (7.8)$$
 
 - **Interpretazione geometrica:** Se si prende un qualsiasi vettore $\mathbf{v} \in L$ e si traccia una sfera piena di raggio $\epsilon$ centrata in $\mathbf{v}$, non cade alcun altro punto di $L$ all'interno della sfera.
+- **Notazione con la palla aperta e confronto con i sottospazi vettoriali:**
+  - Indicando con $B(\mathbf{v}, \epsilon) = \{\mathbf{w} \in \mathbb{R}^m : \|\mathbf{v} - \mathbf{w}\| < \epsilon\}$ la palla aperta di centro $\mathbf{v}$ e raggio $\epsilon$, la condizione **(7.8)** si scrive in forma compatta:
+    $$\exists\,\epsilon > 0 \;\; (\epsilon \in \mathbb{R}) \quad \text{tale che} \quad \forall \mathbf{v} \in L : \;\; B(\mathbf{v}, \epsilon) \cap L = \{\mathbf{v}\}$$
+  - *Differenza chiave:* un **sottogruppo additivo** di $\mathbb{R}^m$ è chiuso rispetto alla somma (e all'opposto), mentre un **sottospazio vettoriale** richiede la chiusura sia rispetto alla somma sia rispetto al prodotto per scalari reali $\alpha \in \mathbb{R}$.
 
 > [!important] Theorem 7.17 (Equivalenza tra Reticoli e Sottogruppi Additivi Discreti)
 > Un sottoinsieme di $\mathbb{R}^m$ è un reticolo **se e solo se** è un sottogruppo additivo discreto.
@@ -1726,7 +1738,7 @@ Il risultato seguente mostra una delle ragioni per cui i domini fondamentali son
      $$t_i - t'_i = a'_i - a_i \in \mathbb{Z}$$
      Poiché $0 \le t_i, t'_i < 1$, la differenza $t_i - t'_i$ appartiene all'intervallo $(-1, 1)$; l'unico intero in tale intervallo è $0$, quindi $t_i = t'_i$ per ogni $i$. Di conseguenza $\mathbf{t} = \mathbf{t}'$, e quindi anche $\mathbf{v} = \mathbf{w} - \mathbf{t} = \mathbf{w} - \mathbf{t}' = \mathbf{v}'$. $\blacksquare$
 
-Tutti i domini fondamentali di uno stesso reticolo $L$ hanno lo stesso volume *(dimostrato più avanti nel Corollario 7.22 per reticoli di dimensione $n$ in $\mathbb{R}^n$)*: tale volume è quindi un invariante fondamentale del reticolo.
+Tutti i domini fondamentali di uno stesso reticolo $L$ hanno lo stesso volume *(dimostrato nel Corollario 7.22 subito sotto per reticoli di rango massimo in $\mathbb{R}^n$)*: tale volume è quindi un invariante fondamentale del reticolo.
 
 > [!abstract] Definizione (Determinante o Covolume di un Reticolo)
 > Sia $L$ un reticolo di dimensione $n$ e sia $\mathcal{F}$ un dominio fondamentale per $L$. Il volume $n$-dimensionale di $\mathcal{F}$ è chiamato il **determinante** (*determinant*) di $L$ — o talvolta il **covolume** (*covolume*) di $L$ — ed è denotato con $\det(L)$.
@@ -1741,6 +1753,64 @@ Pensando i vettori della base $\mathbf{v}_1, \dots, \mathbf{v}_n$ come gli spigo
   - Più la base è vicina all'essere ortogonale, più la disuguaglianza di Hadamard **(7.10)** si avvicina all'uguaglianza.
   - Calcolare $\det(L)$ è particolarmente semplice quando la dimensione del reticolo coincide con quella dello spazio ambiente (cioè $L \subset \mathbb{R}^n$ con $\dim(L) = n$), caso trattato nella proposizione successiva *(per il caso generale $n < m$, si veda l'Esercizio 7.14)*.
 
+> [!important] Proposizione / Corollario 7.22 (Determinante e Invarianza del Volume per Reticoli di Rango Massimo)
+> Sia $L \subset \mathbb{R}^n$ un reticolo di **rango massimo** ($n$) e sia $\mathbf{v}_1, \dots, \mathbf{v}_n$ una sua base, disposta come righe (o equivalentemente come colonne) della matrice quadrata $B \in \mathbb{R}^{n \times n}$.
+> 1. **Formula del determinante:** Il volume del dominio fondamentale $\mathcal{F} = \mathcal{F}(\mathbf{v}_1, \dots, \mathbf{v}_n)$ è dato dal valore assoluto del determinante della matrice della base:
+>    $$\det(L) = \operatorname{Vol}(\mathcal{F}) = |\det(\mathbf{v}_1, \dots, \mathbf{v}_n)| = |\det(B)|$$
+> 2. **Invarianza rispetto alla scelta della base:** Fissato $L$, se $B$ e $B'$ sono le matrici di due basi diverse di $L$, allora:
+>    $$|\det(B)| = |\det(B')|$$
+>    Pertanto, tutti i domini fondamentali di $L$ hanno lo stesso volume.
+
+- **Dimostrazione e intuizione geometrica del punto 1:**
+  - **Esempio in dimensione $2$ (parallelogramma):** Consideriamo in $\mathbb{R}^2$ i due vettori $\mathbf{v}_1 = (a, 0)$ (lungo l'asse $x$) e $\mathbf{v}_2 = (x, y)$, disposti come colonne della matrice:
+    $$B = \begin{pmatrix} a & x \\ 0 & y \end{pmatrix}$$
+    Il dominio fondamentale $\mathcal{F}(\mathbf{v}_1, \mathbf{v}_2)$ è un parallelogramma di base $|a|$ e altezza $|y|$, per cui la sua area è $\operatorname{Vol}(\mathcal{F}) = |ay| = |\det(B)|$ (se $a, y > 0$, si ha esattamente $\det(B) = ay = \text{Area}$).
+  - **Caso generale in $\mathbb{R}^n$:** La trasformazione lineare che manda la base canonica di $\mathbb{R}^n$ nei vettori $\mathbf{v}_1, \dots, \mathbf{v}_n$ trasforma l'ipercubo unitario $[0, 1)^n$ (di volume $1$) nel dominio fondamentale $\mathcal{F}(\mathbf{v}_1, \dots, \mathbf{v}_n)$, moltiplicando i volumi per il fattore $|\det(B)|$. Pertanto $\operatorname{Vol}(\mathcal{F}) = |\det(B)|$.
+- **Dimostrazione del punto 2 (invarianza):**
+  1. Poiché $L \subset \mathbb{R}^n$ ha rango massimo $n$, le due basi $B$ e $B'$ di $L$ sono in particolare due basi dello spazio vettoriale $\mathbb{R}^n$. Esiste quindi una matrice invertibile $M \in \mathrm{GL}_n(\mathbb{R})$ che realizza il cambio di base:
+     - disponendo i vettori delle basi per **righe**: $B = MB'$;
+     - disponendo i vettori delle basi per **colonne**: $B = B'M$ (con $M_{ij}$ coefficiente di $\mathbf{v}_i'$ in $\mathbf{v}_j = \sum_i M_{ij}\mathbf{v}_i'$, oppure $B = B'M^T$ se si usa la stessa matrice $M$ definita per righe).
+  2. In entrambi i casi, per il teorema di Binet (e poiché $\det(M^T) = \det(M)$), si ottiene:
+     $$\det(B) = \det(M)\det(B') \implies |\det(B)| = |\det(M)|\,|\det(B')|$$
+  3. Poiché $B$ e $B'$ sono basi dello **stesso reticolo** $L$, per la **Proposition 7.14** (e l'**Osservazione 7.16**) sia i coefficienti di $M$ sia quelli di $M^{-1}$ appartengono a $\mathbb{Z}$. Quindi $\det(M) \in \mathbb{Z}$, $\det(M^{-1}) \in \mathbb{Z}$, e da $\det(M)\det(M^{-1}) = 1$ segue necessariamente $\det(M) = \pm 1$ (cioè $M \in \mathrm{GL}_n(\mathbb{Z})$).
+  4. Ne segue che $|\det(M)| = 1$, e dunque:
+     $$|\det(B)| = |\det(B')| \qquad \blacksquare$$
+
+
+### 7.5 Vettori corti nei reticoli
+
+I problemi computazionali fondamentali associati a un reticolo consistono nel trovare un vettore non nullo più corto nel reticolo e nel trovare un vettore nel reticolo che sia il più vicino a un dato vettore non appartenente al reticolo. In questa sezione discutiamo tali problemi, principalmente da una prospettiva teorica. La Sezione 7.13 è dedicata a un metodo pratico per trovare vettori corti e vicini in un reticolo.
+
+  
+
+#### 7.5.1 Il Problema del Vettore Più Corto e il Problema del Vettore Più Vicino
+
+Iniziamo con la descrizione di due problemi fondamentali sui reticoli:
+
+  
+
+- **Il Problema del Vettore Più Corto** ($\mathsf{SVP}$): trovare un vettore non nullo più corto in un reticolo $L$, ovvero trovare un vettore non nullo $\mathbf{v} \in L$ che minimizzi la norma euclidea $\Vert{}\mathbf{v}\Vert{}$.
+    
+- **Il Problema del Vettore Più Vicino** ($\mathsf{CVP}$): dato un vettore $\mathbf{w} \in \mathbb{R}^m$ che non appartiene a $L$, trovare un vettore $\mathbf{v} \in L$ che sia il più vicino a $\mathbf{w}$, ovvero trovare un vettore $\mathbf{v} \in L$ che minimizzi la norma euclidea $\Vert{}\mathbf{w} - \mathbf{v}\Vert{}$.
+    
+
+> _Osservazione 7.23._ Si noti che in un reticolo può esistere più di un vettore non nullo più corto. Ad esempio, in $\mathbb{Z}^2$, tutti e quattro i vettori $(0, \pm 1)$ e $(\pm 1, 0)$ sono soluzioni di $\mathsf{SVP}$. Questo è il motivo per cui $\mathsf{SVP}$ richiede «un» vettore più corto e non «il» vettore più corto. Un'osservazione analoga si applica a $\mathsf{CVP}$.
+> 
+>   
+
+Nelle Sezioni 7.1 e 7.2 abbiamo visto che una soluzione di $\mathsf{SVP}$ può essere utilizzata per violare diversi crittosistemi. Vedremo altri esempi più avanti in questo capitolo.
+
+  
+
+Sia $\mathsf{SVP}$ sia $\mathsf{CVP}$ sono problemi profondi, ed entrambi diventano computazionalmente difficili al crescere della dimensione $n$ del reticolo. D'altra parte, persino le soluzioni approssimate di $\mathsf{SVP}$ e $\mathsf{CVP}$ risultano avere sorprendentemente molte applicazioni in diversi campi della matematica pura e applicata. In piena generalità, è noto che $\mathsf{CVP}$ è $\mathcal{NP}$-hard e che $\mathsf{SVP}$ è $\mathcal{NP}$-hard sotto una certa «ipotesi di riduzione randomizzata».⁵
+
+  
+
+In pratica, $\mathsf{CVP}$ è considerato «un po' più difficile» di $\mathsf{SVP}$, poiché $\mathsf{CVP}$ può spesso essere ridotto a $\mathsf{SVP}$ in una dimensione leggermente più alta. Ad esempio, il problema $\mathsf{SVP}$ di dimensione $(n + 1)$ usato per risolvere il crittosistema _knapsack_ nella Sezione 7.2 può essere formulato in modo naturale come un problema $\mathsf{CVP}$ di dimensione $n$. Per una dimostrazione del fatto che $\mathsf{SVP}$ non è più difficile di $\mathsf{CVP}$ si veda [50], e per una trattazione approfondita della complessità di diversi tipi di problemi sui reticoli si veda [86].
+
+  
+
+> _Osservazione 7.24._ In piena generalità, sia $\mathsf{SVP}$ sia $\mathsf{CVP}$ sono considerati problemi estremamente difficili, ma in pratica è difficile raggiungere questa «piena generalità» idealizzata. Negli scenari del mondo reale, i crittosistemi basati su $\mathcal{NP}$-hard… _(il testo risulta tagliato al margine inferiore dell'immagine)_.
 ---
 
 ### 6.12.1 Riduzione Reticolare di Gauss in Dimensione 2 (Gaussian Lattice Reduction)
@@ -1830,3 +1900,4 @@ e dati i vincoli $f, g = \mathcal{O}(\sqrt{q})$, $(f, g)$ è con alta probabilit
 > - **Risultato:** L'algoritmo impiega soltanto **$11$ iterazioni** per trovare la base corta:
 >   $$(-231231, \; -195698) \qquad \text{e} \qquad (-368222, \; 217835)$$
 >   A meno di un irrilevante cambio di segno, il primo vettore restituisce immediatamente la chiave privata di Alice: **$f = 231231$** e **$g = 195698$**.
+
