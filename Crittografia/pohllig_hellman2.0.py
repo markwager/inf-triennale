@@ -7,34 +7,21 @@ import random
 # 1. PRIMALITÀ, FATTORIZZAZIONE E ORDINI IN Z_p^*
 # ==============================================================================
 
-def is_prime(n: int, k: int = 20) -> bool:
-    """Test di primalità probabilistico di Miller-Rabin standard (k round casuali)."""
+def is_prime(n: int) -> bool:
+    """Test di primalità deterministico per divisioni successive fino a sqrt(n)."""
     if n < 2:
         return False
-    if n in (2, 3):
+    if n == 2:
         return True
     if n % 2 == 0:
         return False
 
-    # Scrive n - 1 = 2^s * d con d dispari
-    d = n - 1
-    s = 0
-    while d % 2 == 0:
-        d //= 2
-        s += 1
-
-    # Esegue k test con basi casuali a in [2, n - 2]
-    for _ in range(k):
-        a = random.randint(2, n - 2)
-        x = pow(a, d, n)
-        if x == 1 or x == n - 1:
-            continue
-        for _ in range(s - 1):
-            x = pow(x, 2, n)
-            if x == n - 1:
-                break
-        else:
+    # Controlla solo i divisori dispari fino a sqrt(n)
+    d = 3
+    while d * d <= n:
+        if n % d == 0:
             return False
+        d += 2
 
     return True
 
