@@ -218,7 +218,7 @@ def poly_powmod(base: list[int], exp: int, mod_poly: list[int], p: int) -> list[
 
 
 def is_irreducible(f: list[int], p: int) -> bool:
-    """Test di irriducibilità di Rabin in Z_p[x]."""
+    """Test di irriducibilità per divisioni successive in Z_p[x] (Def. 7.2 Stinson / Teo. 1.69 L&N)."""
     f = poly_strip(f, p)
     k = len(f) - 1
     if k < 1:
@@ -226,29 +226,41 @@ def is_irreducible(f: list[int], p: int) -> bool:
     if k == 1:
         return True
 
-    x_poly = [0, 1]
-    h = x_poly[:]
-    prime_divs = list(factorize(k).keys())
-    check_steps = {k // q for q in prime_divs}
+    # 1. Cerca divisori di grado 1: controlla se f(x) ha radici in Z_p
+    if f[0] == 0:
+        return False
+    for a in range(1, p):
+        # Valuta f(a) mod p con lo schema di Horner
+        val = 0
+        for c in reversed(f):
+            val = (val * a + c) % p
+        if val == 0:
+            return False
 
-    for step in range(1, k + 1):
-        h = poly_powmod(h, p, f, p)
-        if step in check_steps:
-            g = poly_gcd(poly_sub(h, x_poly, p), f, p)
-            if g != [1]:
-                return False
+    # Per gradi 2 e 3 l'assenza di radici in Z_p basta e avanza (Teorema 1.69 L&N)
+    if k <= 3:
+        return True
 
-    return h == x_poly
+    # 2. Per gradi k >= 4: prova a dividere f(x) per tutti i polinomi monici di grado 2 <= d <= k // 2
+    for d in range(2, k // 2 + 1):
+        for c0 in range(1, p):  # termine noto != 0 (0 non è radice di f)
+            for mid in itertools.product(range(p), repeat=d - 1):
+                g = [c0] + list(mid) + [1]  # polinomio monico di grado d
+                if poly_mod(f, g, p) == []:  # resto zero => g(x) divide f(x)
+                    return False
+
+    return True
 
 
 def find_irreducible_poly(p: int, k: int) -> list[int]:
-    """Trova un polinomio monico irriducibile f(x) di grado k in Z_p[x]."""
+    """Trova un polinomio monico irriducibile f(x) di grado k in Z_p[x] senza test di Rabin."""
     if k < 1:
         raise ValueError("Il grado k deve essere >= 1.")
     if k == 1:
         return [0, 1]  # f(x) = x
 
     while True:
+        # Genera un polinomio monico casuale di grado k con termine noto != 0
         f = [random.randint(1, p - 1)] + [random.randint(0, p - 1) for _ in range(k - 1)] + [1]
         if is_irreducible(f, p):
             return f

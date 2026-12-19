@@ -709,7 +709,7 @@ L'obiettivo della prima fase è calcolare le $B$ incognite $\log_\alpha p_1, \lo
 
 $$\alpha^{x_j} \equiv p_1^{a_{1j}} p_2^{a_{2j}} \dots p_B^{a_{Bj}} \pmod p \qquad (\text{per } 1 \le j \le C)$$
 
-- **Come si generano queste $C$ relazioni?** Si procede per tentativi casuali: si estrae un esponente casuale $x \in \mathbb{Z}_{p-1}$, si calcola l'intero $z = \alpha^x \bmod p$ (con $1 \le z \le p - 1$) e si tenta di fattorizzare $z$ sui numeri primi della _factor base_ $\mathcal{B}$ (ad esempio tramite divisioni successive, _trial division_).
+- **Come si generano queste $C$ relazioni?** Si procede per tentativi casuali: si estrae un esponente casuale $x \in \mathbb{Z}_{p-1}$, si calcola l'intero $z = \alpha^x \bmod p$ (con $1 \le z \le p - 1$) e si tenta di fattorizzare $z$ sui numeri primi della _factor base_ $\mathcal{B}$.
     
       
     - Se $z$ contiene fattori primi che **non** appartengono a $\mathcal{B}$, l'esponente $x$ viene scartato e se ne prova un altro.
@@ -1025,63 +1025,86 @@ Il *Crittosistema di ElGamal* può essere implementato in qualsiasi gruppo in cu
   $$O\left(e^{(1.405 + o(1))n^{1/3}(\ln n)^{2/3}}\right)$$
   mentre il tempo per determinare un singolo logaritmo discreto è:
   $$O\left(e^{(1.098 + o(1))n^{1/3}(\ln n)^{2/3}}\right)$$
-- **Evoluzione Storica e Record Computazionali:** Questo metodo fu impiegato con successo da Thomé nel 2001 per calcolare logaritmi discreti in $\mathbb{F}_{2^{607}}^*$; per valori di $n > 1024$ il problema era considerato infattibile (purché $2^n - 1$ avesse almeno un fattore primo grande per sventare un attacco di Pohlig-Hellman). Nel 2013 Joux introdusse una nuova variante dell'`INDEX CALCULUS ALGORITHM` particolarmente efficace per valori compositi di $n$, perfezionata poi nel 2014 da Robert Granger, Thorsten Kleinjung e Jens Zumbrägel per risolvere il logaritmo discreto fino a $\mathbb{F}_{2^{9234}}^*$.
-
 ---
 
 ### 7.4.1 L'Index Calculus di Joux per Campi di Caratteristica Piccola (Joux's Index Calculus for Small Characteristic Fields)
 
-#### L'idea di base: Rappresentazione come Estensione e *Factor Base*
+> [!note] Perché il metodo di Joux è rivoluzionario rispetto all'Index Calculus classico
+> - **Index Calculus classico (ricerca casuale):** si scelgono esponenti a caso, si calcola la potenza corrispondente e si *spera* che il risultato si fattorizzi completamente su elementi piccoli della *factor base* (un processo lento, simile a tentare la fortuna finché non escono abbastanza relazioni "buone").
+> - **Approccio di Joux (costruzione sistematica):** invece di cercare relazioni a caso, Joux le **fabbrica su misura** a partire da una singola identità algebrica già fattorizzata e la "clona" ripetutamente tramite un cambio di variabili, abbattendo drasticamente il costo della Fase 1.
+ 
+#### 1. L'idea di base: Cambio di Rappresentazione e *Factor Base*
 
-L'approccio di Joux per risolvere il problema del **Logaritmo Discreto** in $(\mathbb{F}_{2^n}^*, \cdot)$ si basa sull'osservazione che, se $2^n = (q^2)^k$, allora $\mathbb{F}_{2^n}$ può essere visto come un'**estensione di grado $k$ di $\mathbb{F}_{q^2}$**.
+Vogliamo risolvere il problema del **Logaritmo Discreto** nel gruppo moltiplicativo $(\mathbb{F}_{2^n}^*, \cdot)$.
 
-- **Scelta dei parametri $q$ e $k$:** Affinché l'algoritmo sia efficace, si richiede che $k$ sia approssimativamente della stessa dimensione di $q$; se $n$ non possiede un fattore $k$ adeguato, può essere necessario lavorare in una piccola estensione di $\mathbb{F}_{2^n}$ il cui grado si fattorizzi nel modo desiderato.
-- **Scelta della *Factor Base*:** Gli elementi di $\mathbb{F}_{2^n} = \mathbb{F}_{(q^2)^k}$ vengono rappresentati come polinomi su $\mathbb{F}_{q^2}$, e Joux assume come *factor base* l'insieme di **tutti i polinomi su $\mathbb{F}_{q^2}$ aventi grado al più $2$**.
+- **Riscrittura del campo come estensione di $\mathbb{F}_{q^2}$:** Scegliamo due parametri $q$ (una potenza di $2$) e $k$ tali che:
+  $$2^n = (q^2)^k$$
+  Poiché due campi finiti con lo stesso numero di elementi sono isomorfi (**Teorema 2.5**, Appendice A.4), $\mathbb{F}_{2^n}$ coincide esattamente con $\mathbb{F}_{(q^2)^k}$, ovvero può essere visto come un'**estensione di grado $k$ del sottocampo $\mathbb{F}_{q^2}$**:
+  $$\mathbb{F}_2 \;\subset\; \mathbb{F}_q \;\subset\; \mathbb{F}_{q^2} \;\subset\; \mathbb{F}_{(q^2)^k} = \mathbb{F}_{2^n}$$
+  *(In pratica, anziché vedere gli elementi come polinomi lunghi di grado $< n$ su $\mathbb{F}_2$, li rappresentiamo come polinomi più corti di grado $< k$ a coefficienti nel sottocampo $\mathbb{F}_{q^2}$.)*
+- **Scelta dei parametri $q$ e $k$:** Affinché l'algoritmo sia efficiente, si richiede che $k$ sia approssimativamente della stessa dimensione di $q$. Se $n$ non possiede un fattore $k$ adeguato, ci si sposta in una piccola estensione di $\mathbb{F}_{2^n}$ il cui grado si fattorizzi nel modo desiderato.
+- **Scelta della *Factor Base*:** Joux assume come *factor base* l'insieme di **tutti i polinomi su $\mathbb{F}_{q^2}$ aventi grado al più $2$** (cioè tutti i polinomi lineari e quadratici a coefficienti in $\mathbb{F}_{q^2}$).
 
-#### 1. Costruzione Sistematica delle Relazioni
+#### 2. Costruzione della Prima Relazione "Gratis"
 
-Ciò che distingue l'algoritmo di Joux dal tradizionale `INDEX CALCULUS ALGORITHM` è il procedimento con cui si ricavano relazioni tra gli elementi della *factor base*: anziché estrarre polinomi casuali sperando che si fattorizzino in fattori piccoli, Joux propone un metodo algebrico esplicito.
+Il punto di partenza consiste nel procurarsi una prima identità già completamente fattorizzata su elementi della *factor base*, senza alcun tentativo casuale:
 
-- **La relazione fondamentale da $x^q - x$:** Gli elementi di $\mathbb{F}_q^*$ formano un sottogruppo di $\mathbb{F}_{q^2}^*$ di ordine $q - 1$ rispetto alla moltiplicazione; pertanto ogni $\alpha \in \mathbb{F}_q^*$ soddisfa $\alpha^{q-1} = 1$, ovvero $\alpha^q = \alpha$. I $q$ elementi di $\mathbb{F}_q$ sono quindi tutte radici del polinomio $x^q - x \in \mathbb{F}_{q^2}[x]$, che si fattorizza (cfr. **Lemma 2.4** nell'**Appendice A.4**) come prodotto di fattori lineari appartenenti alla *factor base*:
-  $$x^q - x = \prod_{\alpha \in \mathbb{F}_q} (x - \alpha) \qquad (7.6)$$
-- **Riduzione di grado tramite il polinomio irriducibile $I$:** Per utilizzare la (7.6) come relazione tra elementi della *factor base*, occorre che $x^q - x$ assuma un grado opportunamente basso quando viene rappresentato in $\mathbb{F}_{(q^2)^k} = \mathbb{F}_{q^2}[x]/(I)$. Se si individua un polinomio irriducibile $I \in \mathbb{F}_{q^2}[x]$ che divide $h_1 x^q - h_0$ per opportuni polinomi $h_0, h_1 \in \mathbb{F}_{q^2}[x]$ di grado piccolo, allora in $\mathbb{F}_{q^2}[x]/(I)$ vale $x^q = h_0/h_1$, rendendo $x^q - x$ un elemento della *factor base*. (Joux fornisce argomentazioni euristiche a supporto dell'esistenza generale di tali polinomi $I$.)
+1. **Identità fondamentale sul sottocampo $\mathbb{F}_q$:** Gli elementi di $\mathbb{F}_q^*$ formano un sottogruppo di $\mathbb{F}_{q^2}^*$ di ordine $q - 1$, quindi ogni $\alpha \in \mathbb{F}_q^*$ soddisfa $\alpha^{q-1} = 1$, ossia $\alpha^q = \alpha$ (valida banalmente anche per $\alpha = 0$). Tutti i $q$ elementi di $\mathbb{F}_q$ sono perciò radici del polinomio $x^q - x \in \mathbb{F}_{q^2}[x]$, che si scompone in fattori di grado $1$ (cfr. **Lemma 2.4**, Appendice A.4):
+   $$x^q - x = \prod_{\alpha \in \mathbb{F}_q} (x - \alpha) \qquad (7.6)$$
+   Il membro destro è **già un prodotto di polinomi lineari**, quindi è formato interamente da elementi della *factor base*.
+2. **Schiacciamento del grado di $x^q - x$ tramite il polinomio irriducibile $I(x)$:** Il membro sinistro $x^q - x$, preso così com'è, avrebbe grado $q$ (troppo alto). Per renderlo anch'esso un elemento della *factor base*, Joux sceglie in modo mirato il polinomio irriducibile $I(x) \in \mathbb{F}_{q^2}[x]$ di grado $k$ usato per costruire il campo $\mathbb{F}_{(q^2)^k} = \mathbb{F}_{q^2}[x]/(I(x))$: se $I(x)$ divide $h_1(x)x^q - h_0(x)$ per opportuni polinomi $h_0, h_1 \in \mathbb{F}_{q^2}[x]$ di grado piccolo, allora nel campo quoziente modulo $I(x)$ vale:
+   $$x^q = \frac{h_0(x)}{h_1(x)}$$
+   In questo modo $x^q - x$ si riduce a un'espressione di grado molto basso appartenente alla *factor base*, e la **(7.6)** diventa una relazione valida in cui **entrambi i membri** sono espressi sulla *factor base*. *(Joux fornisce argomentazioni euristiche a supporto del fatto che tali polinomi irriducibili $I(x)$ esistano in generale.)*
 
-#### 2. Generazione di Nuove Relazioni tramite Trasformazioni Omografiche
+#### 3. Generazione Sistematica di Nuove Relazioni (Trasformazioni Omografiche)
 
-A partire dalla singola relazione (7.6), è possibile generare sistematicamente molte altre relazioni tramite un cambio di variabili proiettivo:
+Una sola equazione non basta per risolvere il sistema lineare: ne servono tante quante gli elementi della *factor base*. Joux trasforma la **(7.6)** in una "fabbrica di relazioni" applicando ripetutamente un cambio di variabili proiettivo:
 
-1. **Sostituzione proiettiva:** Si scelgono quattro elementi $a, b, c, d \in \mathbb{F}_{q^2}$ tali che $ad - bc \neq 0$ e si sostituisce $x$ con $(ax + b)/(cx + d)$ in entrambi i membri della (7.6).
-2. **Eliminazione dei denominatori:** Moltiplicando entrambi i membri dell'espressione risultante per $(cx + d)^{q+1}$, si ottiene una nuova identità polinomiale che fornisce una relazione tra elementi lineari della *factor base*.
-3. **Iterazione e relazioni quadratiche:** Sebbene per alcune scelte (ad esempio quando $a, b, c, d \in \mathbb{F}_q$) l'espressione risultante non differisca da quella di partenza, ripetendo il procedimento per un numero sufficiente di quadruple $(a, b, c, d) \in \mathbb{F}_{q^2}^4$ si ottiene il numero desiderato di relazioni; una trasformazione leggermente diversa consente in modo analogo di ricavare relazioni per gli elementi quadratici della *factor base*.
+1. **Scelta dei coefficienti e sostituzione:** Si scelgono quattro elementi $a, b, c, d \in \mathbb{F}_{q^2}$ tali che $ad - bc \neq 0$ e si sostituisce $x$ con la frazione lineare $\dfrac{ax + b}{cx + d}$ in entrambi i membri della **(7.6)**.
+2. **Eliminazione dei denominatori:** Moltiplicando entrambi i membri dell'espressione risultante per $(cx + d)^{q+1}$, si eliminano tutte le frazioni e si ottiene una nuova identità polinomiale tra elementi lineari della *factor base*.
+3. **Iterazione e relazioni quadratiche:** Per alcune scelte particolari (ad esempio quando $a, b, c, d \in \mathbb{F}_q$) si riottiene l'equazione di partenza, ma variando le quadruple $(a, b, c, d) \in \mathbb{F}_{q^2}^4$ si accumula rapidamente tutto il numero di relazioni indipendenti necessario. Con una trasformazione analoga si ottengono poi anche le relazioni per gli elementi di grado $2$ della *factor base*.
 
-#### 3. Algebra Lineare, Fase di Discesa e Complessità Quasi-Polinomiale
+#### 4. Schema Procedurale, Fase di Discesa e Complessità
 
-- **Fase 1 – Precalcolo sulla *Factor Base*:** Raccolto un numero sufficiente di relazioni, si determinano i logaritmi discreti di tutti gli elementi della *factor base* tramite l'algebra lineare, esattamente come nell'approccio tradizionale. A differenza del metodo classico, tuttavia, la generazione delle relazioni e il calcolo dei logaritmi della *factor base* possono essere eseguiti (sotto determinate ipotesi euristiche) in **tempo polinomiale randomizzato**.
-- **Fase 2 – Fase di discesa (*Descent Phase*):** La parte computazionalmente più onerosa consiste nell'utilizzare i logaritmi appena trovati per calcolare il logaritmo discreto di un elemento arbitrario del campo tramite una *fase di discesa*, esprimendo l'elemento bersaglio in termini di polinomi di grado via via inferiore fino a ricondursi agli elementi della *factor base*.
-- **Complessità Computazionale:** Grazie all'approccio alla fase di discesa descritto da Barbulescu, Gaudry, Joux e Thomé, la complessità complessiva per il calcolo dei logaritmi discreti in $\mathbb{F}_{2^n}^*$ è:
+> [!abstract] Schema Procedurale: `JOUX'S INDEX CALCULUS` in $\mathbb{F}_{2^n}^*$
+> 1. **Rappresentazione e *Factor Base*:** Si scrive $2^n = (q^2)^k$ (con $k \approx q$), si rappresenta $\mathbb{F}_{2^n} = \mathbb{F}_{q^2}[x]/(I(x))$ scegliendo $I(x)$ in modo che $x^q = h_0/h_1$ abbia grado basso, e si fissano come *factor base* tutti i polinomi su $\mathbb{F}_{q^2}$ di grado $\le 2$.
+> 2. **Fase 1 – Precalcolo sulla *Factor Base* (Algebra Lineare):**
+>    - A partire dalla relazione **(7.6)** si generano sistematicamente numerose relazioni tramite sostituzioni $x \mapsto (ax + b)/(cx + d)$ con $a, b, c, d \in \mathbb{F}_{q^2}$ ($ad - bc \neq 0$).
+>    - Passando ai logaritmi discreti si risolve il sistema lineare risultante, ricavando i logaritmi di tutti gli elementi della *factor base*.
+>    - Sotto opportune ipotesi euristiche, l'intera Fase 1 si esegue in **tempo polinomiale randomizzato**.
+> 3. **Fase 2 – Calcolo del Logaritmo Specifico (*Descent Phase* / Fase di Discesa):**
+>    - Un generico elemento bersaglio $\beta \in \mathbb{F}_{2^n}^*$ è rappresentato da un polinomio di grado alto (fino a $k - 1$), quindi non sta nella *factor base*.
+>    - La **fase di discesa** riscrive ricorsivamente $\beta$ come prodotto di polinomi di grado strettamente inferiore, scendendo gradino dopo gradino finché ogni fattore non ha grado $\le 2$ (di cui il logaritmo è già noto dalla Fase 1).
+
+- **Complessità Computazionale (Tempo Quasi-Polinomiale):** La fase di discesa costituisce la parte computazionalmente più onerosa dell'algoritmo. Grazie all'approccio descritto da Barbulescu, Gaudry, Joux e Thomé, la complessità complessiva per calcolare logaritmi discreti in $\mathbb{F}_{2^n}^*$ scende a:
   $$2^{O((\log n)^2)}$$
-  nota come **complessità quasi-polinomiale** (*quasi-polynomial time*).
+  nota come **complessità quasi-polinomiale** (*quasi-polynomial time*), molto più veloce del tempo sub-esponenziale dell'Index Calculus classico e tale da rendere insicuri in pratica i campi finiti di caratteristica piccola.
 
-> [!example] Example 7.8 (Generazione di Relazioni nell'Algoritmo di Joux su $\mathbb{F}_{2^{12}}$)
-> Consideriamo il campo $\mathbb{F}_{2^{12}}$ e osserviamo che $2^{12} = (4^2)^3$: poniamo quindi $q = 4$ e $k = 3$. Sia $w$ un elemento primitivo di $\mathbb{F}_{16}$, così che il sottocampo $\mathbb{F}_4 \subseteq \mathbb{F}_{16}$ sia formato dagli elementi $\{0, 1, w^5, w^{10}\}$.
+> [!example] Example 7.8 (Costruzione e "Clonazione" di Relazioni nell'Algoritmo di Joux su $\mathbb{F}_{2^{12}}$)
+> Consideriamo il campo $\mathbb{F}_{2^{12}}$ ($4096$ elementi) e osserviamo che $2^{12} = (4^2)^3 = 16^3$: scegliamo quindi $q = 4$ e $k = 3$. Sia $w$ un elemento primitivo del sottocampo $\mathbb{F}_{16}$ (di ordine $15$): allora il sottocampo ancora più piccolo $\mathbb{F}_4 \subseteq \mathbb{F}_{16}$ è formato esattamente dai $4$ elementi $\{0, 1, w^5, w^{10}\}$.
 >
-> - **Costruzione del campo e relazione base:** Il polinomio $x^3 - w$ è irriducibile su $\mathbb{F}_{16}$, pertanto $\mathbb{F}_{2^{12}} = \mathbb{F}_{16}[x]/(x^3 - w)$, dove vale $x^3 = w$ e dunque $x^4 = wx$ (cioè $x^4 - wx = 0$). Applicando la (7.6) ricaviamo la relazione iniziale:
+> - **Passo 1 – Rappresentazione furba del campo:** Scegliamo il polinomio irriducibile $I(x) = x^3 - w \in \mathbb{F}_{16}[x]$, ottenendo:
+>   $$\mathbb{F}_{2^{12}} = \mathbb{F}_{16}[x]/(x^3 - w)$$
+>   In questo campo quoziente vale la regola di riduzione $x^3 = w$. Moltiplicando entrambi i lati per $x$, la potenza $x^4$ si schiaccia subito a grado $1$:
+>   $$x^4 = wx \qquad (\text{ovvero } x^4 - wx = 0)$$
+> - **Passo 2 – Prima relazione gratis dalla (7.6):** Scriviamo l'identità $x^4 - x = \prod_{\alpha \in \mathbb{F}_4}(x - \alpha)$ e sostituiamo $x^4 = wx$:
 >   $$\begin{aligned}
 >   x(x - 1)(x - w^5)(x - w^{10}) &= x^4 - x \\
->   &= (w - 1)x \qquad (7.7)
+>   &= wx - x = (w - 1)x \qquad (7.7)
 >   \end{aligned}$$
-> - **Derivazione di una nuova relazione:** Scegliamo $a = 0, \; b = 1, \; c = w, \; d = 0 \in \mathbb{F}_{16}$ e sostituiamo $x$ con $1/(wx)$ nella (7.7):
+>   Abbiamo ottenuto la prima relazione interamente composta da polinomi lineari della *factor base* (passando ai logaritmi fornisce subito la prima equazione lineare del sistema).
+> - **Passo 3 – Generazione di una nuova relazione tramite sostituzione:** Scegliamo $a = 0, \; b = 1, \; c = w, \; d = 0 \in \mathbb{F}_{16}$ (con $ad - bc = -w \neq 0$), che corrisponde al cambio di variabili $x \mapsto \dfrac{1}{wx}$. Sostituendo nella **(7.7)** si ottiene:
 >   $$\left(\frac{1}{wx}\right)\left(\frac{1 - wx}{wx}\right)\left(\frac{1 - w^6 x}{wx}\right)\left(\frac{1 - w^{11} x}{wx}\right) = \frac{w - 1}{wx}$$
->   Moltiplicando entrambi i membri per $(wx)^4$ e sostituendo $x^3 = w$, otteniamo:
+>   Moltiplicando entrambi i membri per $(wx)^4$ per eliminare i denominatori e usando di nuovo $x^3 = w$, ricaviamo:
 >   $$\begin{aligned}
 >   (1 - wx)(1 - w^6 x)(1 - w^{11} x) &= (w - 1)w^3 x^3 \\
 >   &= (w - 1)w^4 \\
 >   &= w^5 - w^4
 >   \end{aligned}$$
->   che costituisce una nuova relazione lineare tra elementi della *factor base*.
+>   Ecco fabbricata una seconda relazione indipendente tra polinomi lineari della *factor base*, che (passando ai logaritmi) aggiunge una nuova equazione lineare al sistema:
+>   $$\log(1 - wx) + \log(1 - w^6 x) + \log(1 - w^{11} x) \equiv \log(w^5 - w^4)$$
 >
 > *(Nota: nell'Esempio 7.8 lo Stinson stampa per refuso $c = wx$ anziché $c = w \in \mathbb{F}_{16}$; sostituendo $a = 0, b = 1, c = w, d = 0$ in $(ax + b)/(cx + d)$ si ottiene infatti proprio $1/(wx)$.)*
-
 ---
 
 ## Parte IV: Curve Ellittiche (Elliptic Curves)
