@@ -85,7 +85,7 @@ def element_order(alpha: int, p: int, p_minus_1_factors: dict[int, int] | None =
     return n
 
 
-def is_primitive_element(
+def is_primitive_element( #controlla per ogni q fattore primo di p-1
     alpha: int, p: int, p_minus_1_factors: dict[int, int] | None = None
 ) -> bool:
     if alpha % p == 0:
@@ -115,20 +115,20 @@ def find_primitive_element(p: int, randomize: bool = False) -> int:
 # 2. ARITMETICA POLINOMIALE IN Z_p[x] E COSTRUZIONE DI F = Z_p[x] / (f(x))
 # ==============================================================================
 
-def poly_strip(poly: list[int], p: int) -> list[int]:
+def poly_strip(poly: list[int], p: int) -> list[int]: #normalizza un polinomio riducendo i coefficienti mod p
     res = [c % p for c in poly]
     while res and res[-1] == 0:
         res.pop()
     return res
 
 
-def poly_sub(a: list[int], b: list[int], p: int) -> list[int]:
+def poly_sub(a: list[int], b: list[int], p: int) -> list[int]: #calcola la differenza
     m = max(len(a), len(b))
     res = [((a[i] if i < len(a) else 0) - (b[i] if i < len(b) else 0)) % p for i in range(m)]
     return poly_strip(res, p)
 
 
-def poly_mul(a: list[int], b: list[int], p: int) -> list[int]:
+def poly_mul(a: list[int], b: list[int], p: int) -> list[int]: #calcola moltiplicazione tra due polinomi
     if not a or not b:
         return []
     res = [0] * (len(a) + len(b) - 1)
@@ -159,7 +159,7 @@ def poly_divmod(a: list[int], b: list[int], p: int) -> tuple[list[int], list[int
     return poly_strip(q, p), a
 
 
-def poly_mod(a: list[int], b: list[int], p: int) -> list[int]:
+def poly_mod(a: list[int], b: list[int], p: int) -> list[int]: #restituisce il resto
     return poly_divmod(a, b, p)[1]
 
 
@@ -196,9 +196,9 @@ def poly_powmod(base: list[int], exp: int, mod_poly: list[int], p: int) -> list[
 
     z = [1]  # 1. z <- 1
     for i in range(l - 1, -1, -1):  # 2. for i <- l - 1 down to 0
-        z = poly_mod(poly_mul(z, z, p), mod_poly, p)  # z <- z^2 mod mod_poly(x)
+        z = poly_mod(poly_mul(z, z, p), mod_poly, p)  # z <- z^2 mod mod_poly(x), fase square
         c_i = (c >> i) & 1
-        if c_i == 1:  # if c_i = 1 then z <- (z * x) mod mod_poly(x)
+        if c_i == 1:  # if c_i = 1 then z <- (z * x) mod mod_poly(x), fase multiply
             z = poly_mod(poly_mul(z, x, p), mod_poly, p)
 
     return z  # 3. return (z)
@@ -402,7 +402,7 @@ def chinese_remainder_theorem(
     return a
 
 
-def find_digit(p: int, q: int, gamma: int, delta: int) -> int:
+def find_digit(p: int, q: int, gamma: int, delta: int) -> int: #risolve i sottoproblemi gamma
     curr = 1
     for i in range(q):
         if curr == delta:
@@ -413,7 +413,7 @@ def find_digit(p: int, q: int, gamma: int, delta: int) -> int:
     )
 
 
-def pohlig_hellman_prime_power(
+def pohlig_hellman_prime_power( #calcola i resti residui
     p: int, n: int, alpha: int, beta: int, q: int, c: int
 ) -> list[int]:
     gamma = pow(alpha, n // q, p)
@@ -430,7 +430,7 @@ def pohlig_hellman_prime_power(
     return digits
 
 
-def pohlig_hellman(
+def pohlig_hellman( 
     p: int, alpha: int, beta: int, n: int | None = None, verbose: bool = False
 ) -> int:
     """Algoritmo completo di Pohlig-Hellman in Z_p^* (p primo) con ricerca diretta O(cq)."""
