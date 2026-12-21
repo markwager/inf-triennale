@@ -52,9 +52,6 @@ def random_prime_in_range(lower: int, upper: int) -> int:
         f"Nessun numero primo trovato in [{lower}, {upper}] dopo {max_attempts} tentativi."
     )
 
-    #per intervalli piccoli, si esegue algoritmo Miller-Rabin
-    #per intervalli grandi, c'è una scrematura iniziale dei numeri pari per non sovraccaricare Miller-Rabin
-
 
 def factorize(n: int) -> dict[int, int]:
     """Scompone l'ordine n = prod(p_i^{c_i}) nei suoi fattori primi. metto pi in k e c_i in valore"""
@@ -814,7 +811,7 @@ def main() -> None:
     while True:
         print("\nMenu principale:")
         print("  1) Costruisci campi finiti F = Z_p[x]/(f(x)), estrai F^* e applica Pohlig-Hellman")
-        print("  2) Esegui gli esempi del Capitolo 7 (Es. 7.5)")
+        print("  2) Risolvi ex 7.5")
         print("  0) Esci")
         op = input("Scelta: ").strip()
 
