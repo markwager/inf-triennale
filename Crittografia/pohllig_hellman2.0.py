@@ -81,7 +81,7 @@ def element_order(alpha: int, p: int, p_minus_1_factors: dict[int, int] | None =
     factors = p_minus_1_factors if p_minus_1_factors is not None else factorize(n)
     for q in factors:
         while n % q == 0 and pow(alpha, n // q, p) == 1:
-            n //= q
+            n //= q #divide n per q primo finchè non ne trova uno che minimizza n
     return n
 
 
