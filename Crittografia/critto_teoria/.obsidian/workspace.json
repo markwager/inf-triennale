@@ -13,12 +13,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Cap7.md",
+                "file": "Cap5.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Cap7"
+              "title": "Cap5"
             }
           }
         ]
@@ -83,7 +86,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 200,
+    "collapsed": true
   },
   "right": {
     "id": "7ff625c4cf5bbafe",
@@ -190,8 +194,10 @@
   },
   "active": "abcc90c66a31f577",
   "lastOpenFiles": [
-    "Gruppi, anelli e campi.md",
     "Cap7.md",
+    "Cap1+cap2+cap3.md",
+    "Cap5.md",
+    "Gruppi, anelli e campi.md",
     "Cap8.md",
     "Pasted image 20261211162614.png",
     "Pasted image 20261211152849.png",
@@ -203,11 +209,9 @@
     "Introduction to Finite Fields and their Applications (H. Lidl, H. Niederreiter) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "(Undergraduate texts in mathematics) Jeffrey Hoffstein, Jill Pipher, J.H. Silverman - An introduction to mathematical cryptography-Springer (2008).pdf",
     "Cap6.md",
-    "Cap1+cap2+cap3.md",
     "Pasted image 20261129162802.png",
     "Ex cap2.md",
     "Ex cap3+cap4.md",
-    "Cap5.md",
     "Cap4.md",
     "Senza nome.canvas",
     "Senza nome.base",
