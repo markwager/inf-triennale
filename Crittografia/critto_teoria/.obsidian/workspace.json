@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "4bead4ba33984ab9",
+        "id": "d54952b2c0d77d39",
         "type": "tabs",
         "children": [
           {
-            "id": "abcc90c66a31f577",
+            "id": "bbbd293a8f60fd05",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Cap5.md",
+                "file": "Cap7.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Cap5"
+              "title": "Cap7"
             }
           }
         ]
@@ -192,11 +192,15 @@
       "bases:Crea nuova Base": false
     }
   },
-  "active": "abcc90c66a31f577",
+  "active": "bbbd293a8f60fd05",
   "lastOpenFiles": [
-    "Cap7.md",
-    "Cap1+cap2+cap3.md",
+    "Cap6.md",
     "Cap5.md",
+    "Cap1+cap2+cap3.md",
+    "Pasted image 20261224100800.png",
+    "Cap4.md",
+    "Ex cap3+cap4.md",
+    "Cap7.md",
     "Gruppi, anelli e campi.md",
     "Cap8.md",
     "Pasted image 20261211162614.png",
@@ -208,11 +212,8 @@
     "Ex campi.md",
     "Introduction to Finite Fields and their Applications (H. Lidl, H. Niederreiter) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "(Undergraduate texts in mathematics) Jeffrey Hoffstein, Jill Pipher, J.H. Silverman - An introduction to mathematical cryptography-Springer (2008).pdf",
-    "Cap6.md",
     "Pasted image 20261129162802.png",
     "Ex cap2.md",
-    "Ex cap3+cap4.md",
-    "Cap4.md",
     "Senza nome.canvas",
     "Senza nome.base",
     "Stinson-Paterson_CryptographyTheoryAndPractice-CRC Press (2019).pdf",

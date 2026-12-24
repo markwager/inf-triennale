@@ -415,6 +415,8 @@ Stinson distingue due approcci generali per combinare cifratura e autenticazione
 1. **MAC-then-encrypt:** Si calcola prima un authentication tag (MAC) sul plaintext, e successivamente si cifrano insieme il plaintext e il tag. Un esempio di questo approccio è la modalità **CCM** (**Counter with Cipher Block Chaining-Message Authentication Code**), che combina la cifratura in **counter mode (CTR)** con l'autenticazione tramite **CBC-MAC**.
 2. **Encrypt-then-MAC:** Si cifra prima il plaintext ottenendo il ciphertext, e successivamente si calcola un authentication tag (MAC) **sul ciphertext**. Un esempio fondamentale di questo approccio è la modalità **GCM** (**Galois Counter Mode**).
 
+![[Pasted image 20261224100800.png]]
+
 #### Galois Counter Mode (GCM)
 
 Il **Galois Counter Mode (GCM)** utilizza un metodo di tipo **encrypt-then-MAC**: il plaintext viene prima cifrato usando **AES in counter mode**, e poi viene calcolato un **MAC** sul ciphertext risultante. Inoltre, GCM consente di autenticare anche ulteriori **authenticated data**.
