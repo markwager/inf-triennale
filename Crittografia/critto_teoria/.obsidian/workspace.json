@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Cap7.md",
+                "file": "ex cap7.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,24 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Cap7"
+              "title": "ex cap7"
+            }
+          },
+          {
+            "id": "ed479e4e9a6a95ab",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Gruppi, anelli e campi.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Gruppi, anelli e campi"
             }
           }
         ]
@@ -86,8 +103,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200,
-    "collapsed": true
+    "width": 200
   },
   "right": {
     "id": "7ff625c4cf5bbafe",
@@ -194,18 +210,18 @@
   },
   "active": "bbbd293a8f60fd05",
   "lastOpenFiles": [
+    "Cap7.md",
+    "ex cap7.md",
+    "Gruppi, anelli e campi.md",
     "Cap6.md",
     "Cap5.md",
     "Cap1+cap2+cap3.md",
     "Pasted image 20261224100800.png",
     "Cap4.md",
     "Ex cap3+cap4.md",
-    "Cap7.md",
-    "Gruppi, anelli e campi.md",
     "Cap8.md",
     "Pasted image 20261211162614.png",
     "Pasted image 20261211152849.png",
-    "ex cap7.md",
     "Elliptic Curves Number Theory And Cryptography 2n.pdf",
     "Pasted image 20261206100734.png",
     "Silverman-Arithmetic_of_EC.pdf",

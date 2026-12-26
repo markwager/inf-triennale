@@ -495,13 +495,8 @@ Notiamo che a destra dell'uguale compare sempre $\alpha^{a_j n/q} = \gamma^{a_j}
 #### Complessità Computazionale
 
 - **Approccio diretto ($O(cq)$):** In ciascuna delle $c$ iterazioni del ciclo `while`, trovare $i$ provando una ad una le potenze di $\gamma = \alpha^{n/q}$ richiede al massimo $q$ tentativi, portando a un tempo $O(cq)$.
-    
-      
-    
-- **Ottimizzazione con Shanks ($O(c\sqrt{q})$):** Osserviamo che trovare $i \in \{0, \dots, q-1\}$ tale che $\delta = (\alpha^{n/q})^i$ equivale esattamente a risolvere un mini-logaritmo discreto $i = \log_{\alpha^{n/q}} \delta$ nel sottogruppo generato da $\gamma = \alpha^{n/q}$, che ha ordine $q$. Usando un algoritmo da $O(\sqrt{q})$ (come lo `SHANKS' ALGORITHM` o Pollard Rho) invece della ricerca lineare, la complessità di `POHLIG-HELLMAN` scende a **$O(c\sqrt{q})$**.
-    
-      
-    
+
+
 
 ### 7.2.2 The Pollard Rho Discrete Logarithm Algorithm (L'Algoritmo Rho di Pollard)
 
@@ -517,7 +512,7 @@ L'algoritmo Rho di Pollard genera una sequenza di elementi $x_0, x_1, x_2, \dots
 
 $$x_i = \alpha^{a_i} \beta^{b_i}$$
 
-Poiché il gruppo $\langle \alpha \rangle$ è finito (ha $n$ elementi), la sequenza dei valori $x_i$ dovrà prima o poi ripetersi, creando una **collisione** $x_i = x_j$ (con $i < j$) che disegna un percorso a forma della lettera greca $\rho$ (_rho_). Quando troviamo due combinazioni diverse che producono lo stesso elemento $\alpha^{a_i} \beta^{b_i} = \alpha^{a_j} \beta^{b_j}$, possiamo ricavare l'incognita $c = \log_\alpha \beta$ risolvendo una semplice equazione lineare modulo $n$.
+Poiché il gruppo $\langle \alpha \rangle$ è finito (ha $n$ elementi), la sequenza dei valori $x_i$ dovrà prima o poi ripetersi, creando una **collisione** $x_i = x_j$ (con $i < j$) che disegna un percorso a forma della lettera greca $\rho$ (_rho_). Quando troviamo due combinazioni diverse che producono lo stesso elemento $\alpha^{a_i} \beta^{b_i} = \alpha^{a_j} \beta^{b_j}$, possiamo ricavare l'incognita $c = \log_\alpha \beta$ risolvendo un'equazione lineare modulo $n$.
 
   
 
