@@ -2,7 +2,7 @@
 
 ### 8.1 Introduction (Introduzione)
 
-Una firma manoscritta convenzionale apposta su un documento serve a identificare la persona che ne è responsabile.  Uno **signature scheme** è un metodo crittografico per firmare un messaggio in forma elettronica, consentendo così di trasmettere il messaggio firmato su una rete di computer.
+Una firma convenzionale apposta su un documento serve a identificare la persona che ne è responsabile.  Un **signature scheme** è un metodo crittografico per firmare un messaggio in forma elettronica, consentendo così di trasmettere il messaggio firmato su una rete di computer.
 
   
 
@@ -61,7 +61,8 @@ Uno schema di firma si compone di due operazioni principali:
       
     
 
-> [!abstract] Definition 8.1: Signature Scheme (Schema di Firma) Un **signature scheme** è una quintupla $(\mathcal{P}, \mathcal{A}, \mathcal{K}, \mathcal{S}, \mathcal{V})$, in cui sono soddisfatte le seguenti condizioni:
+> [!abstract] Definition 8.1: Signature Scheme (Schema di Firma)
+>  Un **signature scheme** è una quintupla $(\mathcal{P}, \mathcal{A}, \mathcal{K}, \mathcal{S}, \mathcal{V})$, in cui sono soddisfatte le seguenti condizioni:
 > 
 >   
 > 
@@ -140,7 +141,7 @@ $$\mathbf{ver}_K(x, (\gamma, \delta)) = \text{true} \iff \beta^\gamma \gamma^\de
 
 
 Lo Schema di Firma di ElGamal è randomizzato (si ricordi che anche il Crittosistema a Chiave Pubblica di ElGamal è randomizzato). Ciò significa che esistono molte firme valide per ogni dato messaggio, e l'algoritmo di verifica deve essere in grado di accettare come autentica ciascuna di queste firme valide.
-Iniziamo con delle osservazioni. Una firma di ElGamal è composta da due componenti $\gamma$ e $\delta$.  $\gamma$ si ottiene elevando $\alpha$ a una potenza casuale modulo $p$; essa non dipende dal messaggio $x$ che viene firmato. La seconda componente, $\delta$, dipende invece sia dal messaggio $x$ sia dalla chiave privata $a$. La verifica della firma si effettua controllando che una determinata congruenza valga modulo $p$; ovviamente, tale congruenza non coinvolge la chiave privata.
+Una firma di ElGamal è composta da due componenti $\gamma$ e $\delta$.  $\gamma$ si ottiene elevando $\alpha$ a una potenza casuale modulo $p$; essa non dipende dal messaggio $x$ che viene firmato. La seconda componente, $\delta$, dipende invece sia dal messaggio $x$ sia dalla chiave privata $a$. La verifica della firma si effettua controllando che una determinata congruenza valga modulo $p$; ovviamente, tale congruenza non coinvolge la chiave privata.
 
 Mostriamo ora che, se la firma è stata costruita correttamente, la verifica avrà successo. Ciò segue facilmente dalle seguenti congruenze:
 

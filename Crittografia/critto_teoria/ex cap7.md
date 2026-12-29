@@ -1,4 +1,4 @@
-# Soluzione Dettagliata degli Esercizi 7.4 e 7.5 (Capitolo 7)
+
 
 ## Esercizio 7.4
 
@@ -268,167 +268,120 @@ if __name__ == "__main__":
 ## Esercizio 7.6
 
 > [!abstract] Testo dell'Esercizio 7.6
-> 
 > Sia $p = 227$. L'elemento $\alpha = 2$ è primitivo in $\mathbb{Z}_p^*$.
-> 
->   
-> 
+>
 > - **(a)** Calcolare $\alpha^{32}, \alpha^{40}, \alpha^{59}$ e $\alpha^{156}$ modulo $p$, e fattorizzarli sulla _factor base_ $\mathcal{B} = \{2, 3, 5, 7, 11\}$.
->     
->       
->     
 > - **(b)** Utilizzando il fatto che $\log_2 2 = 1$, calcolare $\log_2 3, \log_2 5, \log_2 7$ e $\log_2 11$ dalle fattorizzazioni ottenute al punto precedente (tutti i logaritmi sono logaritmi discreti in $\mathbb{Z}_p^*$ in base $\alpha = 2$).
->     
->       
->     
 > - **(c)** Supponiamo ora di voler calcolare $\log_2 173$. Moltiplicare $173$ per il valore "casuale" $2^{177} \bmod p$. Fattorizzare il risultato sulla _factor base_, e procedere a calcolare $\log_2 173$ utilizzando i logaritmi dei numeri nella _factor base_ calcolati in precedenza.
->     
->       
->     
 
-### Soluzione del Punto (a) – Esponenziazioni Modulari e Fattorizzazione su $\mathcal{B}$
+### Soluzione – Implementazione in Python (`Index Calculus Algorithm`)
 
-Lavoriamo nel gruppo moltiplicativo $\mathbb{Z}_{227}^*$ (con $p = 227$ primo). Poiché $\alpha = 2$ è un **primitive element** modulo $227$, il suo ordine è $n = \vert{}\mathbb{Z}_{227}^*\vert{} = p - 1 = 226$. La _factor base_ fissata è:
+```python
+import math
 
-  
 
-$$\mathcal{B} = \{2, 3, 5, 7, 11\}$$
+def factor_over_base(val: int, factor_base: list[int]) -> dict[int, int] | None:
+    """Fattorizza val sulla factor base B. Restituisce {q: esponente} oppure None se non è B-smooth."""
+    rem = val
+    exps = {q: 0 for q in factor_base}
+    for q in factor_base:
+        while rem % q == 0:
+            exps[q] += 1
+            rem //= q
+    return exps if rem == 1 else None
 
-Calcoliamo preliminarmente le potenze successive di $2$ per raddoppiamento (_squaring_) modulo $227$:
 
-  
+def solve_logs_substitution(
+    relations: list[tuple[int, dict[int, int]]],
+    known_logs: dict[int, int],
+    n: int,
+) -> dict[int, int]:
+    """Risolve il sistema lineare modulo n = p - 1 per sostituzione successiva."""
+    logs = dict(known_logs)
+    pending = list(relations)
 
-$$\begin{aligned} 2^8 \bmod 227 &= 256 \bmod 227 = 29 \\ 2^{16} \bmod 227 &= 29^2 \bmod 227 = 841 \bmod 227 = 160 \\ 2^{32} \bmod 227 &= 160^2 \bmod 227 = 25600 \bmod 227 = 176 \equiv -51 \pmod{227} \\ 2^{64} \bmod 227 &= (-51)^2 \bmod 227 = 2601 \bmod 227 = 104 \\ 2^{128} \bmod 227 &= 104^2 \bmod 227 = 10816 \bmod 227 = 147 \end{aligned}$$
+    progress = True
+    while progress and pending:
+        progress = False
+        remaining = []
+        for x, factors in pending:
+            unknowns = [q for q, e in factors.items() if e != 0 and q not in logs]
+            if len(unknowns) == 1:
+                u = unknowns[0]
+                coeff = factors[u]
+                if math.gcd(coeff, n) == 1:
+                    rhs = (x - sum(e * logs[q] for q, e in factors.items() if q in logs)) % n
+                    logs[u] = (rhs * pow(coeff, -1, n)) % n
+                    progress = True
+                    continue
+            elif len(unknowns) == 0:
+                continue
+            remaining.append((x, factors))
+        pending = remaining
 
-Calcoliamo ora le quattro potenze richieste e fattorizziamo ciascun resto intero sui primi di $\mathcal{B}$:
+    return logs
 
-  
 
-1. **Per $x_1 = 32$:**
-    
-      
-    
-    $$2^{32} \bmod 227 = \mathbf{176} = 16 \times 11 = \mathbf{2^4 \times 11^1}$$
-    
-2. **Per $x_2 = 40$ ($40 = 32 + 8$):**
-    
-      
-    
-    $$2^{40} \bmod 227 = (2^{32} \times 2^8) \bmod 227 = (176 \times 29) \bmod 227 = 5104 \bmod 227 = \mathbf{110} = \mathbf{2^1 \times 5^1 \times 11^1}$$
-    
-3. **Per $x_3 = 59$ ($59 = 40 + 16 + 3$):**
-    
-      
-    
-    $$2^{59} \bmod 227 = (2^{40} \times 2^{16} \times 2^3) \bmod 227 = (110 \times 160 \times 8) \bmod 227 = (121 \times 8) \bmod 227 = 968 \bmod 227 = \mathbf{60} = \mathbf{2^2 \times 3^1 \times 5^1}$$
-    
-4. **Per $x_4 = 156$ ($156 = 128 + 16 + 8 + 4$):**
-    
-      
-    
-    $$2^{156} \bmod 227 = (2^{128} \times 2^{16} \times 2^8 \times 2^4) \bmod 227 = (147 \times 160 \times 29 \times 16) \bmod 227 = \mathbf{28} = \mathbf{2^2 \times 7^1}$$
-    
+def format_factorization(factors: dict[int, int]) -> str:
+    return " * ".join(f"{q}^{e}" for q, e in factors.items() if e > 0)
 
-### Soluzione del Punto (b) – Calcolo dei Logaritmi della Factor Base ($\bmod 226$)
 
-Come illustrato nella Sezione 7.2.4, ciascuna congruenza moltiplicativa della forma $\alpha^{x_j} \equiv \prod_{i=1}^B p_i^{a_{ij}} \pmod p$ si traduce, applicando il logaritmo in base $\alpha = 2$ a entrambi i membri, nella congruenza lineare equivalente modulo $p - 1 = 226$:
+if __name__ == "__main__":
+    p = 227
+    n = p - 1  # ordine di alpha = 2 in Z_227^*
+    alpha = 2
+    B = [2, 3, 5, 7, 11]
 
-  
+    # --- Punto (a): esponenziazioni modulari e fattorizzazione su B ---
+    print("=== Punto (a) ===")
+    exponents = [32, 40, 59, 156]
+    relations = []
+    for x in exponents:
+        val = pow(alpha, x, p)
+        factors = factor_over_base(val, B)
+        assert factors is not None, f"{val} non è B-smooth"
+        relations.append((x, factors))
+        print(f"{alpha}^{x} mod {p} = {val} = {format_factorization(factors)}")
 
-$$x_j \equiv \sum_{i=1}^B a_{ij} \log_2 p_i \pmod{226}$$
+    # --- Punto (b): logaritmi della factor base modulo (p - 1) ---
+    print("\n=== Punto (b) ===")
+    logs = solve_logs_substitution(relations, known_logs={alpha: 1}, n=n)
+    for q in B:
+        assert pow(alpha, logs[q], p) == q
+        print(f"log_{alpha}({q}) = {logs[q]}")
 
-Dalle quattro fattorizzazioni del **Punto (a)** otteniamo il seguente sistema di congruenze lineari modulo $226$:
+    # --- Punto (c): calcolo individuale di log_2(173) con s = 177 ---
+    print("\n=== Punto (c) ===")
+    beta = 173
+    s = 177
+    gamma = (beta * pow(alpha, s, p)) % p
+    gamma_factors = factor_over_base(gamma, B)
+    assert gamma_factors is not None, f"{gamma} non è B-smooth"
 
-  
+    log_beta = (sum(e * logs[q] for q, e in gamma_factors.items()) - s) % n
+    print(f"gamma = {beta} * {alpha}^{s} mod {p} = {gamma} = {format_factorization(gamma_factors)}")
+    print(f"log_{alpha}({beta}) = {log_beta} (Verifica: {pow(alpha, log_beta, p) == beta})")
+```
 
-$$\begin{cases} 4 \log_2 2 + \log_2 11 \equiv 32 \pmod{226} & (1) \\ \log_2 2 + \log_2 5 + \log_2 11 \equiv 40 \pmod{226} & (2) \\ 2 \log_2 2 + \log_2 3 + \log_2 5 \equiv 59 \pmod{226} & (3) \\ 2 \log_2 2 + \log_2 7 \equiv 156 \pmod{226} & (4) \end{cases}$$
-
-Poiché sappiamo che $\mathbf{\log_2 2 = 1}$, il sistema è già in forma triangolare e possiamo ricavare direttamente tutte le incognite per sostituzione successiva modulo $226$:
-
-  
-
-1. **Calcolo di $\log_2 11$ dalla congruenza $(1)$:**
-    
-      
-    
-    $$\log_2 11 \equiv (32 - 4 \log_2 2) \bmod 226 = (32 - 4 \times 1) \bmod 226 = \mathbf{28}$$
-    
-2. **Calcolo di $\log_2 5$ dalla congruenza $(2)$ (sostituendo $\log_2 2 = 1$ e $\log_2 11 = 28$):**
-    
-      
-    
-    $$\log_2 5 \equiv (40 - \log_2 2 - \log_2 11) \bmod 226 = (40 - 1 - 28) \bmod 226 = \mathbf{11}$$
-    
-3. **Calcolo di $\log_2 3$ dalla congruenza $(3)$ (sostituendo $\log_2 2 = 1$ e $\log_2 5 = 11$):**
-    
-      
-    
-    $$\log_2 3 \equiv (59 - 2 \log_2 2 - \log_2 5) \bmod 226 = (59 - 2 \times 1 - 11) \bmod 226 = \mathbf{46}$$
-    
-4. **Calcolo di $\log_2 7$ dalla congruenza $(4)$ (sostituendo $\log_2 2 = 1$):**
-    
-      
-    
-    $$\log_2 7 \equiv (156 - 2 \log_2 2) \bmod 226 = (156 - 2 \times 1) \bmod 226 = \mathbf{154}$$
-    
-
-> [!example] Logaritmi Discreti della Factor Base $\mathcal{B}$ in $\mathbb{Z}_{227}^*$
-> 
->   
-> 
-> $$\log_2 2 = \mathbf{1}, \qquad \log_2 3 = \mathbf{46}, \qquad \log_2 5 = \mathbf{11}, \qquad \log_2 7 = \mathbf{154}, \qquad \log_2 11 = \mathbf{28}$$
-
-### Soluzione del Punto (c) – Calcolo Individuale di $\log_2 173$
-
-Vogliamo determinare $\log_2 \beta$ per $\beta = 173$ applicando il secondo passo dell'`INDEX CALCULUS ALGORITHM` con l'esponente casuale fornito $s = 177$:
-
-  
-
-1. **Calcolo di $\gamma = \beta \alpha^s \bmod p$:** Osservando che $177 = 156 + 16 + 4 + 1$, calcoliamo prima $2^{177} \bmod 227$:
-    
-      
-    
-    $$2^{177} \bmod 227 = (2^{156} \times 2^{16} \times 2^4 \times 2^1) \bmod 227 = (28 \times 160 \times 16 \times 2) \bmod 227 = 143360 \bmod 227 = 96$$
-    
-    Moltiplichiamo ora per $\beta = 173$ modulo $227$:
-    
-      
-    
-    $$\gamma = 173 \times 2^{177} \bmod 227 = (173 \times 96) \bmod 227 = 16608 \bmod 227 = \mathbf{168}$$
-    
-2. **Fattorizzazione di $\gamma = 168$ sulla _factor base_ $\mathcal{B} = \{2, 3, 5, 7, 11\}$:**
-    
-      
-    
-    $$168 = 8 \times 21 = \mathbf{2^3 \times 3^1 \times 7^1}$$
-    
-    Poiché $168$ si fattorizza completamente su $\mathcal{B}$, otteniamo la congruenza moltiplicativa:
-    
-      
-    
-    $$173 \times 2^{177} \equiv 2^3 \times 3^1 \times 7^1 \pmod{227}$$
-    
-3. **Passaggio agli esponenti modulo $p - 1 = 226$ e risoluzione per $\log_2 173$:** Prendendo il logaritmo discreto in base $2$ di entrambi i membri:
-    
-      
-    
-    $$\log_2 173 + 177 \equiv 3 \log_2 2 + 1 \log_2 3 + 1 \log_2 7 \pmod{226}$$
-    
-    Sostituendo i valori noti della _factor base_ ($\log_2 2 = 1$, $\log_2 3 = 46$, $\log_2 7 = 154$) e sottraendo $s = 177$:
-    
-      
-    
-    $$\begin{aligned} \log_2 173 &= (3 \log_2 2 + \log_2 3 + \log_2 7 - 177) \bmod 226 \\ &= (3 \times 1 + 46 + 154 - 177) \bmod 226 \\ &= (203 - 177) \bmod 226 \\ &= \mathbf{26} \end{aligned}$$
-    
-
-> [!example] Risultato Finale Esercizio 7.6(c)
-> 
->   
-> 
-> $$\log_2 173 = \mathbf{26} \quad \text{in } \mathbb{Z}_{227}^*$$
-> 
-> _(Verifica: $2^{26} \bmod 227 = (2^{16} \times 2^8 \times 2^2) \bmod 227 = (160 \times 29 \times 4) \bmod 227 = 18560 \bmod 227 = 173$)._
-
+> [!example] Risultati Finali Esercizio 7.6
+> - **Punto (a):**
+>   - $2^{32} \bmod 227 = 176 = 2^4 \times 11^1$
+>   - $2^{40} \bmod 227 = 110 = 2^1 \times 5^1 \times 11^1$
+>   - $2^{59} \bmod 227 = 60 = 2^2 \times 3^1 \times 5^1$
+>   - $2^{156} \bmod 227 = 28 = 2^2 \times 7^1$
+> - **Punto (b) – Logaritmi della *factor base* ($\bmod 226$):**
+>
+> $$
+> \log_2 2 = \mathbf{1}, \qquad \log_2 3 = \mathbf{46}, \qquad \log_2 5 = \mathbf{11}, \qquad \log_2 7 = \mathbf{154}, \qquad \log_2 11 = \mathbf{28}
+> $$
+>
+> - **Punto (c):** $\gamma = 173 \times 2^{177} \bmod 227 = 168 = 2^3 \times 3^1 \times 7^1$, da cui:
+>
+> $$
+> \log_2 173 = \mathbf{26} \quad \text{in } \mathbb{Z}_{227}^*
+> $$
+>
+> *(Verifica: $2^{26} \bmod 227 = 173$.)*
 
 ## Esercizio 7.13
 

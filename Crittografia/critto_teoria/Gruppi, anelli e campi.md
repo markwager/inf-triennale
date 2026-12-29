@@ -628,6 +628,7 @@ _(Sintesi integrata da Stinson, Appendice A.4, e Lidl & Niederreiter, Cap. 1, §
     2. **($\Rightarrow$ Se $\mathbb{Z}/(n)$ è un campo, allora $n$ è primo):** Per contrapposizione, supponiamo che $n$ non sia primo. Se $n = 1$, in $\mathbb{Z}/(1)$ si ha $[1] = [0]$, quindi non è un campo. Se invece $n \ge 2$ è composto, esso ammette una fattorizzazione $n = n_1 n_2$ con $1 < n_1, n_2 < n$. In $\mathbb{Z}/(n)$ le classi $[n_1]$ e $[n_2]$ sono entrambe non nulle (poiché né $n_1$ né $n_2$ è multiplo di $n$), ma il loro prodotto è:
 
        $$[n_1][n_2] = [n_1 n_2] = [n] = [0]$$
+       
 
        Pertanto $\mathbb{Z}/(n)$ possiede divisori dello zero e **non è un dominio di integrità**. Poiché ogni campo è in particolare un dominio di integrità, $\mathbb{Z}/(n)$ non può essere un campo. $\blacksquare$
           
@@ -705,7 +706,15 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
         
           
         
-    2. **Criterio pratico per gradi $2$ e $3$:** Un polinomio $f(x) \in F[x]$ di grado $2$ oppure $3$ è **irriducibile** in $F[x]$ **se e solo se non possiede radici in $F$** (cioè $f(a) \neq 0$ per tutti gli elementi $a \in F$). 
+    2. **Criterio pratico per gradi $2$ e $3$:** Un polinomio $f(x) \in F[x]$ di grado $2$ oppure $3$ è **irriducibile** in $F[x]$ **se e solo se non possiede radici in $F$** (cioè $f(a) \neq 0$ per tutti gli elementi $a \in F$).
+       - **Perché vale (ragionamento):**
+         - Per definizione, $f(x)$ è **riducibile** se si può scrivere come prodotto $f(x) = f_1(x)f_2(x)$ di due polinomi in $F[x]$ entrambi di grado strettamente positivo ($1 \le \deg(f_i) < \deg(f)$), con $\deg(f) = \deg(f_1) + \deg(f_2)$.
+         - Nei casi $\deg(f) = 2$ (l'unica scomposizione dei gradi è $1 + 1$) e $\deg(f) = 3$ (l'unica scomposizione è $1 + 2$), **almeno uno** dei due fattori deve avere per forza **grado $1$**.
+         - Poiché $F$ è un campo, ogni fattore di grado $1$ (della forma $cx + d$ con $c \neq 0$) si riscrive come $c(x - a)$ con $a = -c^{-1}d \in F$; per il Teorema di Ruffini (punto 1), avere un fattore di grado $1$ equivale esattamente ad avere una **radice $a \in F$**:
+           $$f(x) \text{ è riducibile} \iff f(x) \text{ ha un fattore di grado } 1 \iff f(x) \text{ ha almeno una radice in } F$$
+         - Negando entrambi i lati dell'equivalenza si ottiene la condizione di irriducibilità:
+           $$f(x) \text{ è irriducibile} \iff f(x) \text{ non possiede radici in } F$$
+       - **Limite dal grado $4$ in poi:** per $\deg(f) \ge 4$ un polinomio può scomporsi senza alcun fattore di grado $1$ (ad esempio grado $4 = 2 + 2$, prodotto di due polinomi irriducibili di grado $2$); in tal caso non ha radici in $F$, ma resta comunque riducibile.
         
           
         
@@ -792,6 +801,10 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
 >    - $\bar{K}$ è un'**estensione algebrica** di $K$;
 >    - $\bar{K}$ è **algebricamente chiuso**.
 
+> [!important] Teorema (Esistenza e Unicità della Chiusura Algebrica — _Existence and Uniqueness of Algebraic Closure_)
+> Sia $K$ un campo. Allora **esiste** una chiusura algebrica $\bar{K}$ di $K$. Inoltre, due qualsiasi chiusure algebriche $\bar{K}_1$ e $\bar{K}_2$ di $K$ sono **isomorfe** tramite un isomorfismo $\varphi : \bar{K}_1 \to \bar{K}_2$ che lascia fissi gli elementi di $K$ (cioè tale che $\varphi(a) = a$ per ogni $a \in K$).
+
+- **Osservazione:** Poiché due chiusure algebriche di $K$ sono isomorfe su $K$, si parla **della** chiusura algebrica di $K$ (denotata con $\bar{K}$), unica a meno di isomorfismo. Inoltre, ogni polinomio $f \in K[x]$ di grado positivo si spezza in fattori lineari in $\bar{K}[x]$: indicate con $\alpha_1, \dots, \alpha_n \in \bar{K}$ le sue radici, il sottocampo $K(\alpha_1, \dots, \alpha_n) \subseteq \bar{K}$ è un campo di spezzamento di $f$ su $K$ (collegando direttamente questo teorema alla **Definizione 1.90** e al **Teorema 1.91**).
 ### 3. Costruzione di Campi Finiti (Campi di Galois) e Dimostrazioni Complete
 
 - **Definizione (Caratteristica di un Campo — Stinson, Cap. 7 / L&N, Cap. 1, §2):** Sia $F$ un campo con elemento neutro additivo $0$ e identità moltiplicativa $1 \neq 0$. La **caratteristica** di $F$ è il più piccolo intero positivo $p$ tale che la somma di $p$ copie di $1$ sia uguale a $0$:

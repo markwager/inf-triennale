@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "ex cap7.md",
+                "file": "Ex campi.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "ex cap7"
+              "title": "Ex campi"
             }
           },
           {
@@ -41,7 +41,8 @@
               "title": "Gruppi, anelli e campi"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -103,7 +104,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 200,
+    "collapsed": true
   },
   "right": {
     "id": "7ff625c4cf5bbafe",
@@ -208,9 +210,11 @@
       "bases:Crea nuova Base": false
     }
   },
-  "active": "bbbd293a8f60fd05",
+  "active": "ed479e4e9a6a95ab",
   "lastOpenFiles": [
+    "Ex campi.md",
     "Cap7.md",
+    "Cap8.md",
     "ex cap7.md",
     "Gruppi, anelli e campi.md",
     "Cap6.md",
@@ -219,13 +223,11 @@
     "Pasted image 20261224100800.png",
     "Cap4.md",
     "Ex cap3+cap4.md",
-    "Cap8.md",
     "Pasted image 20261211162614.png",
     "Pasted image 20261211152849.png",
     "Elliptic Curves Number Theory And Cryptography 2n.pdf",
     "Pasted image 20261206100734.png",
     "Silverman-Arithmetic_of_EC.pdf",
-    "Ex campi.md",
     "Introduction to Finite Fields and their Applications (H. Lidl, H. Niederreiter) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "(Undergraduate texts in mathematics) Jeffrey Hoffstein, Jill Pipher, J.H. Silverman - An introduction to mathematical cryptography-Springer (2008).pdf",
     "Pasted image 20261129162802.png",
