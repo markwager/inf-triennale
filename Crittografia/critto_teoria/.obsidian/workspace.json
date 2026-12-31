@@ -8,24 +8,7 @@
         "type": "tabs",
         "children": [
           {
-            "id": "bbbd293a8f60fd05",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Ex campi.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Ex campi"
-            }
-          },
-          {
-            "id": "ed479e4e9a6a95ab",
+            "id": "69ddaabe76c76dd5",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -39,6 +22,23 @@
               },
               "icon": "lucide-file",
               "title": "Gruppi, anelli e campi"
+            }
+          },
+          {
+            "id": "d1115670bbbdb47e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Ex campi.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Ex campi"
             }
           }
         ],
@@ -210,13 +210,13 @@
       "bases:Crea nuova Base": false
     }
   },
-  "active": "ed479e4e9a6a95ab",
+  "active": "d1115670bbbdb47e",
   "lastOpenFiles": [
+    "Gruppi, anelli e campi.md",
     "Ex campi.md",
     "Cap7.md",
     "Cap8.md",
     "ex cap7.md",
-    "Gruppi, anelli e campi.md",
     "Cap6.md",
     "Cap5.md",
     "Cap1+cap2+cap3.md",

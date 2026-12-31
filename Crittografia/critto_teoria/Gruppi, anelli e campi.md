@@ -1144,8 +1144,7 @@ Prima di costruire i campi finiti di ordine $p^k$, elenchiamo le definizioni e i
   - **Dimostrazione:**
     1. **Esistenza:** Posto $q = p^n$, consideriamo il polinomio $x^q - x \in \mathbb{F}_p[x]$ e sia $F$ il suo campo di spezzamento su $\mathbb{F}_p$ (esistente per il **Teorema 1.91**, **Sez. A.4.2**). Tale polinomio ha $q$ radici **distinte** in $F$, poiché la sua derivata formale in $\mathbb{F}_p[x]$ è:
 
-       $$(x^q - x)' = q x^{q-1} - 1 = -1 \in \mathbb{F}_p[x]$$
-
+       $$(x^q - x)' = q x^{q-1} - 1 = -1 \in \mathbb{F}_p[x]$$ (solo -1 rimane perchè la quantità di prima è 0).
        e quindi non può avere alcuna radice comune con $x^q - x$ (per il criterio della derivata, un polinomio ha radici multiple se e solo se condivide almeno una radice con la propria derivata formale). Definiamo il sottoinsieme di tutte le radici in $F$:
 
        $$S = \{a \in F : a^q - a = 0\}$$
