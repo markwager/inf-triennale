@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "d54952b2c0d77d39",
+        "id": "3219c00807d6b84f",
         "type": "tabs",
         "children": [
           {
-            "id": "69ddaabe76c76dd5",
+            "id": "bc6310b88e85bd17",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gruppi, anelli e campi.md",
+                "file": "Cap7.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,28 +21,10 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Gruppi, anelli e campi"
-            }
-          },
-          {
-            "id": "d1115670bbbdb47e",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Ex campi.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Ex campi"
+              "title": "Cap7"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -104,8 +86,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200,
-    "collapsed": true
+    "width": 200
   },
   "right": {
     "id": "7ff625c4cf5bbafe",
@@ -210,14 +191,14 @@
       "bases:Crea nuova Base": false
     }
   },
-  "active": "d1115670bbbdb47e",
+  "active": "bc6310b88e85bd17",
   "lastOpenFiles": [
+    "Cap6.md",
+    "Cap7.md",
     "Gruppi, anelli e campi.md",
     "Ex campi.md",
-    "Cap7.md",
     "Cap8.md",
     "ex cap7.md",
-    "Cap6.md",
     "Cap5.md",
     "Cap1+cap2+cap3.md",
     "Pasted image 20261224100800.png",

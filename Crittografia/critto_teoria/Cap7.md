@@ -1208,7 +1208,7 @@ Pertanto $(x, y)$ e $(x, -y)$ sono **inversi** l'uno dell'altro rispetto all'ope
 
 ##### Caso 3: $x_1 = x_2$ e $y_1 = y_2$ (Raddoppio di un punto, $P + P$)
 
-Stiamo sommando un punto $P = (x_1, y_1)$ a sé stesso. Possiamo assumere che $y_1 \neq 0$, altrimenti ricadremmo nel Caso 2. Questo caso viene gestito in modo identico al Caso 1, con la differenza che $\mathcal{L}$ è la **retta tangente** a $\mathcal{E}$ nel punto $P$.
+Stiamo sommando un punto $P = (x_1, y_1)$ a sé stesso. Possiamo assumere che $y_1 \neq 0$, altrimenti ricadremmo nel Caso 2. Questo caso viene gestito in modo identico al Caso 1, con la differenza che $\mathcal{L}$ è la **retta tangente** a $\mathcal{E}$ nel punto $P$.s
 
 La pendenza $\lambda$ della tangente si ottiene tramite derivazione implicita dell'equazione $y^2 = x^3 + ax + b$:
 
@@ -1444,6 +1444,402 @@ Una volta calcolato $\#\mathcal{E}$, l'obiettivo è individuare un **cyclic subg
   2. **Curve di traccia uno (*curves of trace one*):** Curve ellittiche definite su $\mathbb{Z}_p$ (con $p$ primo) aventi esattamente $\#\mathcal{E} = p$ punti; su queste curve il problema del Logaritmo Discreto può essere risolto facilmente.
 - **Parametri raccomandati:** Evitando le classi di curve deboli sopra elencate, una curva ellittica dotata di un sottogruppo ciclico di dimensione pari a circa **$2^{224}$** fornisce un ambiente sicuro per un crittosistema, a condizione che l'ordine del sottogruppo sia divisibile per almeno un **fattore primo grande** (al fine di proteggersi da un attacco tramite l'algoritmo di **Pohlig-Hellman**).
 
+
+
+---
+
+### 7.5.4.1 Punti di Torsione (Washington, Sez. 3.1)
+
+Sia $E$ una curva ellittica definita su un campo $K$, e sia $n$ un intero positivo. Siamo interessati all'insieme:
+
+$$E[n] = \{ P \in E(\overline{K}) \mid nP = \infty \}$$
+
+*(ricordiamo che $\overline{K} =$ chiusura algebrica di $K$)*. Sottolineiamo che $E[n]$ contiene punti con coordinate in $\overline{K}$, non soltanto in $K$.
+
+#### Studio della $2$-torsione ($E[2]$)
+
+Quando la caratteristica di $K$ non è $2$, $E$ può essere scritta nella forma $y^2 = \text{cubica}$, ed è facile determinare $E[2]$. Poniamo:
+
+$$y^2 = (x - e_1)(x - e_2)(x - e_3),$$
+
+con $e_1, e_2, e_3 \in \overline{K}$. Un punto $P$ soddisfa $2P = \infty$ se e solo se la retta tangente in $P$ è verticale. È facile vedere che ciò significa $y = 0$, quindi:
+
+$$E[2] = \{ \infty, \; (e_1, 0), \; (e_2, 0), \; (e_3, 0) \}.$$
+
+Come gruppo astratto, questo è isomorfo a $\mathbb{Z}_2 \oplus \mathbb{Z}_2$.
+
+La situazione in **caratteristica $2$** è più sottile. Nella Sezione 2.8 si mostra che si può assumere che $E$ abbia una delle seguenti due forme:
+
+$$(I) \quad y^2 + xy + x^3 + a_2 x^2 + a_6 = 0 \qquad \text{oppure} \qquad (II) \quad y^2 + a_3 y + x^3 + a_4 x + a_6 = 0.$$
+
+Nel primo caso $a_6 \neq 0$ e nel secondo caso $a_3 \neq 0$ (altrimenti le curve sarebbero singolari). Se $P = (x, y)$ è un punto di ordine $2$, allora la tangente in $P$ deve essere verticale, il che significa che la derivata parziale rispetto a $y$ deve annullarsi:
+- **Caso (I):** ciò implica $x = 0$. Sostituendo $x = 0$ nella (I) si ottiene $0 = y^2 + a_6 = (y + \sqrt{a_6})^2$. Pertanto $(0, \sqrt{a_6})$ è l'unico punto di ordine $2$ (le radici quadrate sono uniche in caratteristica $2$), quindi:
+  $$E[2] = \{ \infty, \; (0, \sqrt{a_6}) \}.$$
+  Come gruppo astratto, questo è isomorfo a $\mathbb{Z}_2$.
+- **Caso (II):** la derivata parziale rispetto a $y$ è $a_3 \neq 0$. Pertanto non esiste alcun punto di ordine $2$, quindi:
+  $$E[2] = \{ \infty \}.$$
+
+Riassumiamo la discussione precedente come segue:
+
+> [!important] Proposition 3.1
+> Sia $E$ una curva ellittica su un campo $K$. Se la caratteristica di $K$ non è $2$, allora:
+>
+> $$E[2] \simeq \mathbb{Z}_2 \oplus \mathbb{Z}_2.$$
+>
+> Se la caratteristica di $K$ è $2$, allora:
+>
+> $$E[2] \simeq 0 \qquad \text{oppure} \qquad \mathbb{Z}_2.$$
+
+#### Studio della $3$-torsione ($E[3]$)
+
+Esaminiamo ora $E[3]$. Supponiamo dapprima che la caratteristica di $K$ non sia né $2$ né $3$, così che $E$ possa essere data dall'equazione $y^2 = x^3 + Ax + B$. Un punto $P$ soddisfa $3P = \infty$ se e solo se $2P = -P$. Ciò significa che la coordinata $x$ di $2P$ è uguale alla coordinata $x$ di $P$ (le coordinate $y$ differiscono quindi per il segno; naturalmente, se fossero uguali, si avrebbe $2P = P$, e dunque $P = \infty$). In equazioni, questo diventa:
+
+$$m^2 - 2x = x, \qquad \text{dove } m = \frac{3x^2 + A}{2y}.$$
+
+Usando il fatto che $y^2 = x^3 + Ax + B$, troviamo che:
+
+$$(3x^2 + A)^2 = 12x(x^3 + Ax + B).$$
+
+Questo si semplifica in:
+
+$$3x^4 + 6Ax^2 + 12Bx - A^2 = 0.$$
+
+Il discriminante di questo polinomio è $-6912(4A^3 + 27B^2)^2$, che è diverso da zero. Pertanto il polinomio non ha radici multiple. Vi sono $4$ valori distinti di $x$ (in $\overline{K}$), e ciascun $x$ produce due valori di $y$, quindi abbiamo otto punti di ordine $3$. Poiché anche $\infty$ appartiene a $E[3]$, vediamo che $E[3]$ è un gruppo di ordine $9$ in cui ogni elemento è di $3$-torsione. Ne segue che:
+
+$$E[3] \simeq \mathbb{Z}_3 \oplus \mathbb{Z}_3.$$
+
+*(Il caso in cui $K$ ha caratteristica $2$ è lasciato all'Exercise 3.2.)*
+
+Esaminiamo ora la **caratteristica $3$**. Possiamo assumere che $E$ abbia la forma $y^2 = x^3 + a_2 x^2 + a_4 x + a_6$. Di nuovo, vogliamo che la coordinata $x$ di $2P$ sia uguale alla coordinata $x$ di $P$. Calcoliamo la coordinata $x$ di $2P$ con il procedimento usuale e la eguagliamo alla coordinata $x$ di $P$. Alcuni termini scompaiono poiché $3 = 0$. Otteniamo:
+
+$$\left(\frac{2a_2 x + a_4}{2y}\right)^2 - a_2 = 3x = 0.$$
+
+Questo si semplifica in (ricordando che $4 = 1$):
+
+$$a_2 x^3 + a_2 a_6 - a_4^2 = 0.$$
+
+Osserviamo che non possiamo avere $a_2 = a_4 = 0$, poiché altrimenti $x^3 + a_6 = (x + a_6^{1/3})^3$ avrebbe radici multiple; quindi almeno uno tra $a_2$ e $a_4$ è non nullo.
+- Se $a_2 = 0$, otteniamo $-a_4^2 = 0$, che non può accadere, dunque non ci sono valori di $x$. Pertanto $E[3] = \{ \infty \}$ in questo caso.
+- Se $a_2 \neq 0$, otteniamo un'equazione della forma $a_2(x^3 + a) = 0$, che ha un'unica radice tripla in caratteristica $3$. Vi è quindi un solo valore di $x$ e due corrispondenti valori di $y$, che producono $2$ punti di ordine $3$. Poiché vi è anche il punto $\infty$, vediamo che $E[3]$ ha ordine $3$, dunque $E[3] \simeq \mathbb{Z}_3$ come gruppi astratti.
+
+#### Teorema Generale sulla Torsione e Curve Ordinarie / Supersingolari
+
+La situazione generale è data dal teorema seguente:
+
+> [!important] Theorem 3.2
+> Sia $E$ una curva ellittica su un campo $K$ e sia $n$ un intero positivo.
+> - Se la caratteristica di $K$ non divide $n$, oppure è $0$, allora:
+>   $$E[n] \simeq \mathbb{Z}_n \oplus \mathbb{Z}_n.$$
+> - Se la caratteristica di $K$ è $p > 0$ e $p \mid n$, scriviamo $n = p^r n'$ con $p \nmid n'$. Allora:
+>   $$E[n] \simeq \mathbb{Z}_{n'} \oplus \mathbb{Z}_{n'} \qquad \text{oppure} \qquad \mathbb{Z}_n \oplus \mathbb{Z}_{n'}.$$
+
+*(La dimostrazione del teorema è svolta nella Sezione 3.2 del Washington.)*
+
+> [!abstract] Definizione (Curva Ordinaria e Curva Supersingolare)
+> Una curva ellittica $E$ in caratteristica $p$ si dice **ordinaria** (*ordinary*) se $E[p] \simeq \mathbb{Z}_p$. Si dice **supersingolare** (*supersingular*) se $E[p] \simeq 0$.
+
+- **Osservazione terminologica:** I termini «supersingolare» (*supersingular*) e «singolare» (*singular*, riferito ai punti cattivi sulle curve ellittiche) non sono correlati tra loro. Nella teoria della moltiplicazione complessa (cfr. Capitolo 10 del Washington), gli invarianti $j$ «singolari» sono quelli corrispondenti a curve ellittiche con anelli di endomorfismi più grandi di $\mathbb{Z}$, mentre gli invarianti $j$ «supersingolari» sono quelli corrispondenti a curve ellittiche con gli anelli di endomorfismi più grandi possibili, ovvero ordini in algebre di quaternioni.
+
+#### Rappresentazione Matriciale degli Omomorfismi su $E[n]$
+
+Sia $n$ un intero positivo non divisibile per la caratteristica di $K$. Scegliamo una **base** (*basis*) $\{ \beta_1, \beta_2 \}$ per $E[n] \simeq \mathbb{Z}_n \oplus \mathbb{Z}_n$. Ciò significa che ogni elemento di $E[n]$ è esprimibile nella forma $m_1 \beta_1 + m_2 \beta_2$ *(nel testo originale stampa per refuso $m_2 \beta$)* con interi $m_1, m_2$, univocamente determinati modulo $n$.
+
+Sia $\alpha : E(\overline{K}) \to E(\overline{K})$ un omomorfismo. Allora $\alpha$ manda $E[n]$ in $E[n]$. Esistono quindi $a, b, c, d \in \mathbb{Z}_n$ tali che:
+
+$$\alpha(\beta_1) = a\beta_1 + c\beta_2, \qquad \alpha(\beta_2) = b\beta_1 + d\beta_2.$$
+
+Pertanto ogni omomorfismo $\alpha : E(\overline{K}) \to E(\overline{K})$ è rappresentato da una matrice $2 \times 2$:
+
+$$\alpha_n = \begin{pmatrix} a & b \\ c & d \end{pmatrix}.$$
+
+La composizione di omomorfismi corrisponde alla moltiplicazione delle matrici corrispondenti.
+
+In molti casi l'omomorfismo $\alpha$ sarà un endomorfismo, il che significa che è dato da funzioni razionali (cfr. Sezione 2.9 del Washington). Tuttavia $\alpha$ può anche provenire da un automorfismo di $\overline{K}$ che fissa $K$: questo conduce all'importante argomento delle rappresentazioni dei gruppi di Galois (ovvero omomorfismi da gruppi di Galois a gruppi di matrici).
+
+> [!example] Example 3.1
+> Sia $E$ la curva ellittica definita su $\mathbb{R}$ da $y^2 = x^3 - 2$, e sia $n = 2$. Allora:
+> $$E[2] = \{ \infty, \; (2^{1/3}, 0), \; (\zeta 2^{1/3}, 0), \; (\zeta^2 2^{1/3}, 0) \},$$
+> dove $\zeta$ è una radice cubica non banale dell'unità. Poniamo:
+> $$\beta_1 = (2^{1/3}, 0), \qquad \beta_2 = (\zeta 2^{1/3}, 0).$$
+> Allora $\{ \beta_1, \beta_2 \}$ è una base per $E[2]$, e $\beta_3 = (\zeta^2 2^{1/3}, 0) = \beta_1 + \beta_2$.
+>
+> Sia $\alpha : E(\mathbb{C}) \to E(\mathbb{C})$ la coniugazione complessa: $\alpha(x, y) = (\bar{x}, \bar{y})$, dove la barra denota il coniugato complesso. È facile verificare che $\alpha$ è un omomorfismo: infatti, poiché tutti i coefficienti delle formule della legge di gruppo sono reali, vale $\overline{P_1} + \overline{P_2} = \overline{P_1 + P_2}$, che equivale a $\alpha(P_1) + \alpha(P_2) = \alpha(P_1 + P_2)$. Abbiamo:
+> $$\alpha(\beta_1) = 1 \cdot \beta_1 + 0 \cdot \beta_2, \qquad \alpha(\beta_2) = \beta_3 = 1 \cdot \beta_1 + 1 \cdot \beta_2.$$
+> Pertanto otteniamo la matrice:
+> $$\alpha_2 = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}.$$
+> Si osservi che $\alpha \circ \alpha$ è l'identità, il che corrisponde al fatto che $\alpha_2^2$ è la matrice identità modulo $2$.
+
+---
+
+---
+
+### 7.5.6 Il Problema del Logaritmo Discreto su Curve Ellittiche e Crittografia Ellittica (Hoffstein–Pipher–Silverman, Sez. 5.3–5.4 [6.3–6.4 nella 2ª ed.])
+
+#### 5.3 Il Problema del Logaritmo Discreto su Curve Ellittiche (ECDLP)
+
+Nel Capitolo 2 abbiamo parlato del problema del logaritmo discreto (DLP) nel campo finito $\mathbb{F}_p^*$. Per creare un crittosistema basato sul DLP in $\mathbb{F}_p^*$, Alice pubblica due numeri $g$ e $h$, e il suo segreto è l'esponente $x$ che risolve la congruenza:
+
+$$h \equiv g^x \pmod p.$$
+
+Consideriamo come Alice possa fare qualcosa di simile con una curva ellittica $E$ su $\mathbb{F}_p$. Se Alice vede $g$ e $h$ come elementi del gruppo $\mathbb{F}_p^*$, il problema del logaritmo discreto richiede all'avversaria Eve di trovare un $x$ tale che:
+
+$$h \equiv \underbrace{g \cdot g \cdot g \cdots g}_{x \text{ moltiplicazioni}} \pmod p.$$
+
+In altre parole, Eve deve determinare quante volte $g$ debba essere moltiplicato per sé stesso per ottenere $h$.
+
+Con questa formulazione, è chiaro che Alice può fare la stessa cosa con il gruppo dei punti $E(\mathbb{F}_p)$ di una curva ellittica $E$ su un campo finito $\mathbb{F}_p$. Sceglie e pubblica due punti $P$ e $Q$ in $E(\mathbb{F}_p)$, e il suo segreto è un intero $n$ tale che:
+
+$$Q = \underbrace{P + P + P + \cdots + P}_{n \text{ addizioni su } E} = nP.$$
+
+Allora Eve deve scoprire quante volte $P$ debba essere sommato a sé stesso per ottenere $Q$. Si tenga presente che, sebbene la «legge di addizione» su una curva ellittica sia convenzionalmente scritta con il segno più, l'addizione su $E$ è in realtà un'operazione molto complicata, quindi questo analogo ellittico del problema del logaritmo discreto può essere piuttosto difficile da risolvere.
+
+> [!abstract] Definizione (Elliptic Curve Discrete Logarithm Problem — ECDLP)
+> Sia $E$ una curva ellittica sul campo finito $\mathbb{F}_p$ e siano $P$ e $Q$ punti in $E(\mathbb{F}_p)$. L'**Elliptic Curve Discrete Logarithm Problem** (ECDLP) è il problema di trovare un intero $n$ tale che $Q = nP$. Per analogia con il problema del logaritmo discreto per $\mathbb{F}_p^*$, denotiamo questo intero $n$ con:
+>
+> $$n = \log_P(Q)$$
+>
+> e chiamiamo $n$ il **logaritmo discreto ellittico** (*elliptic discrete logarithm*) di $Q$ rispetto a $P$.
+
+- **Remark 5.14:** La nostra definizione di $\log_P(Q)$ non è del tutto precisa, per due difficoltà:
+  1. Possono esistere punti $P, Q \in E(\mathbb{F}_p)$ tali che $Q$ non sia un multiplo di $P$: in questo caso $\log_P(Q)$ non è definito. Tuttavia, a scopi crittografici, Alice parte da un punto pubblico $P$ e da un intero privato $n$, e calcola e pubblica $Q = nP$: nelle applicazioni pratiche, quindi, $\log_P(Q)$ esiste e il suo valore è il segreto di Alice.
+  2. Se esiste un valore di $n$ che soddisfa $Q = nP$, allora ne esistono molti. Per vederlo, notiamo innanzitutto che esiste un intero positivo $s$ tale che $sP = \mathcal{O}$ (cf. Proposition 2.13): poiché $E(\mathbb{F}_p)$ è finito, i punti della lista $P, 2P, 3P, 4P, \dots$ non possono essere tutti distinti; esistono dunque interi $k > j$ tali che $kP = jP$, e possiamo prendere $s = k - j$. Il più piccolo tale $s \ge 1$ è chiamato l'**ordine di $P$** *(la Proposition 2.14 dice che l'ordine di $P$ divide $\#E(\mathbb{F}_p)$)*. Pertanto, se $s$ è l'ordine di $P$ e $n_0$ è un qualsiasi intero tale che $Q = n_0 P$, le soluzioni di $Q = nP$ sono tutti gli interi $n = n_0 + is$ con $i \in \mathbb{Z}$ *(Exercise 5.9)*.
+  
+  Ciò significa che il valore di $\log_P(Q)$ è in realtà un elemento di $\mathbb{Z}/s\mathbb{Z}$, cioè un intero modulo $s$, dove $s$ è l'ordine di $P$. Per concretezza potremmo porre $\log_P(Q) = n_0$, ma il vantaggio di definire i valori in $\mathbb{Z}/s\mathbb{Z}$ è che il logaritmo discreto ellittico soddisfa allora:
+  $$\log_P(Q_1 + Q_2) = \log_P(Q_1) + \log_P(Q_2) \qquad \text{per tutti i } Q_1, Q_2 \in E(\mathbb{F}_p). \qquad (5.4)$$
+  Si noti l'analogia con il logaritmo ordinario $\log(\alpha\beta) = \log(\alpha) + \log(\beta)$ e con il logaritmo discreto in $\mathbb{F}_p^*$ (cf. Remark 2.2). Il fatto che il logaritmo discreto per $E(\mathbb{F}_p)$ soddisfi la (5.4) significa che rispetta la legge di addizione quando il gruppo $E(\mathbb{F}_p)$ viene mappato nel gruppo $\mathbb{Z}/s\mathbb{Z}$. Diciamo che la mappa $\log_P$ definisce un **omomorfismo di gruppi** (*group homomorphism*, cf. Exercise 2.13):
+  $$\log_P : E(\mathbb{F}_p) \longrightarrow \mathbb{Z}/s\mathbb{Z}.$$
+
+> [!example] Example 5.15
+> Consideriamo la curva ellittica:
+> $$E : Y^2 = X^3 + 8X + 7 \qquad \text{su } \mathbb{F}_{73}.$$
+> I punti $P = (32, 53)$ e $Q = (39, 17)$ appartengono entrambi a $E(\mathbb{F}_{73})$, ed è facile verificare (a mano se si ha pazienza, o al calcolatore altrimenti) che:
+> $$Q = 11P, \qquad \text{quindi} \qquad \log_P(Q) = 11.$$
+> Analogamente, $R = (35, 47) \in E(\mathbb{F}_{73})$ e $S = (58, 4) \in E(\mathbb{F}_{73})$, e dopo qualche calcolo si trova che soddisfano $R = 37P$ e $S = 28P$, per cui:
+> $$\log_P(R) = 37 \qquad \text{e} \qquad \log_P(S) = 28.$$
+> Infine, menzioniamo che $\#E(\mathbb{F}_{73}) = 82$, ma $P$ soddisfa $41P = \mathcal{O}$. Dunque $P$ ha ordine $41 = 82/2$, perciò solo metà dei punti di $E(\mathbb{F}_{73})$ sono multipli di $P$. Per esempio, $(20, 65)$ appartiene a $E(\mathbb{F}_{73})$, ma non è uguale ad alcun multiplo di $P$.
+
+---
+
+#### 5.3.1 L'Algoritmo Double-and-Add (The Double-and-Add Algorithm)
+
+Appare piuttosto difficile recuperare il valore di $n$ dai due punti $P$ e $Q = nP$ in $E(\mathbb{F}_p)$, ossia è difficile risolvere l'ECDLP. Tuttavia, per usare in crittografia la funzione:
+
+$$\mathbb{Z} \longrightarrow E(\mathbb{F}_p), \qquad n \longmapsto nP,$$
+
+dobbiamo saper calcolare in modo efficiente $nP$ a partire dai valori noti $n$ e $P$: se $n$ è grande, non vogliamo certamente calcolare $nP$ tramite $P, 2P, 3P, 4P, \dots$.
+
+Il modo più efficiente per calcolare $nP$ è del tutto simile al metodo per calcolare potenze $a^n \pmod N$ (Sez. 1.3.2), necessario per Diffie–Hellman (Sez. 2.3), ElGamal e RSA (Sez. 2.4 e 3.2). Poiché l'operazione su una curva ellittica è scritta come addizione anziché moltiplicazione, lo chiamiamo **double-and-add** invece di *square-and-multiply*.
+
+L'idea di base è la stessa: scriviamo innanzitutto $n$ in forma binaria come:
+
+$$n = n_0 + n_1 \cdot 2 + n_2 \cdot 4 + n_3 \cdot 8 + \cdots + n_r \cdot 2^r \qquad \text{con } n_0, n_1, \dots, n_r \in \{0, 1\}$$
+
+(assumendo inoltre $n_r = 1$). Calcoliamo poi le quantità:
+
+$$Q_0 = P, \qquad Q_1 = 2Q_0, \qquad Q_2 = 2Q_1, \qquad \dots, \qquad Q_r = 2Q_{r-1}.$$
+
+Si noti che $Q_i$ è semplicemente il doppio del precedente $Q_{i-1}$, quindi $Q_i = 2^i P$. Questi punti sono chiamati *2-power multiples* (multipli di potenze di $2$) di $P$, e calcolarli richiede $r$ raddoppi (*doublings*). Infine calcoliamo $nP$ usando al più $r$ addizioni aggiuntive:
+
+$$nP = n_0 Q_0 + n_1 Q_1 + n_2 Q_2 + \cdots + n_r Q_r.$$
+
+Chiamiamo **point operation** (operazione su punti) l'addizione di due punti in $E(\mathbb{F}_p)$. Il tempo totale per calcolare $nP$ è dunque al massimo $2r$ *point operations* in $E(\mathbb{F}_p)$. Poiché $n \ge 2^r$, occorrono non più di **$2\log_2(n)$ *point operations*** per calcolare $nP$, rendendo il calcolo fattibile anche per valori molto grandi di $n$.
+
+> [!abstract] Table 5.3: L'Algoritmo `DOUBLE-AND-ADD` per Curve Ellittiche
+> - **Input:** Punto $P \in E(\mathbb{F}_p)$ e intero $n \ge 1$.
+> 1. Poni $Q = P$ e $R = \mathcal{O}$.
+> 2. **Loop while** $n > 0$:
+>    3. Se $n \equiv 1 \pmod 2$, poni $R = R + Q$.
+>    4. Poni $Q = 2Q$ e $n = \lfloor n / 2 \rfloor$.
+>    5. Se $n > 0$, continua il ciclo dal Passo 2.
+> 3. Restituisci il punto $R$, che è uguale a $nP$.
+
+> [!example] Example 5.16 & Table 5.4
+> Usiamo l'algoritmo *Double-and-Add* della Table 5.3 per calcolare $nP$ in $E(\mathbb{F}_p)$ per:
+> $$n = 947, \qquad E : Y^2 = X^3 + 14X + 19, \qquad p = 3623, \qquad P = (6, 730).$$
+> L'espansione binaria di $n$ è:
+> $$n = 947 = 1 + 2 + 2^4 + 2^5 + 2^7 + 2^8 + 2^9.$$
+> Il calcolo passo passo, che richiede $9$ raddoppi e $6$ addizioni, è riportato nella Table 5.4 (dove la colonna $n$ si riferisce al valore di $n$ usato nell'algoritmo della Table 5.3). Il risultato finale è **$947P = (3492, 60)$**.
+>
+> | Passo $i$ | $n$ | $Q = 2^i P$ | $R$ |
+> | :---: | :---: | :---: | :---: |
+> | $0$ | $947$ | $(6, 730)$ | $\mathcal{O}$ |
+> | $1$ | $473$ | $(2521, 3601)$ | $(6, 730)$ |
+> | $2$ | $236$ | $(2277, 502)$ | $(2149, 196)$ |
+> | $3$ | $118$ | $(3375, 535)$ | $(2149, 196)$ |
+> | $4$ | $59$ | $(1610, 1851)$ | $(2149, 196)$ |
+> | $5$ | $29$ | $(1753, 2436)$ | $(2838, 2175)$ |
+> | $6$ | $14$ | $(2005, 1764)$ | $(600, 2449)$ |
+> | $7$ | $7$ | $(2425, 1791)$ | $(600, 2449)$ |
+> | $8$ | $3$ | $(3529, 2158)$ | $(3247, 2849)$ |
+> | $9$ | $1$ | $(2742, 3254)$ | $(932, 1204)$ |
+> | $10$ | $0$ | $(1814, 3480)$ | **$(3492, 60)$** |
+
+- **Remark 5.17 (Espansione Ternaria / Somme e Differenze di Potenze di $2$):**
+  Esiste una tecnica ulteriore per ridurre il tempo necessario a calcolare $nP$: scrivere $n$ usando **somme e differenze di potenze di $2$** (*ternary expansion* di $n$), poiché in genere compaiono meno termini e servono quindi meno addizioni di punti. È cruciale osservare che sottrarre due punti su una curva ellittica è facile esattamente quanto sommarli, poiché $-(x, y) = (x, -y)$ (a differenza di $\mathbb{F}_p^*$, dove calcolare $a^{-1}$ richiede molto più tempo che moltiplicare due elementi).
+  - *Esempio su $n = 947$:* Nell'Example 5.16, $947 = 1 + 2 + 2^4 + 2^5 + 2^7 + 2^8 + 2^9$ richiede $15$ *point operations* ($9$ raddoppi e $6$ addizioni). Scrivendo invece:
+    $$947 = 1 + 2 - 2^4 - 2^6 + 2^{10},$$
+    possiamo calcolare $947P = P + 2P - 2^4 P - 2^6 P + 2^{10} P$ usando $10$ raddoppi e $4$ addizioni, per un totale di $14$ *point operations*.
+  - *Analisi caso peggiore e caso medio ($k = \lfloor \log n \rfloor + 1$):*
+    - **Caso peggiore:** se $n = 2^k - 1 = 1 + 2 + 2^2 + \cdots + 2^{k-1}$, l'espansione binaria richiede $2k$ *point operations* ($k$ raddoppi e $k$ addizioni). Con le espansioni ternarie, la Proposition 5.18 dimostra che non servono mai più di **$\frac{3}{2}k + 1$** *point operations* ($k + 1$ raddoppi e $\frac{1}{2}k$ addizioni).
+    - **Caso medio:** l'espansione binaria di un numero casuale ha circa lo stesso numero di $1$ e di $0$, quindi richiede in media circa **$\frac{3}{2}k$** passi ($k$ raddoppi e $\frac{1}{2}k$ addizioni). Consentendo somme e differenze di potenze di $2$, si può mostrare che la maggior parte degli $n$ ha un'espansione con $\frac{2}{3}$ dei termini uguali a $0$, quindi $nP$ si calcola in circa **$\frac{4}{3}k + 1$** passi ($k + 1$ raddoppi e $\frac{1}{3}k$ addizioni).
+
+> [!important] Proposition 5.18
+> Sia $n$ un intero positivo e sia $k = \lfloor \log n \rfloor + 1$, il che significa che $2^k > n$. Allora possiamo sempre scrivere:
+>
+> $$n = u_0 + u_1 \cdot 2 + u_2 \cdot 4 + u_3 \cdot 8 + \cdots + u_k \cdot 2^k \qquad (5.5)$$
+>
+> con $u_0, u_1, \dots, u_k \in \{-1, 0, 1\}$ e con al più $\frac{1}{2}k$ coefficienti $u_i$ non nulli.
+
+- **Dimostrazione:** La dimostrazione è essenzialmente un algoritmo per scrivere $n$ nella forma desiderata. Partiamo scrivendo $n$ in binario:
+  $$n = n_0 + n_1 \cdot 2 + n_2 \cdot 4 + \cdots + n_{k-1} \cdot 2^{k-1} \qquad \text{con } n_0, \dots, n_{k-1} \in \{0, 1\}.$$
+  Procedendo da sinistra verso destra, cerchiamo la prima occorrenza di due o più coefficienti $n_i$ non nulli consecutivi. Supponiamo ad esempio che $n_s = n_{s+1} = \cdots = n_{s+t-1} = 1$ e $n_{s+t} = 0$ per qualche $t \ge 1$. In altre parole, nell'espansione binaria di $n$ compare la quantità:
+  $$2^s + 2^{s+1} + \cdots + 2^{s+t-1} + 0 \cdot 2^{s+t}. \qquad (5.6)$$
+  Osserviamo che:
+  $$2^s + 2^{s+1} + \cdots + 2^{s+t-1} + 0 \cdot 2^{s+t} = 2^s(1 + 2 + 4 + \cdots + 2^{t-1}) = 2^s(2^t - 1),$$
+  quindi possiamo sostituire la (5.6) con $-2^s + 2^{s+t}$. Ripetendo questo procedimento, otteniamo un'espansione di $n$ della forma (5.5) in cui nessun paio di coefficienti $u_i$ consecutivi è non nullo *(si noti che, sebbene l'espansione binaria originale arrivasse solo fino a $2^{k-1}$, la nuova espansione può arrivare fino a $2^k$)*. $\blacksquare$
+
+---
+
+#### 5.3.2 Quanto è Difficile l'ECDLP? (How hard is the ECDLP?)
+
+Gli algoritmi a collisione (Sez. 4.4) si adattano facilmente a qualsiasi gruppo, ad esempio a $E(\mathbb{F}_p)$. Per risolvere $Q = nP$, Eve sceglie interi casuali $j_1, \dots, j_r$ e $k_1, \dots, k_r$ tra $1$ e $p$ e costruisce due liste di punti:
+
+$$\begin{aligned}
+\text{Lista \#1:} &\quad j_1 P, \; j_2 P, \; j_3 P, \; \dots, \; j_r P, \\
+\text{Lista \#2:} &\quad k_1 P + Q, \; k_2 P + Q, \; k_3 P + Q, \; \dots, \; k_r P + Q.
+\end{aligned}$$
+
+Appena trova una coincidenza (collisione) tra le due liste, ossia $j_u P = k_v P + Q$, ha finito, poiché $Q = (j_u - k_v)P$ fornisce la soluzione. Come visto nella Sez. 4.4, se $r$ è leggermente maggiore di $\sqrt{p}$ (diciamo $r \approx 3\sqrt{p}$), c'è un'ottima probabilità di trovare una collisione.
+
+Questo algoritmo a collisione ingenuo richiede molta memoria per le due liste; tuttavia non è difficile adattare il **metodo $\rho$ di Pollard** (Sez. 4.5, cf. Exercise 5.12) per ottenere un algoritmo a collisione senza memoria con un tempo di esecuzione analogo. In ogni caso, esistono certamente algoritmi che risolvono l'ECDLP in $E(\mathbb{F}_p)$ in $\mathcal{O}(\sqrt{p})$ passi.
+
+Per $\mathbb{F}_p^*$ esistono invece metodi molto più veloci: in particolare, l'*index calculus* (Sez. 3.8) ha un tempo di esecuzione **sub-esponenziale**, ossia $\mathcal{O}(p^\epsilon)$ per ogni $\epsilon > 0$. La ragione principale per cui le curve ellittiche sono utilizzate in crittografia è il fatto che **non sono noti algoritmi di tipo *index calculus* per l'ECDLP**, e infatti non si conoscono algoritmi generali che risolvano l'ECDLP in meno di $O(\sqrt{p})$ passi. Nonostante la natura altamente strutturata del gruppo $E(\mathbb{F}_p)$, gli algoritmi più veloci noti per risolvere l'ECDLP non sono migliori dell'algoritmo generico che funziona ugualmente bene per qualsiasi gruppo:
+
+> [!important] Complessità dell'ECDLP
+> **L'algoritmo più veloce noto per risolvere l'ECDLP in $E(\mathbb{F}_p)$ richiede approssimativamente $\sqrt{p}$ passi.**
+
+Pertanto l'ECDLP appare molto più difficile del DLP in $\mathbb{F}_p^*$. Come esistono però primi $p$ per i quali il DLP in $\mathbb{F}_p^*$ è relativamente facile (ad esempio se $p - 1$ è prodotto di piccoli primi, l'algoritmo di Pohlig–Hellman fornisce una soluzione rapida), allo stesso modo esistono alcune curve ellittiche e alcuni primi per i quali l'ECDLP in $E(\mathbb{F}_p)$ è relativamente facile: questi casi speciali devono essere evitati nella costruzione di crittosistemi sicuri (cfr. Sez. 5.9.1).
+
+---
+
+#### 5.4 Crittografia a Curve Ellittiche (Elliptic Curve Cryptography)
+
+Applichiamo ora le curve ellittiche alla crittografia: iniziamo dallo scambio di chiavi Diffie–Hellman (sostituendo il DLP in $\mathbb{F}_p$ con quello in $E(\mathbb{F}_p)$) e descriviamo poi un analogo ellittico del crittosistema a chiave pubblica ElGamal.
+
+##### 5.4.1 Scambio di Chiavi Diffie–Hellman Ellittico (Elliptic Diffie–Hellman Key Exchange)
+
+Alice e Bob concordano di utilizzare una particolare curva ellittica $E(\mathbb{F}_p)$ e un particolare punto $P \in E(\mathbb{F}_p)$. Alice sceglie un intero segreto $n_A$ e Bob sceglie un intero segreto $n_B$. Calcolano i multipli associati:
+
+$$Q_A = n_A P \quad (\text{calcolato da Alice}) \qquad \text{e} \qquad Q_B = n_B P \quad (\text{calcolato da Bob}),$$
+
+e si scambiano i valori $Q_A$ e $Q_B$. Alice usa poi il proprio moltiplicatore segreto per calcolare $n_A Q_B$, e Bob calcola analogamente $n_B Q_A$. Entrambi possiedono ora lo stesso valore segreto condiviso:
+
+$$n_A Q_B = (n_A n_B)P = n_B Q_A,$$
+
+che possono utilizzare come chiave per comunicare privatamente tramite un cifrario simmetrico.
+
+> [!abstract] Table 5.5: Scambio di Chiavi Diffie–Hellman su Curve Ellittiche
+> - **Creazione dei Parametri Pubblici (*Public Parameter Creation*):** Una parte fidata sceglie e pubblica un (grande) primo $p$, una curva ellittica $E$ su $\mathbb{F}_p$ e un punto $P \in E(\mathbb{F}_p)$.
+>
+> | **Alice** | **Bob** |
+> | :--- | :--- |
+> | **Calcoli Privati (*Private Computations*)** | |
+> | Sceglie un intero segreto $n_A$.<br>Calcola il punto $Q_A = n_A P$. | Sceglie un intero segreto $n_B$.<br>Calcola il punto $Q_B = n_B P$. |
+> | **Scambio Pubblico (*Public Exchange of Values*)** | |
+> | Alice invia $Q_A$ a Bob $\longrightarrow Q_A$ | $Q_B \longleftarrow$ Bob invia $Q_B$ ad Alice |
+> | **Ulteriori Calcoli Privati (*Further Private Computations*)** | |
+> | Calcola il punto $n_A Q_B$. | Calcola il punto $n_B Q_A$. |
+>
+> **Valore segreto condiviso:** $n_A Q_B = n_A(n_B P) = n_B(n_A P) = n_B Q_A$.
+
+> [!example] Example 5.19
+> Alice e Bob decidono di usare Diffie–Hellman ellittico con i seguenti primo, curva e punto:
+> $$p = 3851, \qquad E : Y^2 = X^3 + 324X + 1287, \qquad P = (920, 303) \in E(\mathbb{F}_{3851}).$$
+> Alice e Bob scelgono rispettivamente i valori segreti $n_A = 1194$ e $n_B = 1759$, e calcolano:
+> $$\begin{aligned}
+> \text{Alice calcola} \quad Q_A &= 1194P = (2067, 2178) \in E(\mathbb{F}_{3851}), \\
+> \text{Bob calcola} \quad Q_B &= 1759P = (3684, 3125) \in E(\mathbb{F}_{3851}).
+> \end{aligned}$$
+> Alice invia $Q_A$ a Bob e Bob invia $Q_B$ ad Alice. Infine:
+> $$\begin{aligned}
+> \text{Alice calcola} \quad n_A Q_B &= 1194(3684, 3125) = (3347, 1242) \in E(\mathbb{F}_{3851}), \\
+> \text{Bob calcola} \quad n_B Q_A &= 1759(2067, 2178) = (3347, 1242) \in E(\mathbb{F}_{3851}).
+> \end{aligned}$$
+> Bob e Alice si sono scambiati il punto segreto $(3347, 1242)$. Come spiegato nel Remark 5.20, dovrebbero scartare la coordinata $y$ e trattare soltanto il valore $x = 3347$ come segreto condiviso.
+
+- **Sicurezza e Diffie–Hellman Problem Ellittico:** Un modo per Eve di scoprire il segreto di Alice e Bob è risolvere l'ECDLP $nP = Q_A$, poiché così conosce $n_A$ e può calcolare $n_A Q_B$. Potrebbe tuttavia esistere un altro modo per calcolare il loro segreto senza risolvere effettivamente l'ECDLP; il problema esatto che Eve deve risolvere è l'analogo ellittico del Diffie–Hellman Problem:
+
+> [!abstract] Definizione (Elliptic Curve Diffie–Hellman Problem)
+> Sia $E(\mathbb{F}_p)$ una curva ellittica su un campo finito e sia $P \in E(\mathbb{F}_p)$. L'**Elliptic Curve Diffie–Hellman Problem** è il problema di calcolare il valore $n_1 n_2 P$ a partire dai valori noti $n_1 P$ e $n_2 P$.
+
+- **Remark 5.20 (Invio della sola coordinata $x$):**
+  Lo scambio di chiavi Diffie–Hellman ellittico richiede che Alice e Bob si scambino punti $Q = (x_Q, y_Q) \in E(\mathbb{F}_p)$, dove $x_Q, y_Q \in \mathbb{F}_p$, per cui sembra che Alice debba inviare due numeri in $\mathbb{F}_p$. Tuttavia questi due numeri modulo $p$ non contengono tanta informazione quanto due numeri arbitrari, poiché sono legati dalla formula:
+  $$y_Q^2 = x_Q^3 + A x_Q + B \qquad \text{in } \mathbb{F}_p.$$
+  Eve conosce $A$ e $B$, quindi se indovina $x_Q$ esistono solo due possibili valori per $y_Q$ (e in pratica non è troppo difficile calcolarli). C'è dunque poca ragione perché Alice invii entrambe le coordinate di $Q_A$: le basta inviare a Bob **soltanto la coordinata $x$** di $Q_A$. Bob calcola e usa una delle due possibili coordinate $y$: se sceglie la $y$ «giusta» sta usando $Q_A$, se sceglie quella «sbagliata» (l'opposta di quella giusta) sta usando $-Q_A$. In ogni caso Bob finisce per calcolare uno tra:
+  $$\pm n_B Q_A = \pm (n_A n_B)P.$$
+  Analogamente Alice calcola uno tra $\pm(n_A n_B)P$. Alice e Bob usano quindi la **coordinata $x$** come valore segreto condiviso, poiché tale coordinata $x$ è la stessa indipendentemente da quale $y$ abbiano usato.
+
+> [!example] Example 5.21
+> Alice e Bob decidono di scambiare un altro segreto usando gli stessi parametri pubblici dell'Example 5.19:
+> $$p = 3851, \qquad E : Y^2 = X^3 + 324X + 1287, \qquad P = (920, 303) \in E(\mathbb{F}_{3851}),$$
+> ma questa volta inviandosi meno bit. Scelgono nuovi valori segreti $n_A = 2489$ e $n_B = 2286$, e calcolano:
+> $$\begin{aligned}
+> \text{Alice calcola} \quad Q_A &= n_A P = 2489(920, 303) = (593, 719) \in E(\mathbb{F}_{3851}), \\
+> \text{Bob calcola} \quad Q_B &= n_B P = 2286(920, 303) = (3681, 612) \in E(\mathbb{F}_{3851}).
+> \end{aligned}$$
+> Anziché inviare entrambe le coordinate, Alice invia a Bob solo $x_A = 593$ e Bob invia ad Alice solo $x_B = 3681$.
+> - **Alice** sostituisce $x_B = 3681$ nell'equazione di $E$ (con tutti i calcoli in $\mathbb{F}_{3851}$) e trova:
+>   $$y_B^2 = x_B^3 + 324 x_B + 1287 = 3681^3 + 324 \cdot 3681 + 1287 = 997.$$
+>   Poiché $p = 3851 \equiv 3 \pmod 4$, la Proposition 2.27 assicura che $b^{(p+1)/4}$ è una radice quadrata di $b$ modulo $p$. Alice pone quindi:
+>   $$y_B = 997^{(3851+1)/4} = 997^{963} \equiv 612 \pmod{3851}.$$
+>   Le capita di ottenere lo stesso punto $Q_B = (x_B, y_B) = (3681, 612)$ usato da Bob, e calcola $n_A Q_B = 2489(3681, 612) = (509, 1108)$.
+> - **Bob** sostituisce analogamente $x_A = 593$ ed estrae una radice quadrata:
+>   $$\begin{aligned}
+>   y_A^2 &= x_A^3 + 324 x_A + 1287 = 593^3 + 324 \cdot 593 + 1287 = 927, \\
+>   y_A &= 927^{(3851+1)/4} = 927^{963} \equiv 3132 \pmod{3851}.
+>   \end{aligned}$$
+>   Bob usa quindi il punto $Q_A' = (593, 3132)$, che non è il punto $Q_A$ di Alice, per calcolare $n_B Q_A' = 2286(593, 3132) = (509, 2743)$.
+>
+> Bob e Alice ottengono punti opposti l'uno dell'altro in $E(\mathbb{F}_p)$, ma va benissimo, perché il loro valore segreto condiviso è la coordinata $x$, che è identica per entrambi i punti *(nel testo originale stampa per refuso $x = 593$; la coordinata $x$ comune ai due punti $(509, 1108)$ e $(509, 2743)$ è **$x = 509$**)*.
+
+##### 5.4.2 Il Crittosistema a Chiave Pubblica ElGamal Ellittico (Elliptic ElGamal Public Key Cryptosystem)
+
+È facile creare un analogo diretto del crittosistema a chiave pubblica ElGamal descritto nella Sez. 2.4. In breve, Alice e Bob concordano di usare un particolare primo $p$, una curva ellittica $E$ e un punto $P \in E(\mathbb{F}_p)$. Alice sceglie un moltiplicatore segreto $n_A$ e pubblica il punto $Q_A = n_A P$ come propria chiave pubblica. Il testo in chiaro (*plaintext*) di Bob è un punto $M \in E(\mathbb{F}_p)$. Bob sceglie un intero $k$ come chiave effimera e calcola:
+
+$$C_1 = kP \qquad \text{e} \qquad C_2 = M + kQ_A.$$
+
+Invia i due punti $(C_1, C_2)$ ad Alice, che calcola:
+
+$$C_2 - n_A C_1 = (M + kQ_A) - n_A(kP) = M + k(n_A P) - n_A(kP) = M$$
+
+recuperando il testo in chiaro. Il crittosistema a chiave pubblica ElGamal ellittico è riassunto nella Table 5.6.
+
+> [!abstract] Table 5.6: Creazione delle Chiavi, Cifratura e Decifratura in ElGamal Ellittico
+> - **Creazione dei Parametri Pubblici (*Public Parameter Creation*):** Una parte fidata sceglie e pubblica un (grande) primo $p$, una curva ellittica $E$ su $\mathbb{F}_p$ e un punto $P \in E(\mathbb{F}_p)$.
+>
+> | **Alice** | **Bob** |
+> | :--- | :--- |
+> | **Creazione delle Chiavi (*Key Creation*)** | |
+> | Sceglie una chiave privata $n_A$.<br>Calcola $Q_A = n_A P \in E(\mathbb{F}_p)$.<br>Pubblica la chiave pubblica $Q_A$. | |
+> | **Cifratura (*Encryption*)** | |
+> | | Sceglie un testo in chiaro $M \in E(\mathbb{F}_p)$.<br>Sceglie una chiave effimera $k$.<br>Usa la chiave pubblica $Q_A$ di Alice per calcolare $C_1 = kP \in E(\mathbb{F}_p)$ e $C_2 = M + kQ_A \in E(\mathbb{F}_p)$.<br>Invia il testo cifrato $(C_1, C_2)$ ad Alice. |
+> | **Decifratura (*Decryption*)** | |
+> | Calcola $C_2 - n_A C_1 \in E(\mathbb{F}_p)$.<br>Questa quantità è uguale a $M$. | |
+
+In linea di principio il crittosistema ElGamal ellittico funziona bene, ma presenta alcune difficoltà pratiche:
+
+1. Non esiste un modo ovvio per associare messaggi di testo in chiaro a punti in $E(\mathbb{F}_p)$.
+2. Il crittosistema ElGamal ellittico ha un'espansione del messaggio di **$4$ a $1$** (*4-to-1 message expansion*), rispetto al rapporto di espansione di $2$ a $1$ di ElGamal su $\mathbb{F}_p$ (cfr. Remark 2.9).
+
+Il motivo per cui ElGamal ellittico ha un'espansione del messaggio di $4$ a $1$ risiede nel fatto che il testo in chiaro $M$ è un singolo punto in $E(\mathbb{F}_p)$. Per il teorema di Hasse (Theorem 5.11) ci sono approssimativamente $p$ punti distinti in $E(\mathbb{F}_p)$, e quindi solo circa $p$ possibili testi in chiaro. Tuttavia il testo cifrato $(C_1, C_2)$ consiste di **quattro numeri modulo $p$**, poiché ogni punto in $E(\mathbb{F}_p)$ possiede due coordinate.
+
+Sono stati proposti vari metodi per risolvere questi problemi. La difficoltà di associare i testi in chiaro ai punti può essere aggirata scegliendo $M$ casualmente e usandolo come maschera per il testo in chiaro effettivo; uno di questi metodi, che riduce anche l'espansione del messaggio, è descritto nell'Exercise 5.16.
+
+Un altro modo naturale per migliorare l'espansione del messaggio è inviare soltanto le coordinate $x$ di $C_1$ e $C_2$, come suggerito per lo scambio di chiavi Diffie–Hellman nel Remark 5.20. Sfortunatamente, poiché Alice deve calcolare la differenza $C_2 - n_A C_1$, ha bisogno dei valori corretti sia della coordinata $x$ sia della coordinata $y$ di $C_1$ e $C_2$ *(si noti che i punti $C_2 - n_A C_1$ e $C_2 + n_A C_1$ sono ben diversi!)*. Tuttavia la coordinata $x$ di un punto determina la coordinata $y$ a meno di un cambio di segno, quindi Bob può inviare **un bit aggiuntivo**, ad esempio:
+
+$$\text{Bit aggiuntivo} = \begin{cases} 0 & \text{se } 0 \le y < \frac{1}{2}p, \\ 1 & \text{se } \frac{1}{2}p < y < p \end{cases}$$
+
+*(cfr. Exercise 5.15)*. In questo modo Bob deve inviare soltanto le coordinate $x$ di $C_1$ e $C_2$, più due bit aggiuntivi. Questa idea è talvolta chiamata **compressione dei punti** (*point compression*).
 
 
 
